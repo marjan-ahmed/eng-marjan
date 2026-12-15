@@ -28,21 +28,10 @@ content:
       label: '{fields.title}'
   - { name: order, label: Dock order, type: number, required: true, default: 100 }
   - { name: draft, label: Draft (hidden), type: boolean, default: true }
-  - { name: proofLine, label: One-line evidence (no invented metrics), type: text, required: true }
-  - name: icon
-    label: Custom stroke icon preset
-    type: select
-    required: true
-    options:
-      values: [mark, gateway, pin, page, orbit, parcel, branch, seed]
-  - { name: iconPath, label: Optional custom 24px SVG path data only, type: string }
-  - name: morph
-    label: Sculpture form
-    type: select
-    required: true
-    options:
-      values: [mark, gate, pin-arch, open-fold, flare-drop, folded-carton, branch-star, capsule-seed]
-  - { name: color, label: Sculpture colour (#RRGGBB), type: string, required: true, default: '#C5591A' }
+  - { name: description, label: Project description (README-backed), type: text, required: true }
+  - { name: proofLine, label: One-line evidence (no invented metrics), type: text }
+  - { name: status, label: Project status / verification, type: string }
+  - { name: stack, label: Technology names (recognised logos), type: string, list: true }
   - { name: source, label: GitHub source, type: string, required: true }
   - { name: live, label: Live URL (optional), type: string }
   - { name: liveLabel, label: Live link label / verification status, type: string }
@@ -90,7 +79,9 @@ content:
   - { name: role, label: Role, type: string, required: true }
   - { name: city, label: City, type: string, required: true }
   - { name: metaLine, label: Corner meta line, type: string }
+  - { name: headline, label: Portfolio headline, type: string, required: true }
   - { name: oneLine, label: Identity description, type: text, required: true }
+  - { name: mainSiteUrl, label: URL on author name, type: string, required: true }
   - { name: brandColor, label: Brand colour, type: string, required: true, default: '#C5591A' }
   - { name: showAge, label: Show age if private build secret is configured, type: boolean, default: true }
   - name: links

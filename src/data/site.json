@@ -3,9 +3,9 @@
   "name": "Muhammad Marjan Ahmed",
   "role": "Agentic AI & full-stack engineer",
   "eyebrow": "Independent engineering journal / Vol. 01",
-  "headline": "Engineering with intent.",
+  "headline": "Engineering portfolio",
   "headlineAccent": "Building systems that matter.",
-  "intro": "I build intelligent systems, developer tools and full-stack products. This is my engineering journal: the work, architecture, decisions and evidence behind each project.",
+  "intro": "A collection of technical projects across AI infrastructure, applied intelligence, full-stack platforms and developer tooling.",
   "current": "Building USTAZ and exploring production MCP infrastructure.",
   "about": "I work across agent infrastructure, applied AI, full-stack products and developer tooling. My approach is to build systems around real problems, document architectural decisions, and distinguish implemented features from plans. This journal is a record of what I build and what I learn along the way.",
   "principles": [
@@ -56,8 +56,8 @@
   ],
   "nav": [],
   "seo": {
-    "title": "Muhammad Marjan Ahmed — Engineering",
-    "description": "Selected engineering work from Karachi: MCP infrastructure, applied AI, full-stack platforms and developer tools."
+    "title": "Engineering portfolio — Muhammad Marjan Ahmed",
+    "description": "Explore technical projects by Muhammad Marjan Ahmed across MCP infrastructure, applied AI, full-stack platforms and developer tools."
   },
   "pageSeo": {
     "projects": {
@@ -93,7 +93,8 @@
   },
   "city": "Karachi",
   "metaLine": "Agentic AI / Forward-Deployed Engineering",
-  "oneLine": "Building intelligent systems, developer tools and full-stack products.",
+  "oneLine": "Intelligent systems, developer tools and full-stack products.",
   "brandColor": "#C5591A",
-  "showAge": true
+  "showAge": true,
+  "mainSiteUrl": "https://marjanahmed.tech"
 }

@@ -15,7 +15,7 @@
   ],
   "source": "https://github.com/marjan-ahmed/ustaz",
   "live": "https://ustaz-bice.vercel.app",
-  "liveLabel": "Advertised MVP",
+  "liveLabel": "Visit MVP landing",
   "role": "Founder & engineering lead, as documented in repository.",
   "problem": "Informal service transactions often lack reliable identity, arrival visibility and a structured record.",
   "architecture": "A web application, mobile workspace and marketing application share a Supabase backend. PostGIS supports proximity matching; realtime channels carry location and request state.",
@@ -71,5 +71,6 @@
   "morph": "pin-arch",
   "icon": "pin",
   "color": "#B94E17",
-  "proofLine": "A web, mobile and marketing monorepo with PostGIS-backed provider matching."
+  "proofLine": "A web, mobile and marketing monorepo with PostGIS-backed provider matching.",
+  "description": "A Karachi-first home-services marketplace connecting households with local professionals. The monorepo brings together a Next.js web application, Expo mobile app and marketing site; Supabase and PostGIS support nearby-provider matching, phone authentication, live tracking and job communication. The README describes a pre-revenue pilot, with deeper quote approval and transaction protection still being developed."
 }

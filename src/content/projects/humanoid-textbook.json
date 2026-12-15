@@ -8,6 +8,7 @@
   "stack": [
     "Docusaurus",
     "React",
+    "TypeScript",
     "FastAPI",
     "Qdrant",
     "OpenAI Agents SDK",
@@ -62,5 +63,6 @@
   "morph": "open-fold",
   "icon": "page",
   "color": "#D97B45",
-  "proofLine": "Separate textbook frontend, retrieval backend and authentication service."
+  "proofLine": "Separate textbook frontend, retrieval backend and authentication service.",
+  "description": "An interactive learning platform for physical AI and humanoid robotics. Docusaurus delivers the MDX course, while a separate FastAPI service uses Qdrant retrieval and ChatKit to ground explanations in the textbook. Better Auth and Neon support personalization; the repository also includes Urdu and Roman Urdu translations."
 }

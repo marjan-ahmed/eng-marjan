@@ -8,13 +8,14 @@
   "stack": [
     "Next.js",
     "TypeScript",
+    "Python",
     "FastAPI",
     "ChatKit",
     "pgvector"
   ],
   "source": "https://github.com/marjan-ahmed/flame-freefall",
   "live": "https://marjan-ahmed.github.io/flame-freefall/",
-  "liveLabel": "Advertised research explorer",
+  "liveLabel": "Advertised explorer (unverified)",
   "role": "Individual contribution details pending confirmation.",
   "problem": "Scientific records need transparent links between claims and sources so users can understand where information comes from.",
   "architecture": "A deterministic browser explorer provides the primary evidence navigation. An optional assistant layer retrieves source-linked records.",
@@ -57,5 +58,6 @@
   "morph": "flare-drop",
   "icon": "orbit",
   "color": "#873B16",
-  "proofLine": "Source-linked scientific research explorer with deterministic filtering and retrieval-assisted reading."
+  "proofLine": "Source-linked scientific research explorer with deterministic filtering and retrieval-assisted reading.",
+  "description": "A scientific evidence explorer that brings source-linked NASA microgravity research records into a searchable interface. The browser-based explorer preserves provenance and uncertainty, supports reproducible exports, and works without an AI service; an optional retrieval assistant helps navigate source documents. Research prototype; live functionality has not been independently tested."
 }

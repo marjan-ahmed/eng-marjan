@@ -91,5 +91,6 @@
   "morph": "gate",
   "icon": "gateway",
   "color": "#C5591A",
-  "proofLine": "Release notes report 507/507 passing tests, 28 MCP tools and four interactive widgets."
+  "proofLine": "Release notes report 507/507 passing tests, 28 MCP tools and four interactive widgets.",
+  "description": "An authenticated sales and inventory assistant built as a multi-tenant MCP server. Cloudflare Workers handle protocol traffic, with verified tenant claims, PostgreSQL row-level security, scoped tools, confirmation for writes and interactive widgets. The deployment pipeline runs container-backed tests and staging evaluations before an approved production release."
 }

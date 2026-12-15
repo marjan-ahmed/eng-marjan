@@ -7,14 +7,16 @@
   "summary": "An e-commerce implementation combining CMS-managed product content, shopping state and shipping integrations.",
   "stack": [
     "Next.js",
+    "React",
+    "TypeScript",
     "Sanity",
     "Redux Toolkit",
     "Clerk",
     "ShipEngine"
   ],
   "source": "https://github.com/marjan-ahmed/Marketplace_Technical_Foundation-Hekto",
-  "live": "",
-  "liveLabel": "Deployment not verified",
+  "live": "https://hekto-store.vercel.app",
+  "liveLabel": "Advertised live site (unverified)",
   "role": "Hackathon project; individual contribution details pending.",
   "problem": "A design template needs to become a navigable storefront with structured content and shopping workflows.",
   "architecture": "Next.js routes provide the storefront, Sanity models products and editorial content, Redux maintains cart and wishlist state, and shipping client code requests rates and tracks shipments.",
@@ -61,5 +63,6 @@
   "morph": "folded-carton",
   "icon": "parcel",
   "color": "#E3A179",
-  "proofLine": "Sanity-managed product content, shopping cart state and shipping integration code."
+  "proofLine": "Sanity-managed product content, shopping cart state and shipping integration code.",
+  "description": "A hackathon e-commerce implementation based on a community Figma design. Next.js renders product discovery, shopping cart, checkout and shipment-tracking pages; Sanity manages product and editorial content, Redux Toolkit manages shopping state, and Clerk handles authentication. The repository also contains six days of planning, architecture, API, testing and deployment documentation."
 }

@@ -1,4 +1,3 @@
-import './posters.mjs';
 import {mkdirSync,writeFileSync,cpSync,rmSync} from 'node:fs';
 import {loadContent,routes} from '../src/data/content.mjs';
 import {renderPage} from '../src/data/render.mjs';

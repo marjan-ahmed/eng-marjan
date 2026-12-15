@@ -9,7 +9,6 @@
   "summary": "A Python CLI package for scaffolding agent projects with configurable model providers.",
   "stack": [
     "Python",
-    "CLI",
     "uv",
     "OpenAI Agents SDK"
   ],
@@ -56,5 +55,6 @@
   "morph": "capsule-seed",
   "icon": "seed",
   "color": "#A84B1B",
-  "proofLine": "Published Python CLI package for scaffolding agent projects with configurable model providers."
+  "proofLine": "Published Python CLI package for scaffolding agent projects with configurable model providers.",
+  "description": "A Python command-line package that creates agent projects using the OpenAI Agents SDK with OpenAI-compatible providers. Its interactive setup supports Gemini, Groq and xAI, generates a UV-managed project with configuration and an agent template, and installs required dependencies. The package is listed on PyPI."
 }
