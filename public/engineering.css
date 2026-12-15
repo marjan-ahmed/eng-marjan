@@ -18,3 +18,32 @@
 /* Preserve the full title measure on narrow screens; the emblem becomes a small corner stamp. */
 @media(max-width:560px){.intro{grid-template-columns:1fr;position:relative;gap:0}.intro-copy{min-width:0}.discipline{padding-right:67px;min-height:40px}.intro h1{max-width:100%;overflow-wrap:normal;font-size:clamp(41px,11.5vw,62px)}.archive-emblem{position:absolute;right:0;top:36px;width:51px;margin:0}.lede{max-width:100%}}
 @media(max-width:340px){.mast-meta .urdu{display:none}.intro h1{font-size:39px}.index-name{font-size:13px}}
+
+/* Motion is bounded to illustrations and navigation feedback; the text never morphs away. */
+.plate-trigger,.mark-trigger{display:block;padding:0;min-width:0;min-height:0;width:100%;color:inherit;background:transparent;border:0;overflow:visible;cursor:default}
+.plate-trigger{height:100%;align-self:stretch;position:relative;perspective:700px}
+.plate-trigger:not(:disabled),.mark-trigger:not(:disabled){cursor:pointer}
+.plate-trigger:disabled,.mark-trigger:disabled{opacity:1;color:inherit}
+.plate-trigger:focus-visible,.mark-trigger:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.mark-trigger{grid-column:1/-1;line-height:0}
+.mark-trigger svg{display:block}
+.mark-body,.mark-particle{transform-box:fill-box;transform-origin:center}
+.mark-particle{opacity:0;pointer-events:none}
+.plate-motion,.plate-tilt{display:block;position:relative;width:100%;height:100%;min-height:0}
+.plate-tilt{transform-origin:center;transform:rotateX(0deg) rotateY(0deg)}
+.plate-motion .plate-art{width:100%;height:100%;display:block;min-height:0}
+.liquid-layer{display:none;position:absolute;inset:0;pointer-events:none;color:#ffb17b;--plate-surface:#503822}
+.project:nth-child(even) .liquid-layer{color:#b64e12;--plate-surface:#f4cfb2}
+@media(prefers-reduced-motion:no-preference){
+ .plate-tilt{transition:transform 180ms cubic-bezier(.22,.75,.22,1)}
+ .actions a .ui-icon,.actions a .brand-icon,.domain-index-link .index-icon{transition:transform 130ms ease-out}
+ .actions a:active .ui-icon,.actions a:active .brand-icon,.domain-index-link:active .index-icon{transform:scale(.91)}
+ .plate .signal{transition-duration:280ms}
+ .mark-trigger:not(:disabled):hover .mark-body{filter:drop-shadow(0 2px 0 rgba(0,0,0,.12))}
+ @media(hover:hover) and (pointer:fine){
+  .plate-trigger.liquid-active .plate-tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+  .liquid-layer{display:block;opacity:0;transition:opacity 160ms ease-out;mask-image:radial-gradient(ellipse 96px 72px at var(--px,50%) var(--py,50%),#000 12%,#000b 45%,transparent 100%)}
+  .plate-trigger.liquid-active .liquid-layer{opacity:1}
+ }
+}
+@media(prefers-reduced-motion:reduce){.plate-tilt,.plate-motion,.mark-body{transform:none!important;clip-path:none!important}.mark-particle,.liquid-layer{display:none!important}}

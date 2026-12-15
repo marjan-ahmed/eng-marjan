@@ -30,6 +30,7 @@ try{
   assert.equal(await evaluate('document.querySelector("#theme-toggle").getAttribute("aria-pressed")'),'false');
   assert.equal(await evaluate('document.documentElement.dataset.theme||"light"'),'light');
   const stats=await evaluate('JSON.stringify({width:innerWidth,scroll:document.documentElement.scrollWidth,body:document.body.scrollWidth,domains:document.querySelectorAll(".domain").length,projects:document.querySelectorAll(".project").length,font:[...document.fonts].some(f=>f.family.includes("Space Grotesk")&&f.status==="loaded")})').then(JSON.parse);
+  assert.equal(await evaluate('Array.from(document.querySelectorAll("[data-motion-mark],[data-motion-plate]")).every(b=>b.disabled)'),true,'Motion must be disabled with reduced motion');
   assert.equal(stats.domains,content.domains.length);assert.equal(stats.projects,content.projects.length);assert(stats.scroll<=width+1&&stats.body<=width+1,JSON.stringify(stats));assert(stats.font,'Space Grotesk not loaded');
   const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(join(output,width+'-light.png'),Buffer.from(shot.data,'base64'));
   await evaluate('document.querySelector("#theme-toggle").click();true');const theme=await evaluate('document.documentElement.dataset.theme');assert.equal(theme,'dark');assert.equal(await evaluate('document.querySelector("#theme-toggle").getAttribute("aria-pressed")'),'true');assert.equal(await evaluate('localStorage.getItem("eng-theme")'),'dark');const dark=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(join(output,width+'-dark.png'),Buffer.from(dark.data,'base64'));
@@ -40,5 +41,21 @@ try{
   assert.equal(await evaluate('localStorage.getItem("eng-theme")'),'light');
   report.push({...stats,themeSwitch:true,domainNavigation:true});
  }
+ // Verify motion in a non-reduced-motion browser and re-enable the accessibility preference.
+ await evaluate('scrollTo(0,0);true');
+ await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'},{name:'prefers-color-scheme',value:'light'}]});
+ await until(async()=>await evaluate('!document.querySelector("[data-motion-mark]").disabled'));
+ const markAnimations=await evaluate('(()=>{const b=document.querySelector("[data-motion-mark]");b.click();return b.getAnimations({subtree:true}).filter(a=>a.effect.getTiming().duration<=300).length})()');
+ assert(markAnimations>1,'Mark particle motion did not start');
+ await until(async()=>await evaluate('document.querySelector("[data-motion-mark]").getAnimations({subtree:true}).length===0'));
+ const hasPlate=await evaluate('!!document.querySelector("[data-motion-plate]")');
+ if(hasPlate){
+  const plateAnimations=await evaluate('(()=>{const b=document.querySelector("[data-motion-plate]");b.click();return b.querySelector(".plate-motion").getAnimations().length})()');assert(plateAnimations>0,'Plate click motion did not start');
+ }
+ await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'},{name:'prefers-color-scheme',value:'light'}]});
+ await until(async()=>await evaluate('Array.from(document.querySelectorAll("[data-motion-mark],[data-motion-plate]")).every(b=>b.disabled)'));
+ assert.equal(await evaluate('document.querySelector("[data-motion-mark]").getAnimations({subtree:true}).length'),0,'Reduced motion must cancel active mark animations');
+ console.log('Motion audit: mark burst, plate momentum, reduced-motion controls verified.');
+
  assert.equal(errors.length,0,errors.join('\n'));writeFileSync(join(output,'results.json'),JSON.stringify(report,null,2));console.log('Browser audit passed:',JSON.stringify(report));
 }finally{if(ws)ws.close();if(chrome)chrome.kill();server.close();await delay(400);try{rmSync(profile,{recursive:true,force:true})}catch{}}
