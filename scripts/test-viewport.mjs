@@ -60,6 +60,20 @@ try{
   assert.equal(await evaluate('localStorage.getItem("eng-theme")'),'light');
   report.push({...stats,themeSwitch:true,domainNavigation:true});
  }
+ // Validate automatic landing motion on a new navigation, including short keyframes.
+ await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'},{name:'prefers-color-scheme',value:'light'}]});
+ await call('Page.navigate',{url:target+'?audit=landing'});
+ await until(async()=>{try{return await evaluate('location.search==="?audit=landing"&&!!document.querySelector(".intro h1")')}catch{return false}},15000,'landing document');
+ const landing=await evaluate('JSON.stringify({headline:getComputedStyle(document.querySelector(".intro h1")).animationName,art:getComputedStyle(document.querySelector(".archive-emblem")).animationName,tiles:getComputedStyle(document.querySelector(".domain-index-link")).animationName,reveals:document.querySelectorAll("[data-scroll-reveal]").length})').then(JSON.parse);
+ assert.equal(landing.headline,'headline-arrive');assert.equal(landing.art,'panel-arrive');assert.equal(landing.tiles,'tile-arrive');assert(landing.reveals>=content.domains.length+content.projects.length);
+ await until(async()=>await evaluate('document.readyState==="complete"&&!document.querySelector("[data-motion-mark]").disabled'));
+ await delay(650);
+ const scrollReveal=await evaluate('(()=>{const els=[...document.querySelectorAll(".project-copy[data-scroll-reveal]")];const el=els.at(-1);el.scrollIntoView({behavior:"instant",block:"center"});return !!el})()');
+ assert(scrollReveal,'Missing scroll reveal target');
+ await until(async()=>await evaluate('document.querySelectorAll(".project-copy[data-scroll-reveal]")[document.querySelectorAll(".project-copy[data-scroll-reveal]").length-1].getAnimations().some(a=>a.effect.getTiming().duration===280)'),2500,'automatic project scroll animation');
+ await evaluate('scrollTo({top:0,behavior:"instant"});true');
+ console.log('Automatic landing animation and scroll reveal verified.');
+
  // Verify motion in a non-reduced-motion browser and re-enable the accessibility preference.
  await evaluate('scrollTo(0,0);true');
  await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'},{name:'prefers-color-scheme',value:'light'}]});

@@ -4,7 +4,7 @@ export function mountMotion(){
  const mark=document.querySelector('[data-motion-mark]'),plates=[...document.querySelectorAll('[data-motion-plate]')],controls=[mark,...plates].filter(Boolean);
  if(!controls.length||typeof Element.prototype.animate!=='function')return;
  const ease='cubic-bezier(.22,.75,.22,1)',active=new Map(),seen=new WeakSet();
- let observer=null,arrival=null,frame=0,queued=null;
+ let observer=null,arrival=null,reveal=null,frame=0,queued=null;const revealed=new WeakSet();
  const allowed=()=>!reduce.matches&&!document.hidden;
  function play(el,keyframes,duration=260){
   if(!el||!allowed())return;
@@ -22,7 +22,7 @@ export function mountMotion(){
  function cancel(){
   for(const a of active.values())a.cancel();active.clear();
   if(frame)cancelAnimationFrame(frame);frame=0;queued=null;
-  observer?.disconnect();observer=null;arrival?.disconnect();arrival=null;
+  observer?.disconnect();observer=null;arrival?.disconnect();arrival=null;reveal?.disconnect();reveal=null;
   plates.forEach(reset);
  }
  function init(){
@@ -41,6 +41,17 @@ export function mountMotion(){
    }
   },{threshold:.15});
   for(const p of plates)if(!seen.has(p))observer.observe(p);
+  // Animate once when entering view; never hide offscreen text or gate reading on JS.
+  reveal=new IntersectionObserver(entries=>{
+   for(const {target,isIntersecting} of entries){
+    if(!isIntersecting||revealed.has(target)||!allowed())continue;
+    revealed.add(target);reveal?.unobserve(target);
+    const art=target.classList.contains('project-visual'),heading=target.classList.contains('domain-heading');
+    if(art)play(target,[{opacity:.48,transform:'perspective(850px) translateY(24px) rotateX(7deg) scale(.96)'},{offset:.78,opacity:1,transform:'translateY(-2px) scale(1.008)'},{opacity:1,transform:'none'}],290);
+    else play(target,[{opacity:.35,transform:'translateY('+ (heading?20:16) +'px)'},{offset:.78,opacity:1,transform:'translateY(-1px)'},{opacity:1,transform:'none'}],280);
+   }
+  },{threshold:.12,rootMargin:'0px 0px -18px 0px'});
+  for(const target of document.querySelectorAll('[data-scroll-reveal]'))if(!revealed.has(target))reveal.observe(target);
  }
  if(mark)mark.addEventListener('click',()=>{
   if(!allowed())return;
