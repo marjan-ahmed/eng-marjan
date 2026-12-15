@@ -1,2 +1,4 @@
 import { defineConfig } from 'astro/config';
-export default defineConfig({output:'static', trailingSlash:'always', ...(process.env.SITE_URL ? {site:process.env.SITE_URL} : {})});
+import {siteUrl,siteBasePath} from './src/data/content.mjs';
+const url=siteUrl();
+export default defineConfig({output:'static',trailingSlash:'always',...(url?{site:new URL(url).origin,base:siteBasePath()||'/'}:{})});
