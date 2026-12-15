@@ -1,13 +1,8 @@
-# Pages CMS configuration. Install only on your private portfolio repository.
+# One-page portfolio, content only. No executable SVG or scripts.
 media:
   input: media/uploads
   output: /uploads
-  extensions:
-  - jpg
-  - jpeg
-  - png
-  - webp
-  - avif
+  extensions: [jpg, jpeg, png, webp, avif]
   rename: safe
   maxsize: 5MB
 content:
@@ -19,20 +14,10 @@ content:
   filename: '{fields.slug}.json'
   view:
     primary: title
-    fields:
-    - title
-    - domain
-    - order
-    - draft
+    fields: [title, domain, order, draft]
   fields:
-  - name: title
-    label: Title
-    type: string
-    required: true
-  - name: slug
-    label: URL slug (keep stable)
-    type: string
-    required: true
+  - { name: title, label: Project name, type: string, required: true }
+  - { name: slug, label: Stable anchor slug, type: string, required: true }
   - name: domain
     label: Primary domain
     type: reference
@@ -41,489 +26,85 @@ content:
       collection: domains
       value: '{fields.slug}'
       label: '{fields.title}'
-  - name: order
-    label: Display order (lower first)
-    type: number
+  - { name: order, label: Dock order, type: number, required: true, default: 100 }
+  - { name: draft, label: Draft (hidden), type: boolean, default: true }
+  - { name: proofLine, label: One-line evidence (no invented metrics), type: text, required: true }
+  - name: icon
+    label: Custom stroke icon preset
+    type: select
     required: true
-    default: 100
-  - name: draft
-    label: Draft / hide from public site
-    type: boolean
-    default: true
-  - name: featured
-    label: Eligible for homepage lead
-    type: boolean
-    default: false
-  - name: status
-    label: Status
-    type: string
+    options:
+      values: [mark, gateway, pin, page, orbit, parcel, branch, seed]
+  - { name: iconPath, label: Optional custom 24px SVG path data only, type: string }
+  - name: morph
+    label: Sculpture form
+    type: select
     required: true
-  - name: summary
-    label: Summary
-    type: text
-    required: true
-  - name: stack
-    label: Stack
-    type: string
-    list: true
-  - name: source
-    label: GitHub source URL
-    type: string
-    required: true
-  - name: live
-    label: Live or package URL
-    type: string
-  - name: liveLabel
-    label: Live link label
-    type: string
-  - name: role
-    label: My role and contribution
-    type: text
-    required: true
-  - name: problem
-    label: Problem
-    type: text
-    required: true
-  - name: architecture
-    label: Architecture
-    type: text
-    required: true
-  - name: nodes
-    label: System map nodes (2–5 labels)
-    type: string
-    required: true
-    list: true
-  - name: decisions
-    label: Decisions
-    type: object
-    fields:
-    - name: title
-      label: Title
-      type: string
-      required: true
-    - name: text
-      label: Text
-      type: text
-      required: true
-    list: true
-  - name: limitations
-    label: Limitations
-    type: text
-    list: true
-  - name: metrics
-    label: Metrics
-    type: object
-    fields:
-    - name: value
-      label: Value
-      type: string
-      required: true
-    - name: label
-      label: Label
-      type: string
-      required: true
-    - name: note
-      label: Note
-      type: text
-      required: true
-    list: true
-  - name: evidence
-    label: Evidence
-    type: object
-    fields:
-    - name: label
-      label: Label
-      type: string
-      required: true
-    - name: url
-      label: Url
-      type: string
-      required: true
-    list: true
-  - name: cover
-    label: Cover screenshot (optional)
-    type: image
-  - name: coverAlt
-    label: Cover alt text
-    type: string
+    options:
+      values: [mark, gate, pin-arch, open-fold, flare-drop, folded-carton, branch-star, capsule-seed]
+  - { name: color, label: Sculpture colour (#RRGGBB), type: string, required: true, default: '#C5591A' }
+  - { name: source, label: GitHub source, type: string, required: true }
+  - { name: live, label: Live URL (optional), type: string }
+  - { name: liveLabel, label: Live link label / verification status, type: string }
+  - { name: cover, label: Cover screenshot, type: image }
+  - { name: coverAlt, label: Cover alt text, type: string }
   - name: screenshots
     label: Screenshots
     type: object
+    list: true
     fields:
-    - name: image
-      label: Image
-      type: image
-      required: true
-    - name: alt
-      label: Alt
-      type: string
-      required: true
-    - name: caption
-      label: Caption
-      type: text
-      required: true
-    list: true
-  - name: blocks
-    label: Additional case study sections (reorderable)
-    type: block
-    list: true
-    blockKey: type
-    blocks:
-    - name: prose
-      label: Text section
-      fields:
-      - name: title
-        label: Title
-        type: string
-        required: true
-      - name: text
-        label: Text
-        type: text
-        required: true
-    - name: code
-      label: Code excerpt
-      fields:
-      - name: title
-        label: Title
-        type: string
-        required: true
-      - name: code
-        label: Code
-        type: code
-        required: true
-    - name: figure
-      label: Figure or screenshot
-      fields:
-      - name: image
-        label: Image
-        type: image
-        required: true
-      - name: alt
-        label: Alt
-        type: string
-        required: true
-      - name: caption
-        label: Caption
-        type: text
-        required: true
-    - name: decision
-      label: Engineering decision
-      fields:
-      - name: title
-        label: Title
-        type: string
-        required: true
-      - name: text
-        label: Text
-        type: text
-        required: true
+    - { name: image, label: Image, type: image, required: true }
+    - { name: alt, label: Alt text, type: string, required: true }
+    - { name: caption, label: Caption, type: text, required: true }
   - name: seo
-    label: SEO metadata
+    label: Project structured-data metadata
     type: object
     fields:
-    - name: title
-      label: Title
-      type: string
-      required: true
-    - name: description
-      label: Description
-      type: text
-      required: true
-    - name: image
-      label: Social preview image
-      type: image
-    - name: noindex
-      label: Hide from search engines
-      type: boolean
-      default: false
+    - { name: title, label: SEO title, type: string, required: true }
+    - { name: description, label: SEO description, type: text, required: true }
+    - { name: image, label: Preview image, type: image }
 - name: domains
-  label: Engineering domains
+  label: Domains
   type: collection
   path: src/content/domains
   format: json
   filename: '{fields.slug}.json'
   view:
     primary: title
-    fields:
-    - title
-    - order
+    fields: [title, order]
   fields:
-  - name: title
-    label: Title
-    type: string
-    required: true
-  - name: slug
-    label: URL slug (keep stable)
-    type: string
-    required: true
-  - name: description
-    label: Description
-    type: text
-    required: true
-  - name: order
-    label: Order
-    type: number
-    required: true
-    default: 100
-  - name: seo
-    label: SEO metadata
-    type: object
-    fields:
-    - name: title
-      label: Title
-      type: string
-      required: true
-    - name: description
-      label: Description
-      type: text
-      required: true
-    - name: image
-      label: Social preview image
-      type: image
-    - name: noindex
-      label: Hide from search engines
-      type: boolean
-      default: false
+  - { name: title, label: Domain name, type: string, required: true }
+  - { name: slug, label: Stable slug, type: string, required: true }
+  - { name: order, label: Order, type: number, required: true, default: 100 }
+  - { name: description, label: Description, type: text }
 - name: site
-  label: Site settings · Home · About · Contact
+  label: Identity & contact
   type: file
   path: src/data/site.json
   format: json
   operations:
     delete: false
   fields:
-  - name: brand
-    label: Brand
-    type: string
-    required: true
-  - name: name
-    label: Name
-    type: string
-    required: true
-  - name: role
-    label: Role
-    type: string
-    required: true
-  - name: eyebrow
-    label: Eyebrow
-    type: string
-  - name: headline
-    label: Headline
-    type: string
-    required: true
-  - name: headlineAccent
-    label: Hero accent headline
-    type: string
-  - name: intro
-    label: Intro
-    type: text
-    required: true
-  - name: current
-    label: Current focus
-    type: text
-  - name: about
-    label: About
-    type: text
-    required: true
-  - name: principles
-    label: Principles
-    type: object
-    fields:
-    - name: title
-      label: Title
-      type: string
-      required: true
-    - name: text
-      label: Text
-      type: text
-      required: true
-    list: true
-  - name: contactHeading
-    label: Contactheading
-    type: string
-    required: true
-  - name: contactText
-    label: Contacttext
-    type: text
-    required: true
+  - { name: brand, label: Brand, type: string, required: true }
+  - { name: name, label: Display name, type: string, required: true }
+  - { name: role, label: Role, type: string, required: true }
+  - { name: city, label: City, type: string, required: true }
+  - { name: metaLine, label: Corner meta line, type: string }
+  - { name: oneLine, label: Identity description, type: text, required: true }
+  - { name: brandColor, label: Brand colour, type: string, required: true, default: '#C5591A' }
+  - { name: showAge, label: Show age if private build secret is configured, type: boolean, default: true }
   - name: links
-    label: Social and contact links
+    label: Contact and main site links
     type: object
-    fields:
-    - name: label
-      label: Label
-      type: string
-      required: true
-    - name: url
-      label: Url
-      type: string
-      required: true
     list: true
-  - name: nav
-    label: Navigation links
-    type: object
     fields:
-    - name: label
-      label: Label
-      type: string
-      required: true
-    - name: href
-      label: Href
-      type: string
-      required: true
-    list: true
-  - name: accent
-    label: Accent palette
-    type: select
-    required: true
-    options:
-      values:
-      - sage
-      - blue
-  - name: copy
-    label: Editable section copy
-    type: object
-    fields:
-    - name: workHeading
-      label: Workheading
-      type: text
-      required: true
-    - name: workDescription
-      label: Workdescription
-      type: text
-      required: true
-    - name: domainsHeading
-      label: Domainsheading
-      type: text
-      required: true
-    - name: domainsDescription
-      label: Domainsdescription
-      type: text
-      required: true
-    - name: approachHeading
-      label: Approachheading
-      type: text
-      required: true
-    - name: projectsHeading
-      label: Projectsheading
-      type: text
-      required: true
-    - name: projectsDescription
-      label: Projectsdescription
-      type: text
-      required: true
-    - name: domainIndexHeading
-      label: Domainindexheading
-      type: text
-      required: true
-    - name: domainIndexDescription
-      label: Domainindexdescription
-      type: text
-      required: true
-    - name: principlesHeading
-      label: Principlesheading
-      type: text
-      required: true
-    - name: footerNote
-      label: Footernote
-      type: text
-      required: true
+    - { name: label, label: Label, type: string, required: true }
+    - { name: url, label: URL, type: string, required: true }
   - name: seo
-    label: SEO metadata
+    label: Page SEO
     type: object
     fields:
-    - name: title
-      label: Title
-      type: string
-      required: true
-    - name: description
-      label: Description
-      type: text
-      required: true
-    - name: image
-      label: Social preview image
-      type: image
-    - name: noindex
-      label: Hide from search engines
-      type: boolean
-      default: false
-  - name: pageSeo
-    label: Index and profile SEO
-    type: object
-    fields:
-    - name: projects
-      label: Projects
-      type: object
-      fields:
-      - name: title
-        label: Title
-        type: string
-        required: true
-      - name: description
-        label: Description
-        type: text
-        required: true
-      - name: image
-        label: Social preview image
-        type: image
-      - name: noindex
-        label: Hide from search engines
-        type: boolean
-        default: false
-    - name: domains
-      label: Domains
-      type: object
-      fields:
-      - name: title
-        label: Title
-        type: string
-        required: true
-      - name: description
-        label: Description
-        type: text
-        required: true
-      - name: image
-        label: Social preview image
-        type: image
-      - name: noindex
-        label: Hide from search engines
-        type: boolean
-        default: false
-    - name: about
-      label: About
-      type: object
-      fields:
-      - name: title
-        label: Title
-        type: string
-        required: true
-      - name: description
-        label: Description
-        type: text
-        required: true
-      - name: image
-        label: Social preview image
-        type: image
-      - name: noindex
-        label: Hide from search engines
-        type: boolean
-        default: false
-    - name: contact
-      label: Contact
-      type: object
-      fields:
-      - name: title
-        label: Title
-        type: string
-        required: true
-      - name: description
-        label: Description
-        type: text
-        required: true
-      - name: image
-        label: Social preview image
-        type: image
-      - name: noindex
-        label: Hide from search engines
-        type: boolean
-        default: false
+    - { name: title, label: Title, type: string, required: true }
+    - { name: description, label: Description, type: text, required: true }
+    - { name: image, label: Social preview image, type: image }
+    - { name: noindex, label: Hide from search engines, type: boolean, default: false }

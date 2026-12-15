@@ -1,21 +1,4 @@
-import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
-import {loadContent,routes,siteUrl,siteBasePath} from '../src/data/content.mjs';
-const data=loadContent(),base=siteUrl(),prefix=siteBasePath();
-assert.equal(base,'https://marjan-ahmed.github.io/eng-marjan');
-for(const route of routes(data)){
-  const html=readFileSync('dist'+route+'index.html','utf8');
-  assert(html.includes('href="'+base+route+'"'),route+' canonical missing');
-  for(const tag of html.match(/<[^>]+>/g)||[]){
-    for(const match of tag.matchAll(/\s(?:href|src)="(\/(?!\/)[^"]*)"/g)){
-      const href=match[1];assert(href.startsWith(prefix+'/'),route+' unprefixed '+href);
-      const file=href.slice(prefix.length);assert(existsSync('dist'+file)||existsSync('dist'+file+'index.html'),route+' missing '+href);
-    }
-    for(const match of tag.matchAll(/\ssrcset="([^"]*)"/g)){
-      for(const part of match[1].split(', ')){const href=part.split(' ')[0];assert(href.startsWith(prefix+'/')&&existsSync('dist'+href.slice(prefix.length)),route+' broken srcset '+href);}
-    }
-  }
-}
-assert(readFileSync('dist/sitemap.xml','utf8').includes(base+'/projects/'));
-assert(readFileSync('dist/robots.txt','utf8').includes(base+'/sitemap.xml'));
-console.log('Verified project base paths, links, assets, canonical URLs and sitemap for '+routes(data).length+' pages.');
+import assert from 'node:assert/strict';import {readFileSync,existsSync,readdirSync,statSync} from 'node:fs';import {gzipSync} from 'node:zlib';import {loadContent,siteUrl,siteBasePath} from '../src/data/content.mjs';
+const data=loadContent(),base=siteUrl(),prefix=siteBasePath(),html=readFileSync('dist/index.html','utf8');assert.equal(base,'https://marjan-ahmed.github.io/eng-marjan');assert(html.includes('href="'+base+'/"'));for(const p of data.projects){assert(html.includes('id="project-'+p.slug+'"'));assert(html.includes('data-choice="'+p.slug+'"'));assert(existsSync('dist/sculptures/project-'+p.slug+'.svg'));}
+for(const tag of html.match(/<[^>]+>/g)||[])for(const m of tag.matchAll(/\s(?:href|src)="(\/(?!\/)[^"]*)"/g)){assert(m[1].startsWith(prefix+'/'),'unprefixed '+m[1]);const file=m[1].slice(prefix.length);assert(existsSync('dist'+file)||existsSync('dist'+file+'index.html'),'missing '+m[1]);}
+assert(!existsSync('dist/projects'));assert(readFileSync('dist/sitemap.xml','utf8').includes(base+'/'));assert(readFileSync('dist/robots.txt','utf8').includes(base+'/sitemap.xml'));assert(statSync('dist/sculptures/mark.svg').size<90000,'Poster exceeds 90KB');assert(gzipSync(readFileSync('dist/object.css')).length<20000,'CSS budget');const chunks=existsSync('dist/_astro')?readdirSync('dist/_astro').filter(f=>f.endsWith('.js')):[];assert(chunks.length>0,'Missing JS build');const bytes=chunks.reduce((s,f)=>s+statSync('dist/_astro/'+f).size,0);assert(bytes<1000000,'JS exceeds 1 MB');assert(!html.includes('PORTFOLIO_BIRTH_DATE'),'secret identifier leaked');console.log('One-page HTML, seven project anchors, assets, sitemap and byte budgets verified. JS total '+bytes+' bytes.');

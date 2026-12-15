@@ -53,5 +53,9 @@
     "title": "Flame Freefall",
     "description": "A source-linked research record explorer emphasizing provenance, deterministic navigation and retrieval-assisted reading."
   },
-  "coverAlt": ""
+  "coverAlt": "",
+  "morph": "flare-drop",
+  "icon": "orbit",
+  "color": "#873B16",
+  "proofLine": "Source-linked scientific research explorer with deterministic filtering and retrieval-assisted reading."
 }

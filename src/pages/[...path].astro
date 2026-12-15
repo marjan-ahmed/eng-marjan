@@ -1,8 +1,16 @@
 ---
-import {loadContent,routes} from '../data/content.mjs';
-import {renderPage} from '../data/render.mjs';
-export function getStaticPaths(){const data=loadContent();return routes(data).map(route=>({params:{path:route==='/'?undefined:route.slice(1,-1)},props:{route}}));}
-const {route}=Astro.props;
-const html=renderPage(route,loadContent());
+import {loadContent} from '../data/content.mjs';
+import {renderParts} from '../data/render.mjs';
+export function getStaticPaths(){return [{params:{path:undefined}}];}
+const {head,body,brand}=renderParts(loadContent());
 ---
-<Fragment set:html={html}/>
+<!doctype html>
+<html lang="en" style={'--brand:'+brand}>
+<head>
+  <Fragment set:html={head}/>
+  <script>
+    import '../data/stage.js';
+  </script>
+</head>
+<body><Fragment set:html={body}/></body>
+</html>

@@ -57,5 +57,9 @@
     "title": "Hekto Marketplace",
     "description": "An e-commerce implementation combining CMS-managed product content, shopping state and shipping integrations."
   },
-  "coverAlt": ""
+  "coverAlt": "",
+  "morph": "folded-carton",
+  "icon": "parcel",
+  "color": "#E3A179",
+  "proofLine": "Sanity-managed product content, shopping cart state and shipping integration code."
 }

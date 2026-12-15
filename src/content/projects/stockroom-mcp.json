@@ -87,5 +87,9 @@
     "title": "Stockroom MCP",
     "description": "An authenticated, multi-tenant sales assistant with MCP tools, interactive widgets and controlled business operations."
   },
-  "coverAlt": ""
+  "coverAlt": "",
+  "morph": "gate",
+  "icon": "gateway",
+  "color": "#C5591A",
+  "proofLine": "Release notes report 507/507 passing tests, 28 MCP tools and four interactive widgets."
 }

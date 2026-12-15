@@ -7,3 +7,5 @@ preview/
 public/optimized/
 src/data/media-manifest.json
 offline-preview/
+
+/public/sculptures/

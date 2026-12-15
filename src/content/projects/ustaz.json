@@ -67,5 +67,9 @@
     "title": "USTAZ",
     "description": "A home-services marketplace designed around provider discovery, verified identity, arrival visibility and transaction trust."
   },
-  "coverAlt": ""
+  "coverAlt": "",
+  "morph": "pin-arch",
+  "icon": "pin",
+  "color": "#B94E17",
+  "proofLine": "A web, mobile and marketing monorepo with PostGIS-backed provider matching."
 }

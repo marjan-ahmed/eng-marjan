@@ -52,5 +52,9 @@
     "title": "Gemini Starter Agent",
     "description": "A Python CLI package for scaffolding agent projects with configurable model providers.",
     "noindex": false
-  }
+  },
+  "morph": "capsule-seed",
+  "icon": "seed",
+  "color": "#A84B1B",
+  "proofLine": "Published Python CLI package for scaffolding agent projects with configurable model providers."
 }

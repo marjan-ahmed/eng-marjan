@@ -57,5 +57,9 @@
     "title": "GitQuest",
     "description": "A developer-oriented exploration tool for navigating GitHub repositories and surfacing relevant contribution opportunities."
   },
-  "coverAlt": ""
+  "coverAlt": "",
+  "morph": "branch-star",
+  "icon": "branch",
+  "color": "#CE6B32",
+  "proofLine": "Repository code connects GitHub discovery with Gemini-assisted developer workflows."
 }

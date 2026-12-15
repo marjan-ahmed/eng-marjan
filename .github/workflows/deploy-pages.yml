@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '10 19 * * *'
 permissions:
   contents: read
 concurrency:
@@ -21,6 +23,8 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm test
       - run: npm run build
+        env:
+          PORTFOLIO_BIRTH_DATE: ${{ secrets.PORTFOLIO_BIRTH_DATE }}
       - run: node scripts/test-pages-build.mjs
       - uses: actions/upload-pages-artifact@v3
         with:

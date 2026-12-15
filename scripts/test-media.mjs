@@ -42,9 +42,9 @@ try {
     }
   }results.push('Every generated WebP decodes; dimensions match manifest; EXIF removed');
   const first=JSON.stringify(manifest);ok('media.mjs');check('Stable content-hashed filenames on repeat build',()=>assert.equal(JSON.stringify(json('src/data/media-manifest.json')),first));
-  ok('static-preview.mjs');const html=readFileSync(join(temp,'preview/projects/stockroom-mcp/index.html'),'utf8');
+  ok('static-preview.mjs');const html=readFileSync(join(temp,'preview/index.html'),'utf8');
   check('Rendered responsive srcset, explicit dimensions, alt text and lazy loading',()=>{assert.match(html,/srcset="[^"]+480w/);assert.match(html,/width="1920" height="960" alt="Synthetic test cover"/);assert.match(html,/loading="lazy"/);});
-  check('No raw originals or draft route in public preview',()=>{assert(!existsSync(join(temp,'preview/uploads')));assert(!existsSync(join(temp,'preview/projects/test-draft')));assert(!manifest['/uploads/test-draft.png']);});
+  check('No raw originals or draft route in public preview',()=>{assert(!existsSync(join(temp,'preview/uploads')));assert(!html.includes('id="project-test-draft"'));assert(!manifest['/uploads/test-draft.png']);});
   project.coverAlt='';save(p,project);check('Missing alt text rejected',()=>assert.notEqual(run('validate.mjs').status,0));project.coverAlt='Synthetic test cover';
   project.cover='/uploads/../escape.png';save(p,project);check('Path traversal rejected',()=>assert.notEqual(run('media.mjs').status,0));
   project.cover='/uploads/test-missing.png';save(p,project);check('Missing original rejected',()=>assert.notEqual(run('media.mjs').status,0));
