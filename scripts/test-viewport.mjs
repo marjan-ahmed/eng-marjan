@@ -29,6 +29,8 @@ try{
   await evaluate('(()=>{const b=document.querySelector("#theme-toggle");if(b.getAttribute("aria-pressed")==="true")b.click();scrollTo(0,0);return true})()');
   assert.equal(await evaluate('document.querySelector("#theme-toggle").getAttribute("aria-pressed")'),'false');
   assert.equal(await evaluate('document.documentElement.dataset.theme||"light"'),'light');
+  assert.equal(await evaluate('getComputedStyle(document.documentElement).backgroundColor'),'rgb(255, 255, 255)','Light mode canvas must be pure white');
+  assert.equal(await evaluate('document.querySelector(".header-nav").scrollWidth<=document.querySelector(".header-nav").clientWidth+1'),true,'Header navigation overflow');
   const stats=await evaluate('JSON.stringify({width:innerWidth,scroll:document.documentElement.scrollWidth,body:document.body.scrollWidth,domains:document.querySelectorAll(".domain").length,projects:document.querySelectorAll(".project").length,font:[...document.fonts].some(f=>f.family.includes("Space Grotesk")&&f.status==="loaded")})').then(JSON.parse);
   assert.equal(await evaluate('Array.from(document.querySelectorAll("[data-motion-mark],[data-motion-plate]")).every(b=>b.disabled)'),true,'Motion must be disabled with reduced motion');
   assert.equal(stats.domains,content.domains.length);assert.equal(stats.projects,content.projects.length);assert(stats.scroll<=width+1&&stats.body<=width+1,JSON.stringify(stats));assert(stats.font,'Space Grotesk not loaded');
