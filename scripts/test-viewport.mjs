@@ -78,16 +78,22 @@ try{
  await evaluate('scrollTo(0,0);true');
  await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'},{name:'prefers-color-scheme',value:'light'}]});
  await until(async()=>await evaluate('!document.querySelector("[data-motion-mark]").disabled'));
- const markAnimations=await evaluate('(()=>{const b=document.querySelector("[data-motion-mark]");b.click();return b.getAnimations({subtree:true}).filter(a=>a.effect.getTiming().duration<=300).length})()');
- assert(markAnimations>1,'Mark particle motion did not start');
- await until(async()=>await evaluate('document.querySelector("[data-motion-mark]").getAnimations({subtree:true}).length===0'));
+ const markAnimations=await evaluate('(()=>{const b=document.querySelector("[data-motion-mark]");b.click();const parts=[...b.querySelectorAll(".mark-body,.mark-particle")];return JSON.stringify({expected:parts.length,started:parts.filter(p=>p.getAnimations().some(a=>a.playState!=="finished"&&a.effect.getTiming().duration===290)).length})})()').then(JSON.parse);
+ assert(markAnimations.expected>1,'Mark particles missing');
+ assert.equal(markAnimations.started,markAnimations.expected,'Mark body and every particle must animate');
+ await until(async()=>await evaluate('[...document.querySelectorAll("[data-motion-mark] .mark-body,[data-motion-mark] .mark-particle")].every(p=>p.getAnimations().every(a=>a.playState==="finished"||a.playState==="idle"))'),3000,'mark particle settlement');
+ assert.equal(await evaluate('getComputedStyle(document.querySelector(".mark-body")).opacity'),'1','Mark must return to its original opacity');
+ assert.equal(await evaluate('[...document.querySelectorAll(".mark-particle")].every(p=>getComputedStyle(p).opacity==="0")'),true,'Particles must disappear after settling');
  const hasPlate=await evaluate('!!document.querySelector("[data-motion-plate]")');
  if(hasPlate){
   const plateAnimations=await evaluate('(()=>{const b=document.querySelector("[data-motion-plate]");b.click();return b.querySelector(".plate-motion").getAnimations().length})()');assert(plateAnimations>0,'Plate click motion did not start');
  }
+ // Start another burst and immediately switch the accessibility preference.
+ assert(await evaluate('(()=>{const b=document.querySelector("[data-motion-mark]");b.click();return b.querySelector(".mark-body").getAnimations().some(a=>a.playState!=="finished")})()'),'Second mark burst did not start');
  await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'},{name:'prefers-color-scheme',value:'light'}]});
- await until(async()=>await evaluate('Array.from(document.querySelectorAll("[data-motion-mark],[data-motion-plate]")).every(b=>b.disabled)'));
+ await until(async()=>await evaluate('Array.from(document.querySelectorAll("[data-motion-mark],[data-motion-plate]")).every(b=>b.disabled)'),3000,'reduced motion controls');
  assert.equal(await evaluate('document.querySelector("[data-motion-mark]").getAnimations({subtree:true}).length'),0,'Reduced motion must cancel active mark animations');
+ assert.equal(await evaluate('getComputedStyle(document.querySelector(".intro h1")).animationName'),'none','Reduced motion must disable landing animations');
  console.log('Motion audit: mark burst, plate momentum, reduced-motion controls verified.');
 
  assert.equal(errors.length,0,errors.join('\n'));writeFileSync(join(output,'results.json'),JSON.stringify(report,null,2));console.log('Browser audit passed:',JSON.stringify(report));

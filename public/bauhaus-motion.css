@@ -111,17 +111,17 @@
 /* First paint is the animation trigger, not a click or JavaScript load.
    Everything has a readable static fallback. Each entrance is <= 290ms. */
 @media(prefers-reduced-motion:no-preference){
- .masthead{animation:header-arrive 220ms cubic-bezier(.18,.75,.2,1) both}
- .intro-copy .discipline{animation:copy-arrive 220ms 35ms cubic-bezier(.2,.75,.2,1) both}
+ .masthead{animation:header-arrive 220ms cubic-bezier(.18,.75,.2,1) backwards}
+ .intro-copy .discipline{animation:copy-arrive 220ms 35ms cubic-bezier(.2,.75,.2,1) backwards}
  .intro-copy h1{animation:headline-arrive 290ms 70ms cubic-bezier(.18,.75,.22,1) both;transform-origin:left center}
- .intro-copy .lede{animation:copy-arrive 250ms 145ms cubic-bezier(.2,.75,.2,1) both}
+ .intro-copy .lede{animation:copy-arrive 250ms 145ms cubic-bezier(.2,.75,.2,1) backwards}
  .archive-emblem{animation:panel-arrive 290ms 45ms cubic-bezier(.18,.75,.22,1) both;transform-origin:50% 70%}
  .emblem-field span:first-child{animation:circle-arrive 285ms 120ms cubic-bezier(.18,.75,.22,1) both;transform-origin:center}
  .emblem-field span:nth-child(2){animation:triangle-arrive 275ms 145ms cubic-bezier(.18,.75,.22,1) both;transform-origin:bottom left}
  .emblem-field span:nth-child(3){animation:square-arrive 260ms 175ms cubic-bezier(.18,.75,.22,1) both;transform-origin:bottom right}
  .emblem-field .emblem-triangle{animation:triangle-arrive 285ms 195ms cubic-bezier(.18,.75,.22,1) both;transform-origin:bottom center}
  .archive-emblem .mark-trigger{animation:mark-arrive 290ms 220ms cubic-bezier(.18,.75,.22,1) both;transform-origin:center}
- .emblem-caption{animation:copy-arrive 200ms 265ms cubic-bezier(.2,.75,.2,1) both}
+ .emblem-caption{animation:copy-arrive 200ms 265ms cubic-bezier(.2,.75,.2,1) backwards}
  .domain-index-link{animation:tile-arrive 270ms calc(230ms + var(--entry-order,0)*42ms) cubic-bezier(.18,.75,.22,1) both;transform-origin:50% 100%}
  .domain-index-link:nth-child(2){--entry-order:1}.domain-index-link:nth-child(3){--entry-order:2}.domain-index-link:nth-child(4){--entry-order:3}
  .domain-index-link>.index-icon{transition:transform 200ms cubic-bezier(.18,.75,.22,1)}
