@@ -16,7 +16,7 @@
   ],
   "source": "https://github.com/marjan-ahmed/Marketplace_Technical_Foundation-Hekto",
   "live": "https://hekto-store.vercel.app",
-  "liveLabel": "Advertised live site (unverified)",
+  "liveLabel": "Live site",
   "role": "Hackathon project; individual contribution details pending.",
   "problem": "A design template needs to become a navigable storefront with structured content and shopping workflows.",
   "architecture": "Next.js routes provide the storefront, Sanity models products and editorial content, Redux maintains cart and wishlist state, and shipping client code requests rates and tracks shipments.",
