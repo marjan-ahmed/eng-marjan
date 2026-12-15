@@ -1,0 +1,77 @@
+{
+  "method": "Local rendered HTML loaded directly into Chromium; stylesheet inlined for testing only. HTTP navigation was blocked by environment policy.",
+  "routes_checked": 16,
+  "desktop_and_mobile_layout": "passed (no horizontal overflow)",
+  "internal_link_and_fragment_targets": "passed (HTML parsing)",
+  "theme_toggle": "passed",
+  "theme_persistence": "implemented, not tested across navigation due to unavailable HTTP origin",
+  "no_js_reading": "passed",
+  "browser_errors": [],
+  "route_sizes": [
+    {
+      "route": "/about/",
+      "html_bytes": 5217
+    },
+    {
+      "route": "/contact/",
+      "html_bytes": 5381
+    },
+    {
+      "route": "/domains/agent-infrastructure/",
+      "html_bytes": 6328
+    },
+    {
+      "route": "/domains/applied-ai/",
+      "html_bytes": 8127
+    },
+    {
+      "route": "/domains/developer-tools/",
+      "html_bytes": 7753
+    },
+    {
+      "route": "/domains/full-stack/",
+      "html_bytes": 7740
+    },
+    {
+      "route": "/domains/",
+      "html_bytes": 5282
+    },
+    {
+      "route": "/",
+      "html_bytes": 19395
+    },
+    {
+      "route": "/projects/flame-freefall/",
+      "html_bytes": 9820
+    },
+    {
+      "route": "/projects/gemini-starter-agent/",
+      "html_bytes": 9663
+    },
+    {
+      "route": "/projects/gitquest/",
+      "html_bytes": 9726
+    },
+    {
+      "route": "/projects/hekto/",
+      "html_bytes": 9833
+    },
+    {
+      "route": "/projects/humanoid-textbook/",
+      "html_bytes": 9953
+    },
+    {
+      "route": "/projects/",
+      "html_bytes": 16874
+    },
+    {
+      "route": "/projects/stockroom-mcp/",
+      "html_bytes": 9312
+    },
+    {
+      "route": "/projects/ustaz/",
+      "html_bytes": 10149
+    }
+  ],
+  "css_bytes": 13660
+}

@@ -1,0 +1,20 @@
+{
+  "sharp": "0.34.1",
+  "tests": 13,
+  "passed": [
+    "Four referenced published images; duplicate references deduplicated; draft excluded",
+    "Responsive widths 480, 768, 1200, 1920",
+    "Small images never enlarged",
+    "EXIF rotation reflected in dimensions",
+    "Every generated WebP decodes; dimensions match manifest; EXIF removed",
+    "Stable content-hashed filenames on repeat build",
+    "Rendered responsive srcset, explicit dimensions, alt text and lazy loading",
+    "No raw originals or draft route in public preview",
+    "Missing alt text rejected",
+    "Path traversal rejected",
+    "Missing original rejected",
+    "Corrupted image rejected",
+    "Upload over 5 MiB rejected"
+  ],
+  "fixture": "Synthetic images in temporary workspace; no test assets shipped."
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+preview/
+.env*
+!.env.example
+public/optimized/
+src/data/media-manifest.json
+offline-preview/

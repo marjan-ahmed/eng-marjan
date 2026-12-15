@@ -1,0 +1,11 @@
+{
+  "tests": 5,
+  "passed": [
+    "Draft project hidden and new domain generated",
+    "Publish, domain association, project ordering and SEO",
+    "Edit project, reorderable blocks, homepage, contacts and metadata",
+    "Invalid domain reference blocked",
+    "Unpublish removes public route"
+  ],
+  "scope": "Simulated CMS file writes; not hosted Pages CMS UI or authentication"
+}

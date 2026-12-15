@@ -1,0 +1,25 @@
+{
+  "name": "eng-marjan",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "prebuild": "node scripts/validate.mjs && node scripts/media.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "node scripts/validate.mjs",
+    "preview:static": "node scripts/static-preview.mjs",
+    "predev": "node scripts/validate.mjs && node scripts/media.mjs",
+    "test:media": "node scripts/test-media.mjs",
+    "test:content": "node scripts/test-content.mjs",
+    "test": "npm run check && npm run test:media && npm run test:content"
+  },
+  "dependencies": {
+    "astro": "^5.16.0",
+    "sharp": "0.34.1"
+  }
+}
