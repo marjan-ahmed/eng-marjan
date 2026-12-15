@@ -26,6 +26,15 @@ jobs:
         env:
           PORTFOLIO_BIRTH_DATE: ${{ secrets.PORTFOLIO_BIRTH_DATE }}
       - run: node scripts/test-pages-build.mjs
+      - name: Browser viewport and interaction audit
+        run: node scripts/test-viewport.mjs
+      - name: Upload viewport screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: viewport-audit
+          path: viewport-report
+          if-no-files-found: ignore
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

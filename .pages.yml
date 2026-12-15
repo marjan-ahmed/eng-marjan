@@ -26,7 +26,7 @@ content:
       collection: domains
       value: '{fields.slug}'
       label: '{fields.title}'
-  - { name: order, label: Dock order, type: number, required: true, default: 100 }
+  - { name: order, label: Project order, type: number, required: true, default: 100 }
   - { name: draft, label: Draft (hidden), type: boolean, default: true }
   - { name: description, label: Project description (README-backed), type: text, required: true }
   - { name: proofLine, label: One-line evidence (no invented metrics), type: text }
@@ -35,6 +35,15 @@ content:
   - { name: source, label: GitHub source, type: string, required: true }
   - { name: live, label: Live URL (optional), type: string }
   - { name: liveLabel, label: Live link label / verification status, type: string }
+  - { name: architecture, label: Architecture notes, type: text }
+  - name: evidence
+    label: Supporting source links
+    type: object
+    list: true
+    fields:
+    - { name: label, label: Link label, type: string, required: true }
+    - { name: url, label: Source URL, type: string, required: true }
+  - { name: limitations, label: Limitations and unverified details, type: text, list: true }
   - { name: cover, label: Cover screenshot, type: image }
   - { name: coverAlt, label: Cover alt text, type: string }
   - name: screenshots
