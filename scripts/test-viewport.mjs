@@ -25,12 +25,19 @@ try{
  for(const [width,height] of [[320,760],[390,844],[768,1024],[1440,1000]]){
   await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});await call('Page.navigate',{url:target});await until(async()=>{try{return await evaluate('location.href==='+JSON.stringify(target)+'&&document.readyState==="complete"&&!!document.querySelector(".archive-layout")&&document.querySelector("#theme-toggle").hasAttribute("aria-pressed")')}catch{return false}});
   await evaluate('document.fonts.ready.then(()=>true)');
-  await evaluate('document.documentElement.dataset.theme="light";localStorage.setItem("eng-theme","light");scrollTo(0,0);true');
+  // Use the actual theme control, rather than mutating state behind its back.
+  await evaluate('(()=>{const b=document.querySelector("#theme-toggle");if(b.getAttribute("aria-pressed")==="true")b.click();scrollTo(0,0);return true})()');
+  assert.equal(await evaluate('document.querySelector("#theme-toggle").getAttribute("aria-pressed")'),'false');
+  assert.equal(await evaluate('document.documentElement.dataset.theme||"light"'),'light');
   const stats=await evaluate('JSON.stringify({width:innerWidth,scroll:document.documentElement.scrollWidth,body:document.body.scrollWidth,domains:document.querySelectorAll(".domain").length,projects:document.querySelectorAll(".project").length,font:[...document.fonts].some(f=>f.family.includes("Space Grotesk")&&f.status==="loaded")})').then(JSON.parse);
   assert.equal(stats.domains,content.domains.length);assert.equal(stats.projects,content.projects.length);assert(stats.scroll<=width+1&&stats.body<=width+1,JSON.stringify(stats));assert(stats.font,'Space Grotesk not loaded');
   const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(join(output,width+'-light.png'),Buffer.from(shot.data,'base64'));
-  await evaluate('document.querySelector("#theme-toggle").click();true');const theme=await evaluate('document.documentElement.dataset.theme');assert.equal(theme,'dark');const dark=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(join(output,width+'-dark.png'),Buffer.from(dark.data,'base64'));
+  await evaluate('document.querySelector("#theme-toggle").click();true');const theme=await evaluate('document.documentElement.dataset.theme');assert.equal(theme,'dark');assert.equal(await evaluate('document.querySelector("#theme-toggle").getAttribute("aria-pressed")'),'true');assert.equal(await evaluate('localStorage.getItem("eng-theme")'),'dark');const dark=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(join(output,width+'-dark.png'),Buffer.from(dark.data,'base64'));
   await evaluate('document.querySelector(".domain-index-link").click();true');await delay(100);const active=await evaluate('location.hash.startsWith("#domain-")&&!!document.querySelector(location.hash)');assert(active,'Domain link not working');const detail=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(join(output,width+'-domain.png'),Buffer.from(detail.data,'base64'));
+  await evaluate('document.querySelector("#theme-toggle").click();true');
+  assert.equal(await evaluate('document.documentElement.dataset.theme'),'light');
+  assert.equal(await evaluate('document.querySelector("#theme-toggle").getAttribute("aria-pressed")'),'false');
+  assert.equal(await evaluate('localStorage.getItem("eng-theme")'),'light');
   report.push({...stats,themeSwitch:true,domainNavigation:true});
  }
  assert.equal(errors.length,0,errors.join('\n'));writeFileSync(join(output,'results.json'),JSON.stringify(report,null,2));console.log('Browser audit passed:',JSON.stringify(report));
