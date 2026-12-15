@@ -1,0 +1,71 @@
+{
+  "slug": "ustaz",
+  "title": "USTAZ",
+  "domain": "full-stack",
+  "order": 2,
+  "status": "MVP · pre-revenue pilot",
+  "summary": "A home-services marketplace designed around provider discovery, verified identity, arrival visibility and transaction trust.",
+  "stack": [
+    "Next.js",
+    "React Native",
+    "Expo",
+    "Supabase",
+    "PostGIS",
+    "TypeScript"
+  ],
+  "source": "https://github.com/marjan-ahmed/ustaz",
+  "live": "https://ustaz-bice.vercel.app",
+  "liveLabel": "Advertised MVP",
+  "role": "Founder & engineering lead, as documented in repository.",
+  "problem": "Informal service transactions often lack reliable identity, arrival visibility and a structured record.",
+  "architecture": "A web application, mobile workspace and marketing application share a Supabase backend. PostGIS supports proximity matching; realtime channels carry location and request state.",
+  "nodes": [
+    "Web / mobile",
+    "Supabase auth",
+    "PostGIS",
+    "Realtime jobs"
+  ],
+  "decisions": [
+    {
+      "title": "Shared backend",
+      "text": "Web and mobile use common data and authentication infrastructure."
+    },
+    {
+      "title": "Geographic discovery",
+      "text": "Provider matching is implemented around proximity and availability."
+    },
+    {
+      "title": "Transaction integrity",
+      "text": "Wallet, ratings and admin migrations establish a foundation for future approval and proof-of-work features."
+    }
+  ],
+  "limitations": [
+    "Quote-before-work, Job Passport and dispute-aware protection are roadmap items.",
+    "Production workflows and mobile release status are not independently verified."
+  ],
+  "evidence": [
+    {
+      "label": "Engineering guide",
+      "url": "https://github.com/marjan-ahmed/ustaz/blob/master/CLAUDE.md"
+    },
+    {
+      "label": "Migrations",
+      "url": "https://github.com/marjan-ahmed/ustaz/tree/master/supabase/migrations"
+    },
+    {
+      "label": "Repository README",
+      "url": "https://github.com/marjan-ahmed/ustaz"
+    }
+  ],
+  "metrics": [],
+  "featured": true,
+  "draft": false,
+  "cover": "",
+  "screenshots": [],
+  "blocks": [],
+  "seo": {
+    "title": "USTAZ",
+    "description": "A home-services marketplace designed around provider discovery, verified identity, arrival visibility and transaction trust."
+  },
+  "coverAlt": ""
+}

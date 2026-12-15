@@ -1,0 +1,61 @@
+{
+  "slug": "hekto",
+  "title": "Hekto Marketplace",
+  "domain": "full-stack",
+  "order": 4,
+  "status": "Hackathon project",
+  "summary": "An e-commerce implementation combining CMS-managed product content, shopping state and shipping integrations.",
+  "stack": [
+    "Next.js",
+    "Sanity",
+    "Redux Toolkit",
+    "Clerk",
+    "ShipEngine"
+  ],
+  "source": "https://github.com/marjan-ahmed/Marketplace_Technical_Foundation-Hekto",
+  "live": "",
+  "liveLabel": "Deployment not verified",
+  "role": "Hackathon project; individual contribution details pending.",
+  "problem": "A design template needs to become a navigable storefront with structured content and shopping workflows.",
+  "architecture": "Next.js routes provide the storefront, Sanity models products and editorial content, Redux maintains cart and wishlist state, and shipping client code requests rates and tracks shipments.",
+  "nodes": [
+    "Storefront",
+    "Sanity",
+    "Cart state",
+    "Shipping API"
+  ],
+  "decisions": [
+    {
+      "title": "Structured content",
+      "text": "Sanity schemas cover products, blogs and FAQs."
+    },
+    {
+      "title": "Shopping workflow",
+      "text": "Checkout and tracking code reference shipping APIs and maintain user-facing state."
+    }
+  ],
+  "limitations": [
+    "Checkout uses predefined package data for rates. Commercial payment and shipping flows are not verified."
+  ],
+  "evidence": [
+    {
+      "label": "Checkout source",
+      "url": "https://github.com/marjan-ahmed/Marketplace_Technical_Foundation-Hekto/blob/main/src/app/checkout/page.tsx"
+    },
+    {
+      "label": "CMS schemas",
+      "url": "https://github.com/marjan-ahmed/Marketplace_Technical_Foundation-Hekto/tree/main/src/sanity"
+    }
+  ],
+  "metrics": [],
+  "featured": false,
+  "draft": false,
+  "cover": "",
+  "screenshots": [],
+  "blocks": [],
+  "seo": {
+    "title": "Hekto Marketplace",
+    "description": "An e-commerce implementation combining CMS-managed product content, shopping state and shipping integrations."
+  },
+  "coverAlt": ""
+}

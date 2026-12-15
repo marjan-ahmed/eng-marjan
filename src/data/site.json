@@ -1,0 +1,111 @@
+{
+  "brand": "eng.marjan",
+  "name": "Marjan Ahmed",
+  "role": "Agentic AI & full-stack engineer",
+  "eyebrow": "Independent engineering journal / Vol. 01",
+  "headline": "Engineering with intent.",
+  "headlineAccent": "Building systems that matter.",
+  "intro": "I build intelligent systems, developer tools and full-stack products. This is my engineering journal: the work, architecture, decisions and evidence behind each project.",
+  "current": "Building USTAZ and exploring production MCP infrastructure.",
+  "about": "I work across agent infrastructure, applied AI, full-stack products and developer tooling. My approach is to build systems around real problems, document architectural decisions, and distinguish implemented features from plans. This journal is a record of what I build and what I learn along the way.",
+  "principles": [
+    {
+      "title": "Evidence over claims",
+      "text": "Source code, test results and explicit limitations accompany each case study."
+    },
+    {
+      "title": "Systems over demos",
+      "text": "Think about state, boundaries, failure modes and deployment from the beginning."
+    },
+    {
+      "title": "Clarity over complexity",
+      "text": "Choose the smallest architecture that solves the problem and explain the trade-offs."
+    }
+  ],
+  "contactHeading": "Let's talk engineering.",
+  "contactText": "For discussions about AI infrastructure, products, developer tools or engineering collaborations.",
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/marjan-ahmed"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/hafizmarjanahmed/"
+    },
+    {
+      "label": "X",
+      "url": "https://x.com/marjanahmed_32"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/marjanahmedd/"
+    },
+    {
+      "label": "Reddit",
+      "url": "https://www.reddit.com/user/genairex/"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:hafizmohd.marjan@gmail.com"
+    },
+    {
+      "label": "Personal portfolio",
+      "url": "https://marjanahmed.tech"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Work",
+      "href": "/projects/"
+    },
+    {
+      "label": "Domains",
+      "href": "/domains/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ],
+  "seo": {
+    "title": "eng.marjan \u2014 Engineering journal",
+    "description": "Technical case studies by Marjan Ahmed across MCP, AI, full-stack platforms and developer tools."
+  },
+  "pageSeo": {
+    "projects": {
+      "title": "Selected work",
+      "description": "Engineering case studies, architecture and source evidence."
+    },
+    "domains": {
+      "title": "Engineering domains",
+      "description": "Explore four engineering disciplines and their projects."
+    },
+    "about": {
+      "title": "About",
+      "description": "Engineering principles and approach."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Professional links and engineering enquiries."
+    }
+  },
+  "accent": "sage",
+  "copy": {
+    "workHeading": "Built to be examined.",
+    "workDescription": "Architecture, source code and the decisions behind the work.",
+    "domainsHeading": "Explore by domain.",
+    "domainsDescription": "Choose a discipline to explore its case studies.",
+    "approachHeading": "Build. Explain. Improve.",
+    "projectsHeading": "Selected work",
+    "projectsDescription": "Technical case studies with source evidence and clearly marked limitations.",
+    "domainIndexHeading": "Engineering domains",
+    "domainIndexDescription": "Explore the work by the problem it solves, not just the framework it uses.",
+    "principlesHeading": "How I approach engineering.",
+    "footerNote": "Built with care. Rendered statically."
+  }
+}

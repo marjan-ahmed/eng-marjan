@@ -1,0 +1,61 @@
+{
+  "slug": "gitquest",
+  "title": "GitQuest",
+  "domain": "developer-tools",
+  "order": 5,
+  "status": "Prototype",
+  "summary": "A developer-oriented exploration tool for navigating GitHub repositories and surfacing relevant contribution opportunities.",
+  "stack": [
+    "React",
+    "Vite",
+    "TypeScript",
+    "Express",
+    "Google GenAI"
+  ],
+  "source": "https://github.com/marjan-ahmed/gitquest",
+  "live": "https://gitquest.ai.studio/",
+  "liveLabel": "Advertised demo",
+  "role": "Individual contribution details pending confirmation.",
+  "problem": "Finding a useful starting point in an unfamiliar repository can require substantial context gathering.",
+  "architecture": "A React interface communicates with an Express server that uses GitHub data and Gemini-powered analysis.",
+  "nodes": [
+    "Developer",
+    "React UI",
+    "Express API",
+    "GitHub / Gemini"
+  ],
+  "decisions": [
+    {
+      "title": "Server boundary",
+      "text": "Repository requests and model calls are handled server-side."
+    },
+    {
+      "title": "Model fallback",
+      "text": "Server code includes fallback handling for model selection."
+    }
+  ],
+  "limitations": [
+    "Public demo and complete recommendation workflow have not been independently verified."
+  ],
+  "evidence": [
+    {
+      "label": "Repository",
+      "url": "https://github.com/marjan-ahmed/gitquest"
+    },
+    {
+      "label": "Server source",
+      "url": "https://github.com/marjan-ahmed/gitquest/blob/main/server.ts"
+    }
+  ],
+  "metrics": [],
+  "featured": false,
+  "draft": false,
+  "cover": "",
+  "screenshots": [],
+  "blocks": [],
+  "seo": {
+    "title": "GitQuest",
+    "description": "A developer-oriented exploration tool for navigating GitHub repositories and surfacing relevant contribution opportunities."
+  },
+  "coverAlt": ""
+}

@@ -1,0 +1,62 @@
+{
+  "slug": "humanoid-textbook",
+  "title": "Humanoid Textbook",
+  "domain": "applied-ai",
+  "order": 3,
+  "status": "Public frontend",
+  "summary": "An AI-native textbook combining structured educational content with retrieval-assisted explanations.",
+  "stack": [
+    "Docusaurus",
+    "React",
+    "FastAPI",
+    "Qdrant",
+    "OpenAI Agents SDK",
+    "Better Auth"
+  ],
+  "source": "https://github.com/marjan-ahmed/humanoid-textbook",
+  "live": "https://marjan-ahmed.github.io/humanoid-textbook/",
+  "liveLabel": "Open textbook",
+  "role": "Project contribution details pending confirmation.",
+  "problem": "Long educational documents need a navigable structure and a way to retrieve relevant passages for questions.",
+  "architecture": "A static Docusaurus frontend is complemented by a FastAPI retrieval service, vector storage and a separate authentication service.",
+  "nodes": [
+    "MDX textbook",
+    "Auth service",
+    "RAG API",
+    "Qdrant"
+  ],
+  "decisions": [
+    {
+      "title": "Separate content and retrieval",
+      "text": "The book remains navigable independently of the assistant."
+    },
+    {
+      "title": "Authentication boundary",
+      "text": "A dedicated auth service separates identity from the retrieval service."
+    }
+  ],
+  "limitations": [
+    "Public frontend was accessible in the earlier audit; authenticated retrieval and backend uptime were not verified."
+  ],
+  "evidence": [
+    {
+      "label": "Backend source",
+      "url": "https://github.com/marjan-ahmed/humanoid-textbook/tree/main/backend"
+    },
+    {
+      "label": "Source repository",
+      "url": "https://github.com/marjan-ahmed/humanoid-textbook"
+    }
+  ],
+  "metrics": [],
+  "featured": true,
+  "draft": false,
+  "cover": "",
+  "screenshots": [],
+  "blocks": [],
+  "seo": {
+    "title": "Humanoid Textbook",
+    "description": "An AI-native textbook combining structured educational content with retrieval-assisted explanations."
+  },
+  "coverAlt": ""
+}

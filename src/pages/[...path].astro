@@ -1,0 +1,8 @@
+---
+import {loadContent,routes} from '../data/content.mjs';
+import {renderPage} from '../data/render.mjs';
+export function getStaticPaths(){const data=loadContent();return routes(data).map(route=>({params:{path:route==='/'?undefined:route.slice(1,-1)},props:{route}}));}
+const {route}=Astro.props;
+const html=renderPage(route,loadContent());
+---
+<Fragment set:html={html}/>

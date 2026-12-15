@@ -1,0 +1,57 @@
+{
+  "slug": "flame-freefall",
+  "title": "Flame Freefall",
+  "domain": "applied-ai",
+  "order": 7,
+  "status": "Research prototype",
+  "summary": "A source-linked research record explorer emphasizing provenance, deterministic navigation and retrieval-assisted reading.",
+  "stack": [
+    "Next.js",
+    "TypeScript",
+    "FastAPI",
+    "ChatKit",
+    "pgvector"
+  ],
+  "source": "https://github.com/marjan-ahmed/flame-freefall",
+  "live": "https://marjan-ahmed.github.io/flame-freefall/",
+  "liveLabel": "Advertised research explorer",
+  "role": "Individual contribution details pending confirmation.",
+  "problem": "Scientific records need transparent links between claims and sources so users can understand where information comes from.",
+  "architecture": "A deterministic browser explorer provides the primary evidence navigation. An optional assistant layer retrieves source-linked records.",
+  "nodes": [
+    "Research records",
+    "Evidence index",
+    "Explorer UI",
+    "Retrieval layer"
+  ],
+  "decisions": [
+    {
+      "title": "Provenance first",
+      "text": "Keep source references visible alongside records."
+    },
+    {
+      "title": "Deterministic interface",
+      "text": "Make filtering and navigation useful independently of generated answers."
+    }
+  ],
+  "limitations": [
+    "Advertised deployment was not independently verified. No scientific accuracy benchmark is claimed."
+  ],
+  "evidence": [
+    {
+      "label": "Repository",
+      "url": "https://github.com/marjan-ahmed/flame-freefall"
+    }
+  ],
+  "metrics": [],
+  "featured": false,
+  "draft": false,
+  "cover": "",
+  "screenshots": [],
+  "blocks": [],
+  "seo": {
+    "title": "Flame Freefall",
+    "description": "A source-linked research record explorer emphasizing provenance, deterministic navigation and retrieval-assisted reading."
+  },
+  "coverAlt": ""
+}

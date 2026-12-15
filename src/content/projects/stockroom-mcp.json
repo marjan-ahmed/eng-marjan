@@ -1,0 +1,91 @@
+{
+  "slug": "stockroom-mcp",
+  "title": "Stockroom MCP",
+  "domain": "agent-infrastructure",
+  "order": 1,
+  "status": "Released · bootcamp implementation",
+  "summary": "An authenticated, multi-tenant sales assistant with MCP tools, interactive widgets and controlled business operations.",
+  "stack": [
+    "TypeScript",
+    "MCP",
+    "Cloudflare Workers",
+    "Better Auth",
+    "Neon",
+    "PostgreSQL"
+  ],
+  "source": "https://github.com/marjan-ahmed/learn-mcp/tree/main/step-18-deploy-and-test",
+  "live": "https://learn-mcp-step-18.marjan-ahmed.workers.dev/mcp",
+  "liveLabel": "Authenticated MCP endpoint",
+  "role": "Bootcamp implementation and deployment; original curriculum credited in source. Individual contribution boundaries to confirm.",
+  "problem": "Business data needs a reliable interface for assistants without compromising tenant boundaries or granting unrestricted write access.",
+  "architecture": "A Worker exposes MCP tools and widgets. Authentication resolves company context before database access. Tenant-scoped transactions, durable state and asynchronous processing separate the main responsibilities.",
+  "nodes": [
+    "AI clients",
+    "MCP Worker",
+    "Tenant scope",
+    "Neon / state"
+  ],
+  "decisions": [
+    {
+      "title": "Tenant boundaries",
+      "text": "The tenant transaction helper sets a local tenant context and centralizes transaction management."
+    },
+    {
+      "title": "Release discipline",
+      "text": "CI checks architecture boundaries and runs tests; staging evaluation and approval precede production deployment."
+    },
+    {
+      "title": "Explicit mutations",
+      "text": "Scope checks and confirmation paths distinguish reads from writes."
+    }
+  ],
+  "limitations": [
+    "Release notes document incomplete cross-client testing and one inconsistent result between clients.",
+    "The endpoint was documented as deployed; this portfolio does not independently exercise authenticated production calls."
+  ],
+  "evidence": [
+    {
+      "label": "Release notes",
+      "url": "https://github.com/marjan-ahmed/learn-mcp/blob/main/step-18-deploy-and-test/NOTES.md"
+    },
+    {
+      "label": "CI run",
+      "url": "https://github.com/marjan-ahmed/learn-mcp/actions/runs/49149788126"
+    },
+    {
+      "label": "Architecture rules",
+      "url": "https://github.com/marjan-ahmed/learn-mcp/blob/main/step-18-deploy-and-test/ARCHITECTURE.md"
+    },
+    {
+      "label": "Tenant layer",
+      "url": "https://github.com/marjan-ahmed/learn-mcp/blob/main/step-18-deploy-and-test/src/db/tenant.ts"
+    }
+  ],
+  "metrics": [
+    {
+      "value": "507/507",
+      "label": "Tests passed",
+      "note": "Reported in release notes; referenced CI run verified successful."
+    },
+    {
+      "value": "28",
+      "label": "MCP tools",
+      "note": "Documented in client test plan."
+    },
+    {
+      "value": "4",
+      "label": "Interactive widgets",
+      "note": "Widget source directories present."
+    }
+  ],
+  "featured": true,
+  "draft": false,
+  "cover": "",
+  "screenshots": [],
+  "blocks": [],
+  "seo": {
+    "title": "Stockroom MCP",
+    "description": "An authenticated, multi-tenant sales assistant with MCP tools, interactive widgets and controlled business operations."
+  },
+  "coverAlt": ""
+}

@@ -1,0 +1,6 @@
+---
+import {loadContent} from '../data/content.mjs';
+import {renderPage} from '../data/render.mjs';
+const html=renderPage('/404/',loadContent());
+---
+<Fragment set:html={html}/>
