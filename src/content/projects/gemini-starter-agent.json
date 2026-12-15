@@ -1,8 +1,10 @@
 {
+  "title": "Gemini Starter Agentic",
   "slug": "gemini-starter-agent",
-  "title": "Gemini Starter Agent",
   "domain": "developer-tools",
   "order": 6,
+  "draft": false,
+  "featured": false,
   "status": "Published package",
   "summary": "A Python CLI package for scaffolding agent projects with configurable model providers.",
   "stack": [
@@ -46,15 +48,9 @@
       "url": "https://github.com/marjan-ahmed/gemini-starter-agent"
     }
   ],
-  "metrics": [],
-  "featured": false,
-  "draft": false,
-  "cover": "",
-  "screenshots": [],
-  "blocks": [],
   "seo": {
     "title": "Gemini Starter Agent",
-    "description": "A Python CLI package for scaffolding agent projects with configurable model providers."
-  },
-  "coverAlt": ""
+    "description": "A Python CLI package for scaffolding agent projects with configurable model providers.",
+    "noindex": false
+  }
 }
