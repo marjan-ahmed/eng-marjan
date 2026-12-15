@@ -42,6 +42,7 @@ try{
  for(const [width,height] of [[320,760],[390,844],[768,1024],[1440,1000]]){
   await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});await call('Page.navigate',{url:target});await until(async()=>{try{return await evaluate('location.href==='+JSON.stringify(target)+'&&document.readyState==="complete"&&!!document.querySelector(".archive-layout")&&document.querySelector("#theme-toggle").hasAttribute("aria-pressed")')}catch{return false}});
   await evaluate('document.fonts.ready.then(()=>true)');
+  await until(async()=>await evaluate('(()=>{const i=document.querySelector(".profile-portrait img");return !!i&&i.complete&&i.naturalWidth===256&&i.naturalHeight===320})()'),5000,'portrait decoded');
   // Use the actual theme control, rather than mutating state behind its back.
   await evaluate('(()=>{const b=document.querySelector("#theme-toggle");if(b.getAttribute("aria-pressed")==="true")b.click();scrollTo(0,0);return true})()');
   assert.equal(await evaluate('document.querySelector("#theme-toggle").getAttribute("aria-pressed")'),'false');
