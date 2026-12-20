@@ -52,7 +52,7 @@ Secrets: `LINKEDIN_ACCESS_TOKEN` (needs `openid`, `profile`, `w_member_social`) 
 
 ## 5. Human gate
 
-This layer is the project's human-in-the-loop design. [human-in-the-loop.md](human-in-the-loop.md) lists every control point and where it is in the code.
+This layer is the project's human-in-the-loop design. The [README](../README.md#human-in-the-loop) lists every control point and where it is in the code.
 
 `submit_for_review` opens a pull request and nothing more. It never merges. The article goes live when you merge, because the merge commit triggers the deploy. The LinkedIn post follows from the workflow in layer 3.
 

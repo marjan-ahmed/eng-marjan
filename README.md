@@ -24,7 +24,7 @@ A static Astro site with CMS-editable content, every claim linked to evidence, a
 
 1. **Git is the source of truth.** Content is JSON in the repo, edited through a CMS or a pull request, validated and deployed by Actions on every commit.
 2. **Write once, syndicate once.** A post goes on the site first. After the deploy, a workflow sends it to LinkedIn, one time per post.
-3. **Agents propose, people decide.** This is a [human-in-the-loop](docs/human-in-the-loop.md) design. A Portfolio MCP server lets an AI draft articles and graphics, but only ever opens a pull request. Nothing goes live until a person merges it.
+3. **Agents propose, people decide.** This is a [human-in-the-loop](#human-in-the-loop) design. A Portfolio MCP server lets an AI draft articles and graphics, but only ever opens a pull request. Nothing goes live until a person merges it.
 
 Built in about 5½ days, over two sittings, and by the author's account entirely from a phone with ChatGPT and Claude. See [how it was built](docs/how-it-was-built.md).
 
@@ -60,7 +60,6 @@ Set `SITE_URL=https://marjan-ahmed.github.io/eng-marjan` for production-style bu
 
 | Guide | Covers |
 |---|---|
-| [docs/human-in-the-loop.md](docs/human-in-the-loop.md) | How the project follows a human-in-the-loop pattern, control by control |
 | [docs/architecture.md](docs/architecture.md) | The five layers, MCP tools, write limits, the human gate and known limitations |
 | [docs/how-it-was-built.md](docs/how-it-was-built.md) | The build story, time taken, technical details, and how it compares with existing tools |
 | [docs/content-editing.md](docs/content-editing.md) | Editing projects, domains and identity; media; deployment |
@@ -82,6 +81,35 @@ skills/             writing and graphics skills for AI agents
 docs/               guides and the social preview image
 .github/            workflows, issue and PR templates, Dependabot
 ```
+
+## Human in the loop
+
+The agent can propose. Only the owner can publish. That is the whole design, and it works through these control points, in the order a post meets them:
+
+| # | Control | What it does |
+|---|---|---|
+| 1 | Owner-only access | OAuth, and the server accepts exactly one user ID (`mcp/oauth.ts`). |
+| 2 | Narrow write scope | The agent writes only to `ai-content/*` branches and to article, graphic and CMS-content paths. It can't touch `main`, workflows or code (`putBranchFile` in `mcp/github.ts`). |
+| 3 | Grounding | `get_portfolio_context` and `list_articles` give the agent real project facts and existing slugs to draft from. |
+| 4 | Safe draft defaults | New and updated articles are saved with `draft: true` and `publishToLinkedIn: false`. |
+| 5 | Preview | `preview_article` shows the full staged article and graphic before anyone proposes publishing. |
+| 6 | Completeness checks | `submit_for_review` refuses an article with no title, summary or body, or a cover image with no alt text. |
+| 7 | **The approval gate** | `submit_for_review` opens a pull request and returns `AWAITING_HUMAN_APPROVAL`. There is no merge call anywhere in the server (checked in the code), so the agent can't publish. |
+| 8 | Confirmed deletes | `delete_project` only proposes removal in a pull request, and the slug must be typed back as `confirmSlug`. |
+| 9 | Publish after a human merge | The merge triggers the deploy. The LinkedIn workflow then runs, only for posts with `publishToLinkedIn: true`. |
+| 10 | Verify, don't assume | `get_publish_status` reads the real article and the saved LinkedIn receipt from `main`. |
+
+A run looks like this: you ask an agent for an article, it drafts and previews on an `ai-content/<slug>` branch, and it calls `submit_for_review`. A pull request appears and nothing is public. You read the diff, check the LinkedIn flag and merge. The site deploys, LinkedIn gets the post once, and a receipt is saved. The "evidence over claims" article went through exactly this path; the merged pull requests and the "Record LinkedIn publishing state" commits are in the history.
+
+The patterns used are an approval gate before an irreversible action, draft then review then publish, least privilege, and confirmed destructive actions.
+
+Where it isn't airtight:
+
+- **LinkedIn is opt-out at review time.** Drafts start with it off, but `submit_for_review` defaults `publishToLinkedIn` to true. Check the flag in the pull request before you merge.
+- **One merge approves both** the site and the LinkedIn post. There's no separate confirmation for LinkedIn.
+- **The gate is only as strong as the merge button.** Whether branch protection or required reviews are on for `main` isn't checked here (unverified).
+- **Drafts are visible early.** The repo is public, so an unmerged `ai-content/*` branch and its pull request can be read by anyone.
+- **A person has to read the diff.** The tools make that easy but can't make it happen.
 
 ## Known limitations
 
