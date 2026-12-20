@@ -21,3 +21,8 @@ A new `/blog/` archive and individual article routes use `src/content/posts/*.js
 
 ### Publish to LinkedIn
 Configure a fresh Actions secret LINKEDIN_ACCESS_TOKEN with openid, profile and w_member_social. LINKEDIN_PERSON_URN is optional and checks the token identity. In Pages CMS, enable Publish to LinkedIn and turn off Draft. After a successful Pages deployment the workflow publishes the article text and link publicly. Keep slugs stable. Each slug is sent once; pending-review state requires checking LinkedIn manually before deleting the state file and retrying. Tokens expire; replace securely. No images are uploaded. The previous read importer is manual only and requires separate restricted read permission.
+
+
+## AI-assisted publishing through Portfolio MCP
+
+The repository includes a local stdio portfolio MCP server and two reusable skills for writing and visual graphics. Agents can draft articles, stage branded images, preview results and open a human-approval pull request. **No AI-generated article is posted to the public portfolio or LinkedIn without a PR merge.** See [MCP setup](mcp/README.md). Existing Pages CMS editing still works; an optional cover image, alt text, and LinkedIn-specific caption are now supported. Public GitHub staging branches/PRs are visible to others.

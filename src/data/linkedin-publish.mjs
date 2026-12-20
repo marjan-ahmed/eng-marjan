@@ -11,7 +11,7 @@ export function validateLinkedInUploadUrl(value){
  return url;
 }
 export async function uploadLinkedInImage({token,headers,version,author,cover,altText,imageData,request=fetch}){
- if(!/^\\/uploads\\/[a-zA-Z0-9_.-]+\\.(png|webp|jpe?g|avif)$/i.test(cover)||cover.includes('..'))throw Error('Invalid image path');
+ if(!/^\/uploads\/[a-zA-Z0-9_.-]+\.(png|webp|jpe?g|avif)$/i.test(cover)||cover.includes('..'))throw Error('Invalid image path');
  if(!altText||!altText.trim())throw Error('LinkedIn images need alt text');
  if(imageData.length>5*1024*1024||imageData.length<64)throw Error('Image must be between 64 bytes and 5 MB');
  const versionHeaders={...headers,'LinkedIn-Version':version,'X-Restli-Protocol-Version':'2.0.0'};
@@ -20,7 +20,7 @@ export async function uploadLinkedInImage({token,headers,version,author,cover,al
  const value=(await init.json()).value;
  if(!/^urn:li:image:[A-Za-z0-9_-]+$/.test(value?.image||''))throw Error('Invalid LinkedIn image URN');
  const uploadUrl=validateLinkedInUploadUrl(value.uploadUrl);
- const type=cover.endsWith('.png')?'image/png':/\\.jpe?g$/i.test(cover)?'image/jpeg':cover.endsWith('.webp')?'image/webp':'image/avif';
+ const type=cover.endsWith('.png')?'image/png':/\.jpe?g$/i.test(cover)?'image/jpeg':cover.endsWith('.webp')?'image/webp':'image/avif';
  const put=await request(uploadUrl.toString(),{method:'PUT',headers:{Authorization:'Bearer '+token,'Content-Type':type},body:imageData,redirect:'error'});
  if(!put.ok)throw Error('LinkedIn image upload HTTP '+put.status);
  return {id:value.image,altText:altText.trim().slice(0,400)};
