@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {POST, GET, DELETE, OPTIONS} from './api/mcp.js';
 import {MAX_HTTP_BODY,handleMcp} from './http.js';
 
-const names = ['get_portfolio_context','list_articles','create_article','update_article','create_branded_graphic','upload_image','preview_article','submit_for_review','get_publish_status'].sort();
+const names = ['get_portfolio_context','list_articles','create_article','update_article','create_branded_graphic','upload_image','preview_article','submit_for_review','get_publish_status','list_cms_content','get_cms_content','create_cms_project','update_cms_content','archive_project','delete_project'].sort();
 const token = 'a'.repeat(43); // Fixture only; never a production credential.
 const url = 'https://mcp.example.invalid/mcp';
 const baseHeaders = {Accept:'application/json, text/event-stream','Content-Type':'application/json'};
@@ -63,7 +63,7 @@ test('authenticated remote MCP transport', async t=>{
     assert.equal((await POST(request('POST',rpc('tools/list'),{...authHeaders,Origin:'null'}))).status,403);
     delete process.env.MCP_ALLOWED_ORIGINS;
   });
-  await t.test('legacy initialization and SSE list return all nine tools without a session',async()=>{
+  await t.test('legacy initialization and SSE list return all fifteen tools without a session',async()=>{
     const init=await POST(request('POST',rpc('initialize',{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'remote-test',version:'1'}})));
     assert.equal(init.status,200);
     assert.equal(init.headers.get('mcp-session-id'),null);
@@ -78,7 +78,7 @@ test('authenticated remote MCP transport', async t=>{
     assert.equal((await GET(request('GET'))).status,405);
     assert.equal((await DELETE(request('DELETE'))).status,405);
   });
-  await t.test('modern discovery and tools/list use the same nine tools',async()=>{
+  await t.test('modern discovery and tools/list use the same fifteen tools',async()=>{
     const _meta={'io.modelcontextprotocol/protocolVersion':'2026-07-28','io.modelcontextprotocol/clientInfo':{name:'remote-test',version:'1'},'io.modelcontextprotocol/clientCapabilities':{}};
     for (const method of ['server/discover','tools/list']){
       const result=await POST(request('POST',rpc(method,{_meta}),{...authHeaders,'MCP-Protocol-Version':'2026-07-28','Mcp-Method':method}));

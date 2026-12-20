@@ -133,7 +133,7 @@ export function createServer(){
   const path=cmsPath(kind,slug);const file=await getFile(path);if(!file||file.sha!==revision)throw Error('Content changed or missing; read latest revision first');
   const validated=(kind==='projects'?projectPatch:kind==='domains'?domainPatch:sitePatch).parse(patch);
   if(!Object.keys(validated).length)throw Error('Empty patch');
-  if(kind==='projects'&&'domain' in validated&&validated.domain&&!await getFile(cmsPath('domains',validated.domain)))throw Error('Unknown domain');
+  if(kind==='projects'&&'domain' in validated&&validated.domain&&!await getFile(cmsPath('domains',String(validated.domain))))throw Error('Unknown domain');
   return proposeCms(path,{...JSON.parse(file.text),...validated},'Review CMS update: '+kind+' '+(slug||'profile'));
  }));
  server.registerTool('create_cms_project',{description:'Create a new portfolio project as a hidden draft, with review PR. Use verified project facts only.',inputSchema:z.object({slug:z.string(),title:short,domain:short,description:long,source:url,stack:z.array(short).max(50).optional()})},guarded(async(input)=>{
