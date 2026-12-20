@@ -16,6 +16,18 @@ A static Astro site with CMS-editable content, every claim linked to evidence, a
 
 </div>
 
+## The problem and the solution
+
+**The problem.** A personal site for non-technical visitors doesn't help the engineers and product leads who want proof of how you build. Keeping a site, a blog and LinkedIn in step by hand is tedious enough that it stops happening. And letting an AI agent write straight to a public site risks publishing claims nobody checked.
+
+**The solution.** An engineering archive where every claim sits next to its evidence, built on three pieces:
+
+1. **Git is the source of truth.** Content is JSON in the repo, edited through a CMS or a pull request, validated and deployed by Actions on every commit.
+2. **Write once, syndicate once.** A post goes on the site first. After the deploy, a workflow sends it to LinkedIn, one time per post.
+3. **Agents propose, people decide.** A Portfolio MCP server lets an AI draft articles and graphics, but only ever opens a pull request. Nothing goes live until it is merged.
+
+Built in about 5½ days, over two sittings, and by the author's account entirely from a phone with ChatGPT and Claude. See [how it was built](docs/how-it-was-built.md).
+
 ## What this is
 
 A person-first portfolio page, a blog with RSS, and the tooling behind both.
@@ -49,7 +61,7 @@ Set `SITE_URL=https://marjan-ahmed.github.io/eng-marjan` for production-style bu
 | Guide | Covers |
 |---|---|
 | [docs/architecture.md](docs/architecture.md) | The five layers, MCP tools, write limits, the human gate and known limitations |
-| [docs/journey.md](docs/journey.md) | How the project evolved, and how it compares with existing tools |
+| [docs/how-it-was-built.md](docs/how-it-was-built.md) | The build story, time taken, technical details, and how it compares with existing tools |
 | [docs/content-editing.md](docs/content-editing.md) | Editing projects, domains and identity; media; deployment |
 | [docs/blog-and-linkedin.md](docs/blog-and-linkedin.md) | Writing posts, RSS, LinkedIn publishing |
 | [docs/portfolio-mcp.md](docs/portfolio-mcp.md) | AI-assisted publishing and its review rules |
