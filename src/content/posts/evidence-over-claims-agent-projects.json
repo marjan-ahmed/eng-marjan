@@ -15,5 +15,7 @@
   ],
   "source": "manual",
   "publishToLinkedIn": false,
-  "linkedinCaption": ""
+  "linkedinCaption": "",
+  "cover": "/uploads/ai-evidence-over-claims-agent-projects.svg",
+  "coverAlt": "Branded graphic in the eng.marjan orange palette with the headline Evidence over claims and a subtitle about agent project evals, failures and limits."
 }
