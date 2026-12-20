@@ -48,6 +48,7 @@ Set `SITE_URL=https://marjan-ahmed.github.io/eng-marjan` for production-style bu
 
 | Guide | Covers |
 |---|---|
+| [docs/journey.md](docs/journey.md) | How the project evolved, and how it compares with existing tools |
 | [docs/content-editing.md](docs/content-editing.md) | Editing projects, domains and identity; media; deployment |
 | [docs/blog-and-linkedin.md](docs/blog-and-linkedin.md) | Writing posts, RSS, LinkedIn publishing |
 | [docs/portfolio-mcp.md](docs/portfolio-mcp.md) | AI-assisted publishing and its review rules |
