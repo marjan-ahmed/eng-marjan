@@ -14,8 +14,8 @@
     "Open source"
   ],
   "source": "manual",
-  "publishToLinkedIn": false,
-  "linkedinCaption": "",
+  "publishToLinkedIn": true,
+  "linkedinCaption": "Most AI portfolios read like launch posts. I wrote mine more like a lab notebook: what each project does, where the code lives, and where it still breaks.\n\nThe clearest example is Stockroom MCP's evaluation. On a 20-prompt suite, Claude produced 17 clean passes on its first run and ChatGPT produced 12, with 7 failures and one prompt that never ran. That gap drove lookup, report and dashboard changes rather than a clean score.\n\nThe write-up also covers AI Employee Vault, Humanoid Textbook, Flame Freefall, Hekto Marketplace and USTAZ, with the limitations stated for each.\n\n#AIAgents #MCP #ClaudeCode #SoftwareEngineering",
   "cover": "/uploads/ai-evidence-over-claims-agent-projects.svg",
   "coverAlt": "Branded graphic in the eng.marjan orange palette with the headline Evidence over claims and a subtitle about agent project evals, failures and limits."
 }
