@@ -48,6 +48,7 @@ Set `SITE_URL=https://marjan-ahmed.github.io/eng-marjan` for production-style bu
 
 | Guide | Covers |
 |---|---|
+| [docs/architecture.md](docs/architecture.md) | The five layers, MCP tools, write limits, the human gate and known limitations |
 | [docs/journey.md](docs/journey.md) | How the project evolved, and how it compares with existing tools |
 | [docs/content-editing.md](docs/content-editing.md) | Editing projects, domains and identity; media; deployment |
 | [docs/blog-and-linkedin.md](docs/blog-and-linkedin.md) | Writing posts, RSS, LinkedIn publishing |
@@ -68,6 +69,14 @@ skills/             writing and graphics skills for AI agents
 docs/               guides and the social preview image
 .github/            workflows, issue and PR templates, Dependabot
 ```
+
+## Known limitations
+
+- Draft branches created by the MCP server (`ai-content/*`) are publicly readable, because the repo is public.
+- Pull requests opened by the MCP server turn LinkedIn publishing on by default. Check the flag before merging.
+- LinkedIn tokens expire, and LinkedIn-to-site sync is manual-only.
+
+Details are in [docs/architecture.md](docs/architecture.md#known-limitations).
 
 ## Contributing
 
