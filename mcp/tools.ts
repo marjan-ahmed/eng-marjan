@@ -1,6 +1,7 @@
 import {McpServer} from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import sharp from 'sharp';
+import {writingGuide,graphicsGuide} from './guides.js';
 import {assertSlug,safeText,makeDraft,brandedSvg,draftBranch,imagePath,imagePublicPath} from './core.js';
 import {repository,api,getFile,listDirectory,readJson,ensureBranch,putBranchFile,openReview} from './github.js';
 
@@ -97,5 +98,19 @@ export function createServer(){
   const state=await readJson('src/content/linkedin-state/'+assertSlug(slug)+'.json','main');
   return {portfolio:article?article.draft?'draft_on_main':'committed_on_main':'not_on_main',linkedIn:state||'no_receipt_yet',blogUrl:article&&!article.draft?'https://marjan-ahmed.github.io/eng-marjan/blog/'+slug+'/':null,linkedInUrl:state?.urn?'https://www.linkedin.com/feed/update/'+state.urn+'/':null};
  }));
+
+ server.registerResource('engineering-writing-guide','portfolio://guides/engineering-writing',{
+   title:'Engineering writing guide',description:'Verified-source portfolio article writing policy and PR review workflow',mimeType:'text/markdown'
+ },async uri=>({contents:[{uri:uri.href,mimeType:'text/markdown',text:writingGuide}]}));
+ server.registerResource('visual-graphics-guide','portfolio://guides/visual-graphics',{
+   title:'Portfolio graphics guide',description:'Original branded visuals and image accessibility requirements',mimeType:'text/markdown'
+ },async uri=>({contents:[{uri:uri.href,mimeType:'text/markdown',text:graphicsGuide}]}));
+ server.registerPrompt('draft-engineering-article',{
+   title:'Draft portfolio engineering article',description:'Draft a verified technical article without publishing',argsSchema:z.object({topic:z.string().min(3).max(250)})
+ },({topic})=>({messages:[{role:'user' as const,content:{type:'text' as const,text:writingGuide+'\n\nTopic: '+topic+'\nUse the available MCP tools to prepare a GitHub review draft. Do not merge.'}}]}));
+ server.registerPrompt('design-linkedin-graphic',{
+   title:'Design a branded LinkedIn graphic',description:'Prepare a branded visual with accessible alt text, staged for review only',argsSchema:z.object({topic:z.string().min(3).max(250),slug:z.string().min(1).max(72)})
+ },({topic,slug})=>({messages:[{role:'user' as const,content:{type:'text' as const,text:graphicsGuide+'\n\nTopic: '+topic+'\nDraft slug: '+slug+'\nStage one visual for human review, never publish directly.'}}]}));
+
  return server;
 }
