@@ -63,6 +63,8 @@ export async function handleMcp(request: Request): Promise<Response> {
   let granted=staticMatch;
   if(!granted&&oauth&&supplied.includes('.'))granted=!!(await verifyOAuthToken(supplied));
   if(!granted){
+    if(!supplied)console.warn('[mcp-auth] missing_or_malformed_bearer');
+    else if(!oauth||!supplied.includes('.'))console.warn('[mcp-auth] unsupported_or_invalid_bearer');
     const challenge=oauth
       ? 'Bearer resource_metadata="'+new URL('/.well-known/oauth-protected-resource/mcp',oauth.resource).toString()+'", scope="'+oauth.scope+'"'
       : 'Bearer realm="eng-marjan-mcp"';

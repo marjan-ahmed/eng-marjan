@@ -43,22 +43,28 @@ async function trustedKeySet(issuer:string,refresh=false){
  cached={key:address,keys,until:Date.now()+5*60*1000};
  return keys;
 }
+// Log only fixed reason codes; never tokens, claims, identifiers or headers.
+function denied(reason:string):null {
+ console.warn('[mcp-auth] '+reason);
+ return null;
+}
 export async function verifyOAuthToken(token:string):Promise<OAuthIdentity|null>{
  const cfg=oauthSettings();
- if(!cfg||token.length>12000)return null;
+ if(!cfg||token.length>12000)return denied('configuration_or_token_length');
  const parts=token.split('.');
- if(parts.length!==3)return null;
+ if(parts.length!==3)return denied('jwt_format');
  try{
   const header=b64Json(parts[0]),claims=b64Json(parts[1]);
-  if(header.alg!=='RS256'||typeof header.kid!=='string'||header.kid.length>180||!header.kid||header.crit)return null;
-  if(claims.iss!==cfg.issuer||claims.sub!==cfg.owner)return null;
+  if(header.alg!=='RS256'||typeof header.kid!=='string'||header.kid.length>180||!header.kid||header.crit)return denied('jwt_header');
+  if(claims.iss!==cfg.issuer)return denied('issuer_mismatch');
+  if(claims.sub!==cfg.owner)return denied('owner_mismatch');
   const audience=claims.aud;
-  if(!(audience===cfg.resource||(Array.isArray(audience)&&audience.includes(cfg.resource))))return null;
+  if(!(audience===cfg.resource||(Array.isArray(audience)&&audience.includes(cfg.resource))))return denied('audience_mismatch');
   const now=Math.floor(Date.now()/1000);
-  if(!Number.isSafeInteger(claims.exp)||claims.exp<=now||claims.exp>now+86400)return null;
-  if(!Number.isSafeInteger(claims.iat)||claims.iat>now+60||claims.iat<now-86400)return null;
-  if(claims.nbf!==undefined&&(!Number.isSafeInteger(claims.nbf)||claims.nbf>now+60))return null;
-  if(typeof claims.scope!=='string'||!claims.scope.split(/\s+/).includes(cfg.scope))return null;
+  if(!Number.isSafeInteger(claims.exp)||claims.exp<=now||claims.exp>now+86400)return denied('expiration_invalid');
+  if(!Number.isSafeInteger(claims.iat)||claims.iat>now+60||claims.iat<now-86400)return denied('issued_at_invalid');
+  if(claims.nbf!==undefined&&(!Number.isSafeInteger(claims.nbf)||claims.nbf>now+60))return denied('not_before_invalid');
+  if(typeof claims.scope!=='string'||!claims.scope.split(/\s+/).includes(cfg.scope))return denied('scope_missing');
   for(let attempt=0;attempt<2;attempt++){
    const keys=await trustedKeySet(cfg.issuer,attempt===1);
    const matches=keys.keys.filter(k=>k.kid===header.kid&&k.kty==='RSA'&&(!k.alg||k.alg==='RS256')&&(!k.use||k.use==='sig')&&typeof k.n==='string'&&typeof k.e==='string');
@@ -68,8 +74,8 @@ export async function verifyOAuthToken(token:string):Promise<OAuthIdentity|null>
    verifier.update(parts[0]+'.'+parts[1]);verifier.end();
    if(verifier.verify(createPublicKey({key:matches[0],format:'jwk'}),signature))
     return {sub:claims.sub,issuer:cfg.issuer,audience:cfg.resource,scope:claims.scope.split(/\s+/)};
-   return null;
+   return denied('signature_invalid');
   }
- }catch{/* Invalid, expired, malformed, untrusted or unavailable token. */}
- return null;
+  return denied('signing_key_missing');
+ }catch{return denied('jwt_parse_or_key_verification_error');}
 }
