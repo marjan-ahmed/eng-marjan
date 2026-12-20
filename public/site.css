@@ -83,7 +83,7 @@ ul,ol{padding:0}
 .secondary-button{background:transparent;color:var(--ink);border-color:var(--line-strong)}
 .primary-button:hover,.secondary-button:hover{text-decoration:none;opacity:.85}
 .profile-portrait{justify-self:end;width:200px;text-align:left}
-.profile-portrait img{width:200px;height:200px;object-fit:cover;object-position:50% 22%;border-radius:50%;border:1px solid var(--line);box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--clay)}
+.profile-portrait img{width:200px;height:200px;object-fit:cover;object-position:50% 50%;border-radius:50%;border:1px solid var(--line);box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--clay)}
 .profile-portrait figcaption{display:grid;gap:3px;margin-top:22px}
 .profile-portrait figcaption strong{font-size:14.5px;font-weight:600}
 .profile-portrait figcaption span{color:var(--muted)}
