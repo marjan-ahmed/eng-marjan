@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {normalizeLinkedInPost} from '../src/data/linkedin.mjs';
+import {excerpt,xml} from '../src/data/blog.mjs';
+const author='urn:li:person:validMember';
+const post={id:'urn:li:share:1234567890',author,lifecycleState:'PUBLISHED',visibility:'PUBLIC',createdAt:1797789370000,commentary:'Building a useful tool.\n\nNotes from testing.'};
+const normalized=normalizeLinkedInPost(post,author);
+assert(normalized);
+assert.equal(normalized.source,'linkedin');assert.equal(normalized.draft,false);
+assert(normalized.linkedinUrl.includes(post.id));assert(normalized.body.includes('Notes'));
+assert.equal(normalizeLinkedInPost(post,author).slug,normalized.slug);
+assert.equal(normalizeLinkedInPost({...post,visibility:'CONNECTIONS'},author),null);
+assert.equal(normalizeLinkedInPost({...post,author:'urn:li:person:other'},author),null);
+assert.equal(normalizeLinkedInPost({...post,lifecycleState:'DRAFT'},author),null);
+assert.equal(normalizeLinkedInPost({...post,commentary:''},author),null);
+assert.equal(excerpt('hello   world'),'hello world');
+assert.equal(xml('<unsafe & text>'),'&lt;unsafe &amp; text&gt;');
+console.log('LinkedIn normalization, privacy checks, stable IDs and XML escaping passed.');
