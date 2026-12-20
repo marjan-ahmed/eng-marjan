@@ -143,6 +143,23 @@ export function createServer(){
   return proposeCms(path,{...input,order:100,draft:true,featured:false,stack:input.stack||[]},'Review new CMS project: '+input.slug);
  }));
 
+
+ server.registerTool('archive_project',{description:'Hide or restore a project via review PR. Read revision first.',inputSchema:z.object({slug:z.string(),revision:z.string().regex(/^[a-f0-9]{40}$/),archive:z.boolean().default(true)})},guarded(async({slug,revision,archive})=>{
+  const path=cmsPath('projects',slug);const file=await getFile(path);
+  if(!file||file.sha!==revision)throw Error('Project changed or missing; read latest revision first');
+  return proposeCms(path,{...JSON.parse(file.text),draft:archive},(archive?'Archive':'Restore')+' CMS project: '+slug);
+ }));
+ server.registerTool('delete_project',{description:'Propose removal of a project JSON only. Obtain explicit owner confirmation before calling; confirmSlug must match slug. Never merges or deletes images.',inputSchema:z.object({slug:z.string(),revision:z.string().regex(/^[a-f0-9]{40}$/),confirmSlug:z.string()})},guarded(async({slug,revision,confirmSlug})=>{
+  if(confirmSlug!==slug)throw Error('Confirmation must match project slug');
+  const path=cmsPath('projects',slug);const file=await getFile(path);
+  if(!file||file.sha!==revision)throw Error('Project changed or missing; read latest revision first');
+  const branch='ai-content/cms-'+randomUUID();await ensureBranch(branch);
+  const staged=await getFile(path,branch);if(!staged||staged.sha!==revision)throw Error('Project changed; read latest revision first');
+  await api('/contents/'+path,'DELETE',{message:'Propose deletion of CMS project '+slug,sha:revision,branch});
+  const pr=await api<{html_url:string}>('/pulls','POST',{title:'Review project deletion: '+slug,head:branch,base:'main',body:'Remove only selected project JSON. Human approval required. Images and Git history retained.'});
+  return {status:'AWAITING_HUMAN_APPROVAL',pullRequest:pr.html_url,path,branch};
+ }));
+
  server.registerResource('engineering-writing-guide','portfolio://guides/engineering-writing',{
    title:'Engineering writing guide',description:'Verified-source portfolio article writing policy and PR review workflow',mimeType:'text/markdown'
  },async uri=>({contents:[{uri:uri.href,mimeType:'text/markdown',text:writingGuide}]}));
