@@ -52,6 +52,8 @@ Secrets: `LINKEDIN_ACCESS_TOKEN` (needs `openid`, `profile`, `w_member_social`) 
 
 ## 5. Human gate
 
+This layer is the project's human-in-the-loop design. [human-in-the-loop.md](human-in-the-loop.md) lists every control point and where it is in the code.
+
 `submit_for_review` opens a pull request and nothing more. It never merges. The article goes live when you merge, because the merge commit triggers the deploy. The LinkedIn post follows from the workflow in layer 3.
 
 One detail worth knowing: `submit_for_review` takes a `publishToLinkedIn` argument that **defaults to true**. Drafts start with it off, but the call that opens the PR turns it on unless the agent passes false. So LinkedIn is opt-out at review time, and the PR diff is where you see it. Check the flag before you merge.

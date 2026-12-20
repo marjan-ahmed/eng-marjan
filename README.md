@@ -24,7 +24,7 @@ A static Astro site with CMS-editable content, every claim linked to evidence, a
 
 1. **Git is the source of truth.** Content is JSON in the repo, edited through a CMS or a pull request, validated and deployed by Actions on every commit.
 2. **Write once, syndicate once.** A post goes on the site first. After the deploy, a workflow sends it to LinkedIn, one time per post.
-3. **Agents propose, people decide.** A Portfolio MCP server lets an AI draft articles and graphics, but only ever opens a pull request. Nothing goes live until it is merged.
+3. **Agents propose, people decide.** This is a [human-in-the-loop](docs/human-in-the-loop.md) design. A Portfolio MCP server lets an AI draft articles and graphics, but only ever opens a pull request. Nothing goes live until a person merges it.
 
 Built in about 5½ days, over two sittings, and by the author's account entirely from a phone with ChatGPT and Claude. See [how it was built](docs/how-it-was-built.md).
 
@@ -60,6 +60,7 @@ Set `SITE_URL=https://marjan-ahmed.github.io/eng-marjan` for production-style bu
 
 | Guide | Covers |
 |---|---|
+| [docs/human-in-the-loop.md](docs/human-in-the-loop.md) | How the project follows a human-in-the-loop pattern, control by control |
 | [docs/architecture.md](docs/architecture.md) | The five layers, MCP tools, write limits, the human gate and known limitations |
 | [docs/how-it-was-built.md](docs/how-it-was-built.md) | The build story, time taken, technical details, and how it compares with existing tools |
 | [docs/content-editing.md](docs/content-editing.md) | Editing projects, domains and identity; media; deployment |
