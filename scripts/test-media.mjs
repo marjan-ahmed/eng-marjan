@@ -22,6 +22,11 @@ try {
   await raster({width:600,height:1000}).jpeg().withMetadata({orientation:6}).toFile(join(uploads,'test-rotated.jpg'));
   await raster({width:510,height:255}).avif().toFile(join(uploads,'test-avif.avif'));
   await raster({width:200,height:100}).png().toFile(join(uploads,'test-draft.png'));
+  await raster({width:1200,height:627}).webp().toFile(join(uploads,'test-blog.webp'));
+  mkdirSync(join(temp,'src/content/posts'),{recursive:true});
+  const blog={title:'Synthetic test article',slug:'test-blog',publishedAt:'2026-01-01T00:00:00Z',draft:false,excerpt:'Test image',body:'Synthetic article content.',tags:[],source:'manual',publishToLinkedIn:false,cover:'/uploads/test-blog.webp',coverAlt:'Synthetic article cover'};
+  save('src/content/posts/test-blog.json',blog);
+  save('src/content/posts/test-blog-draft.json',{...blog,slug:'test-blog-draft',draft:true,cover:'/uploads/test-draft.png'});
   const p='src/content/projects/stockroom-mcp.json';const project=json(p);
   project.cover='/uploads/test-cover.png';project.coverAlt='Synthetic test cover';
   project.screenshots=[{image:'/uploads/test-small.webp',alt:'Small test image',caption:'Test fixture'},{image:'/uploads/test-rotated.jpg',alt:'Rotated test image',caption:'Test fixture'},{image:'/uploads/test-avif.avif',alt:'AVIF test image',caption:'Test fixture'}];
@@ -30,7 +35,7 @@ try {
   save('src/content/projects/test-draft.json',{...project,slug:'test-draft',draft:true,cover:'/uploads/test-draft.png',coverAlt:'Private draft fixture'});
   ok('validate.mjs');ok('media.mjs');
   const manifest=json('src/data/media-manifest.json');
-  check('Four referenced published images; duplicate references deduplicated; draft excluded',()=>assert.equal(Object.keys(manifest).length,4));
+  check('Five referenced published images include article cover; duplicate references deduplicated; drafts excluded',()=>{assert(manifest[blog.cover]);assert(!manifest['/uploads/test-draft.png']);assert.equal(Object.keys(manifest).length,5);});
   check('Responsive widths 480, 768, 1200, 1920',()=>assert.match(manifest[project.cover].srcset,/480w.*768w.*1200w.*1920w/));
   check('Small images never enlarged',()=>{assert.equal(manifest['/uploads/test-small.webp'].width,320);assert.equal(manifest['/uploads/test-small.webp'].height,240);});
   check('EXIF rotation reflected in dimensions',()=>{assert.equal(manifest['/uploads/test-rotated.jpg'].width,1000);assert.equal(manifest['/uploads/test-rotated.jpg'].height,600);});

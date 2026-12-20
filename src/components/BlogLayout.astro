@@ -1,7 +1,7 @@
 ---
 import '@fontsource-variable/space-grotesk';
 import {loadContent,siteBasePath,siteUrl} from '../data/content.mjs';
-const {title,description,pathname='/blog/',type='website',publishedAt}=Astro.props;
+const {title,description,pathname='/blog/',type='website',publishedAt,image}=Astro.props;
 const {site}=loadContent();
 const prefix=siteBasePath(),canonical=siteUrl()?siteUrl()+pathname:'';
 const brand=/^#[0-9a-f]{6}$/i.test(site.brandColor||'')?site.brandColor:'#C5591A';
@@ -22,7 +22,7 @@ const profile=site.links.find(l=>l.label==='LinkedIn')?.url;
 <meta property="og:description" content={description} />
 <meta property="og:type" content={type} />
 {canonical&&<meta property="og:url" content={canonical} />}
-{canonical&&<meta property="og:image" content={siteUrl()+'/social.png'} />}
+{canonical&&<meta property="og:image" content={siteUrl()+(image||'/social.png')} />}
 {publishedAt&&<meta property="article:published_time" content={publishedAt} />}
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/svg+xml" href={prefix+'/favicon.svg'} />
