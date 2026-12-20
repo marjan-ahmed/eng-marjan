@@ -62,7 +62,7 @@ test('universal MCP OAuth JWT, issuer discovery, resources and prompts',async t=
   const jwt=sign();
   assert((await verifyOAuthToken(jwt))?.sub==='owner_123');
   const tools=await rpc('tools/list',jwt);assert.equal(tools.response.status,200);
-  assert.equal(tools.message.result.tools.length,9);
+  assert.equal(tools.message.result.tools.length,15);
   const prompts=await rpc('prompts/list',jwt);assert.equal(prompts.response.status,200);
   assert.deepEqual(prompts.message.result.prompts.map((p:{name:string})=>p.name).sort(),['design-linkedin-graphic','draft-engineering-article']);
   const resources=await rpc('resources/list',jwt);assert.equal(resources.response.status,200);
