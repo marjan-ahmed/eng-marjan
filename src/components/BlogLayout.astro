@@ -1,5 +1,8 @@
 ---
-import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
 import {loadContent,siteBasePath,siteUrl} from '../data/content.mjs';
 const {title,description,pathname='/blog/',type='website',publishedAt,image}=Astro.props;
 const {site}=loadContent();
@@ -27,14 +30,14 @@ const profile=site.links.find(l=>l.label==='LinkedIn')?.url;
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/svg+xml" href={prefix+'/favicon.svg'} />
 <link rel="alternate" type="application/rss+xml" title="Engineering notes RSS" href={prefix+'/rss.xml'} />
-<link rel="stylesheet" href={prefix+'/bauhaus-portrait.css'} />
+<link rel="stylesheet" href={prefix+'/site.css'} />
 <script>import '../data/stage.js';</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <div class="shell" id="main-top">
 <header class="masthead">
-<a class="brand-lock" href={prefix+'/'}><span class="header-symbol" aria-hidden="true">M</span><span>{site.brand||'eng.marjan'}</span></a>
+<a class="brand-lock" href={prefix+'/'}><span class="header-symbol" aria-hidden="true"></span><span>{site.brand||'eng.marjan'}</span></a>
 <nav class="header-nav" aria-label="Main navigation">
 <a href={prefix+'/#work'}>Work</a>
 <a href={prefix+'/blog/'} aria-current="page">Blog</a>
