@@ -1,0 +1,23 @@
+name: Verify blog integration
+on:
+  push:
+    branches: [feature/linkedin-blog]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: https://marjan-ahmed.github.io/eng-marjan
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - run: node scripts/test-pages-build.mjs
+      - run: node scripts/test-viewport.mjs
