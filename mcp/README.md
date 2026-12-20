@@ -1,8 +1,50 @@
 # eng.marjan Portfolio MCP v1
 
-This is a local **stdio MCP server**, built using the official TypeScript MCP SDK v2. It is not yet a hosted HTTP endpoint. Connect an MCP-capable desktop app, coding agent, or local AI client to the process.
+The portfolio MCP supports **remote Streamable HTTP** (HTTPS) as well as local stdio, using the official TypeScript SDK v2. The remote deployment is isolated from the Astro/GitHub Pages website. It accepts 2025-era MCP initialization/SSE and the 2026-07-28 per-request protocol.
 
-## Requirements
+## Deploy the remote MCP on Vercel
+
+1. Merge the reviewed feature PR into main. In Vercel, import the existing GitHub repository as a **new project** (do not replace the portfolio deployment).
+2. In project configuration, choose root directory `mcp`, Framework Preset **Other**, Node.js **22.x**. The included `mcp/vercel.json` installs the pinned dependencies and routes `/mcp` to the serverless function. Use production branch `main`.
+3. Set these **server-side environment variables** in the Vercel project before deploying:
+
+| Variable | Value |
+|---|---|
+| `GITHUB_TOKEN` | A new fine-grained GitHub token restricted to this repository: Contents read/write and Pull requests read/write. |
+| `MCP_ACCESS_TOKEN` | A new randomly generated 32-byte (43-character base64url) secret, different from GitHub/LinkedIn tokens. |
+| `MCP_ALLOWED_ORIGINS` | Optional exact comma-separated HTTPS browser origins; omit for native/server-to-server clients. |
+
+Generate your own token locally in a secure terminal (do not send the output in chat):
+```bash
+node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"
+```
+
+Deploy, then use **`https://YOUR-VERCEL-PROJECT.vercel.app/mcp`** (replace the host with the actual deployment). GitHub Pages cannot execute the MCP server. Vercel deployment protection must permit the client to reach the endpoint; the MCP's own bearer authentication remains mandatory. Do not disable MCP authentication.
+
+Example generic client connection (configuration varies by client):
+```json
+{
+  "mcpServers": {
+    "eng-marjan": {
+      "type": "streamable-http",
+      "url": "https://YOUR-VERCEL-PROJECT.vercel.app/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_PRIVATE_MCP_ACCESS_TOKEN"
+      }
+    }
+  }
+}
+```
+
+Store the access token in the AI client's private credentials/settings. Never add it to client configuration under version control. Clients requiring OAuth discovery/authorization (rather than permitting a custom bearer header) need a separate OAuth integration; this deployment does **not** implement OAuth. This is a single-owner MCP service; do not share its token or expose it to untrusted clients.
+
+The endpoint is stateless: each authenticated request uses the same tool factory and GitHub persists the draft state. JSON and SSE responses are handled by the SDK; GET/DELETE legacy session operations return 405 by design. For image uploads over HTTP, keep the base64-encoded JSON request below 4,000,000 bytes (roughly 2.8 MB of raw image data). For larger images resize/compress them before sending; the local stdio transport still allows up to 5 MiB raw images.
+
+A deployed MCP endpoint without the correct token returns HTTP 401; absent configuration returns 503. A successful authenticated initialize/tools list confirms transport but does not publish content. The LinkedIn access token stays exclusively in GitHub Actions secrets.
+
+## Local stdio (optional)
+
+### Requirements
 - Node.js 22+ and npm.
 - A local checkout of https://github.com/marjan-ahmed/eng-marjan.
 - `npm install`.
@@ -44,7 +86,7 @@ The MCP server has no tool that bypasses the PR merge gate. Do not merge AI-gene
 
 ## Supported images
 
-`create_branded_graphic` renders a simple branded original template into WebP without an image-generation API. `upload_image` accepts base64 of an externally generated PNG/JPEG/WebP/AVIF, checks size and format and converts to WebP, stripping metadata. LinkedIn publishes one cover image when present, otherwise a text-only post. Posts need alt text.
+`create_branded_graphic` renders a simple branded original template into WebP without an image-generation API. `upload_image` accepts base64 of an externally generated PNG/JPEG/WebP/AVIF, checks size and format and converts to WebP, stripping metadata. LinkedIn converts a staged cover to a JPEG before uploading it, then publishes one cover image when present, otherwise a text-only post. Posts need alt text.
 
 The image workflow uses LinkedIn's [Images API](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/images-api) to initialize image upload, send bytes to the validated signed LinkedIn upload URL and reference the resulting image URN in the [Posts API](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api). LinkedIn may change access requirements, formats, versions, or endpoints. Image publishing requires a real, authorized token and is not considered verified until a real approved image post succeeds.
 
@@ -60,13 +102,15 @@ MCP clients that support skills can load these folders. Other clients may paste 
 ```bash
 npm test
 npm run build
+# Independently test and type-check the hosted package:
+cd mcp && npm ci && npm test && npx tsc --noEmit
 ```
 
-The MCP core tests use mock/local data; they do not invoke LinkedIn or publish a PR. Run a draft-only workflow first to test the local GitHub token. Portability of the MCP client config and actual LinkedIn image permissions must be verified in the user's chosen host.
+The MCP core and HTTP tests use mock/local data; they do not invoke LinkedIn or publish a PR. Run a draft-only workflow first to test the local GitHub token. Portability of the MCP client config and actual LinkedIn image permissions must be verified in the user's chosen host.
 
 ## Limits
 
-- Stdio only; for access from a fully remote AI service, build an authenticated HTTP deployment separately (OAuth/session authorization and strict client permissions are necessary).
+- Remote hosting must be deployed and configured by the repository owner; bearer-token clients only, not OAuth-only clients.
 - No direct Pages CMS browser automation: the agent edits the same JSON/media GitHub files that Pages CMS manages.
 - Only one cover image per post is currently published to LinkedIn; not carousel/document posts.
 - Content and images in this public GitHub repo are public, even on non-main branches.
