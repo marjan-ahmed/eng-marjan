@@ -47,3 +47,7 @@ export function brandedSvg(input:{title:string;subtitle:string;eyebrow?:string;f
 export function draftBranch(slug:string){return 'ai-content/'+assertSlug(slug);}
 export function imagePath(slug:string){return 'media/uploads/ai-'+assertSlug(slug)+'.webp';}
 export function imagePublicPath(slug:string){return '/uploads/ai-'+assertSlug(slug)+'.webp';}
+
+// Generated SVG is escaped by brandedSvg; external uploads remain raster-only.
+export function graphicPath(slug:string){return 'media/uploads/ai-'+assertSlug(slug)+'.svg';}
+export function graphicPublicPath(slug:string){return '/uploads/ai-'+assertSlug(slug)+'.svg';}

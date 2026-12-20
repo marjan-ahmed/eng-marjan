@@ -128,7 +128,7 @@ The MCP server has no tool that bypasses the PR merge gate. Do not merge AI-gene
 
 ## Supported images
 
-`create_branded_graphic` renders a simple branded original template into WebP without an image-generation API. `upload_image` accepts base64 of an externally generated PNG/JPEG/WebP/AVIF, checks size and format and converts to WebP, stripping metadata. LinkedIn converts a staged cover to a JPEG before uploading it, then publishes one cover image when present, otherwise a text-only post. Posts need alt text.
+`create_branded_graphic` stages a simple escaped branded SVG template without invoking native image rendering on Vercel. The portfolio build converts it to optimized WebP, and the LinkedIn workflow converts it to JPEG. External uploads remain raster-only. `upload_image` accepts base64 of an externally generated PNG/JPEG/WebP/AVIF, checks size and format and converts to WebP, stripping metadata. LinkedIn converts a staged cover to a JPEG before uploading it, then publishes one cover image when present, otherwise a text-only post. Posts need alt text.
 
 The image workflow uses LinkedIn's [Images API](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/images-api) to initialize image upload, send bytes to the validated signed LinkedIn upload URL and reference the resulting image URN in the [Posts API](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api). LinkedIn may change access requirements, formats, versions, or endpoints. Image publishing requires a real, authorized token and is not considered verified until a real approved image post succeeds.
 

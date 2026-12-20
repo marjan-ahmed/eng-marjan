@@ -12,7 +12,7 @@ export function validateLinkedInUploadUrl(value){
  return url;
 }
 export async function uploadLinkedInImage({token,headers,version,author,cover,altText,imageData,request=fetch}){
- if(!/^\/uploads\/[a-zA-Z0-9_.-]+\.(png|webp|jpe?g|avif)$/i.test(cover)||cover.includes('..'))throw Error('Invalid image path');
+ if(!(/^\/uploads\/[a-zA-Z0-9_.-]+\.(png|webp|jpe?g|avif)$/i.test(cover)||/^\/uploads\/ai-[a-z0-9]+(?:-[a-z0-9]+)*\.svg$/.test(cover))||cover.includes('..'))throw Error('Invalid image path');
  if(!altText||!altText.trim())throw Error('LinkedIn images need alt text');
  if(imageData.length>5*1024*1024||imageData.length<64)throw Error('Image must be between 64 bytes and 5 MB');
  // LinkedIn's Images API accepts JPEG/PNG/GIF, not WebP or AVIF.
