@@ -1,8 +1,6 @@
 name: Sync authorized LinkedIn posts
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '17 */6 * * *'
 permissions:
   contents: write
 concurrency:

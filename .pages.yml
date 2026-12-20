@@ -25,6 +25,7 @@ content:
   - { name: body, label: Article body (plain text; blank lines make paragraphs), type: text, required: true }
   - { name: tags, label: Topics, type: string, list: true }
   - { name: source, label: Source (manual or linkedin), type: string, default: manual }
+  - { name: publishToLinkedIn, label: Publish to LinkedIn (one time), type: boolean, default: false }
   - { name: linkedinUrn, label: LinkedIn post ID (synced posts), type: string }
   - { name: linkedinUrl, label: Original LinkedIn post URL, type: string }
 - name: projects
