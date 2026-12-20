@@ -28,7 +28,7 @@ content:
   - { name: coverAlt, label: Graphic description (required with cover), type: string }
   - { name: linkedinCaption, label: LinkedIn-specific caption (optional), type: text }
   - { name: source, label: Source (manual or linkedin), type: string, default: manual }
-  - { name: publishToLinkedIn, label: Publish to LinkedIn (one time), type: boolean, default: false }
+  - { name: publishToLinkedIn, label: Publish to LinkedIn (one time), type: boolean, default: true }
   - { name: linkedinUrn, label: LinkedIn post ID (synced posts), type: string }
   - { name: linkedinUrl, label: Original LinkedIn post URL, type: string }
 - name: projects

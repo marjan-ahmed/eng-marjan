@@ -83,7 +83,7 @@ export function createServer(){
   const article=await parseArticle(slug);
   return {article,branch:draftBranch(slug),imageSource:article.cover?'https://github.com/'+repository()+'/blob/'+draftBranch(slug)+'/media'+article.cover:null,publicationStatus:'NOT LIVE — human PR merge required'};
  }));
- server.registerTool('submit_for_review',{description:'Create a GitHub pull request for human approval. NO automatic merge; merging PR publishes article, and LinkedIn only when explicitly opted in.',inputSchema:z.object({slug:z.string(),publishToLinkedIn:z.boolean(),linkedinCaption:z.string().max(2800).optional()})},guarded(async({slug,publishToLinkedIn,linkedinCaption})=>{
+ server.registerTool('submit_for_review',{description:'Create a GitHub pull request for human approval. NO automatic merge; merging PR publishes article, and LinkedIn by default unless the owner explicitly opts out.',inputSchema:z.object({slug:z.string(),publishToLinkedIn:z.boolean().default(true),linkedinCaption:z.string().max(2800).optional()})},guarded(async({slug,publishToLinkedIn,linkedinCaption})=>{
   const article=await parseArticle(slug);
   if(!article.title||!article.body||!article.excerpt)throw Error('Article is incomplete');
   if(article.cover&&!article.coverAlt)throw Error('Graphic requires alt text');
