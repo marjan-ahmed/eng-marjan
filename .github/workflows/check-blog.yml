@@ -18,6 +18,8 @@ jobs:
           node-version: '22'
       - run: npm install --no-audit --no-fund
       - run: npm test
+      - name: Verify standalone MCP package and TypeScript types
+        run: cd mcp && npm ci --no-audit --no-fund && npm test && npx tsc --noEmit
       - run: npm run build
       - run: node scripts/test-pages-build.mjs
       - run: node scripts/test-viewport.mjs

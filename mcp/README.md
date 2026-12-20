@@ -36,11 +36,53 @@ Example generic client connection (configuration varies by client):
 }
 ```
 
-Store the access token in the AI client's private credentials/settings. Never add it to client configuration under version control. Clients requiring OAuth discovery/authorization (rather than permitting a custom bearer header) need a separate OAuth integration; this deployment does **not** implement OAuth. This is a single-owner MCP service; do not share its token or expose it to untrusted clients.
+Store the access token in the AI client's private credentials/settings. Never add it to client configuration under version control. Clients requiring OAuth discovery can use the provider-driven flow explained below. The static bearer token remains an alternative for trusted clients. This is a single-owner MCP service; do not share its tokens or expose it to untrusted clients.
 
 The endpoint is stateless: each authenticated request uses the same tool factory and GitHub persists the draft state. JSON and SSE responses are handled by the SDK; GET/DELETE legacy session operations return 405 by design. For image uploads over HTTP, keep the base64-encoded JSON request below 4,000,000 bytes (roughly 2.8 MB of raw image data). For larger images resize/compress them before sending; the local stdio transport still allows up to 5 MiB raw images.
 
 A deployed MCP endpoint without the correct token returns HTTP 401; absent configuration returns 503. A successful authenticated initialize/tools list confirms transport but does not publish content. The LinkedIn access token stays exclusively in GitHub Actions secrets.
+
+## Universal OAuth 2.1 setup (WorkOS AuthKit or compatible issuer)
+
+The endpoint supports **standard MCP OAuth resource-server authentication** alongside its original private bearer-token option. The MCP server does **not** implement its own login/authorization server. WorkOS AuthKit is one supported provider: it handles user login, consent, OAuth 2.1 Authorization Code + PKCE, Client ID Metadata Documents (CIMD), optional DCR and access token issuance. Other issuers are possible if they issue RS256 JWTs with compatible claims and serve JWKS at `/oauth2/jwks`.
+
+**Configure the authorization server** in the provider's dashboard:
+
+1. Create an AuthKit/WorkOS environment and a user account for the portfolio owner. Keep the **owner user ID** (`sub`) private; use it as `MCP_OAUTH_OWNER_SUB` below. This server allows exactly this user, not every account on the provider.
+2. Under WorkOS **Connect → Configuration**, enable **Client ID Metadata Documents (CIMD)**. Also enable **Dynamic Client Registration (DCR)** only if older MCP clients need it. Registration belongs to WorkOS; the MCP server does not accept client registration requests itself.
+3. Under Connect's **Resource Indicators**, add the exact deployed URL `https://eng-marjan-mcp.vercel.app/mcp` and set it as the default indicator for clients that omit the OAuth `resource` parameter.
+4. Under **Authorization → Permissions**, create a permission named `portfolio:manage`. In **Connect → Configuration → MCP**, enable it as a *default scope* for dynamically registered clients. The MCP server independently verifies both this scope and the exact authorized owner `sub`. Do not configure this provider environment for unrelated third-party resources because default scopes apply across the environment.
+5. Copy the issuer **exactly** as the `issuer` field at `https://YOUR-AUTHKIT-DOMAIN/.well-known/oauth-authorization-server` (normally `https://YOUR-AUTHKIT-DOMAIN`). Ensure the JWKS endpoint `https://YOUR-AUTHKIT-DOMAIN/oauth2/jwks` works.
+
+Add these Vercel **Production** environment variables to the existing `mcp` project, keeping all values outside GitHub and chat history:
+
+| Variable | Purpose |
+| --- | --- |
+| `GITHUB_TOKEN` | Existing fine-grained GitHub token, repository-scoped Contents/Pull requests read/write. |
+| `MCP_ACCESS_TOKEN` | Existing private 43+ character random static bearer secret for header-capable clients; can be removed if you intend to use OAuth exclusively. |
+| `MCP_OAUTH_ISSUER` | Exact HTTPS authorization server issuer, e.g. `https://YOUR-AUTHKIT-DOMAIN`. |
+| `MCP_OAUTH_OWNER_SUB` | The single authorized user ID (`sub`) from the identity provider. |
+| `MCP_PUBLIC_URL` | `https://eng-marjan-mcp.vercel.app/mcp` (set explicitly if your host differs). |
+| `MCP_OAUTH_SCOPE` | Optional; defaults to `portfolio:manage`. Must match the configured provider permission. |
+| `MCP_ALLOWED_ORIGINS` | Optional comma-separated **exact HTTPS origins** for browser-based clients that send an `Origin` header; native clients typically omit it. |
+
+Save and **redeploy** the Vercel project to apply the variables. OAuth setup is not complete until the provider and Vercel configuration are both present. The MCP URL stays unchanged.
+
+### How discovery works
+
+- MCP URL: `https://eng-marjan-mcp.vercel.app/mcp`
+- Protected resource metadata: `https://eng-marjan-mcp.vercel.app/.well-known/oauth-protected-resource/mcp` (also available without `/mcp`).
+- A 401 response includes `WWW-Authenticate: Bearer resource_metadata="..."` to direct clients to discovery.
+- Resource metadata lists your configured OAuth authorization server. The authorization server (e.g. AuthKit) serves `/.well-known/oauth-authorization-server`, `/oauth2/authorize`, `/oauth2/token`, and (if enabled) CIMD or DCR client registration. The MCP origin also proxies legacy authorization-server metadata for older clients.
+- The MCP server checks JWT `iss`, `aud` (exact resource indicator), signature (RS256/JWKS), expiry, issued-at, exact owner `sub`, and required `scope`. It never trusts raw ID tokens, bearer tokens from other resources, or unsigned JWTs.
+
+Clients may offer either OAuth sign-in, a private `Authorization: Bearer ...` setting, or both. Configure each client using its supported interface. This design is **client-neutral**, but exact compatibility depends on that client's OAuth/CIMD/DCR and MCP transport support. If a client refuses to register, inspect the AuthKit registration configuration rather than disabling authentication.
+
+**Security:** the bearer secret gives full owner access to the MCP tools. Never share it with public clients. OAuth clients authorize through your provider with a user sign-in. The GitHub token remains exclusively on Vercel. The MCP tools can stage public GitHub branches and open PRs, but cannot merge them or directly publish to LinkedIn. Public repository staging branches/PRs are readable by others.
+
+### MCP prompts and resources
+
+Clients with MCP prompt/resource support can discover these on the same endpoint: `draft-engineering-article`, `design-linkedin-graphic`, `portfolio://guides/engineering-writing`, `portfolio://guides/visual-graphics`. Clients that only support tools can continue using the nine tools unchanged.
 
 ## Local stdio (optional)
 
@@ -110,7 +152,7 @@ The MCP core and HTTP tests use mock/local data; they do not invoke LinkedIn or 
 
 ## Limits
 
-- Remote hosting must be deployed and configured by the repository owner; bearer-token clients only, not OAuth-only clients.
+- Remote OAuth login requires a separately configured trusted OAuth provider and deployment environment variables; no provider credentials are bundled with the repository.
 - No direct Pages CMS browser automation: the agent edits the same JSON/media GitHub files that Pages CMS manages.
 - Only one cover image per post is currently published to LinkedIn; not carousel/document posts.
 - Content and images in this public GitHub repo are public, even on non-main branches.

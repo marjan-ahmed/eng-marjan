@@ -1,6 +1,7 @@
 import {createHash,timingSafeEqual} from 'node:crypto';
 import {createMcpHandler} from '@modelcontextprotocol/server';
 import {createServer} from './tools.js';
+import {oauthSettings,verifyOAuthToken} from './oauth.js';
 
 // Per-request MCP instances: no session state shared between serverless invocations.
 // Supports modern MCP and 2025-era stateless Streamable HTTP clients.
@@ -51,12 +52,21 @@ export async function handleMcp(request: Request): Promise<Response> {
   if (request.method === 'OPTIONS') return finish(new Response(null, {status: 204}), origin);
 
   const secret = process.env.MCP_ACCESS_TOKEN || '';
-  if (!secretPattern.test(secret) || !process.env.GITHUB_TOKEN) {
-    return finish(reject(503, 'MCP is not configured'), origin);
+  let oauth=null;
+  try{oauth=oauthSettings();}catch{return finish(reject(503,'Invalid OAuth server configuration'),origin);}
+  if(!process.env.GITHUB_TOKEN||(!secretPattern.test(secret)&&!oauth)){
+    return finish(reject(503,'MCP is not configured'),origin);
   }
-  const supplied = /^Bearer ([A-Za-z0-9_-]{43,128})$/i.exec(request.headers.get('authorization') || '')?.[1];
-  if (!supplied || !timingSafeEqual(secretDigest(secret), secretDigest(supplied))) {
-    return finish(reject(401, 'Invalid or missing MCP access token', {'WWW-Authenticate': 'Bearer realm="eng-marjan-mcp"'}), origin);
+  const supplied=/^Bearer ([A-Za-z0-9_.-]{1,12000})$/i.exec(request.headers.get('authorization') || '')?.[1]||'';
+  // Preserve the original private static bearer-token access for clients that support it.
+  const staticMatch=secretPattern.test(secret)&&secretPattern.test(supplied)&&timingSafeEqual(secretDigest(secret),secretDigest(supplied));
+  let granted=staticMatch;
+  if(!granted&&oauth&&supplied.includes('.'))granted=!!(await verifyOAuthToken(supplied));
+  if(!granted){
+    const challenge=oauth
+      ? 'Bearer resource_metadata="'+new URL('/.well-known/oauth-protected-resource/mcp',oauth.resource).toString()+'", scope="'+oauth.scope+'"'
+      : 'Bearer realm="eng-marjan-mcp"';
+    return finish(reject(401,'Invalid or missing MCP access token',{'WWW-Authenticate':challenge}),origin);
   }
   // SDK also limits actual bytes read (including chunked requests).
   const length = request.headers.get('content-length');
