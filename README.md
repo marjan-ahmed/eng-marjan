@@ -1,12 +1,12 @@
 # eng.marjan — engineering portfolio
 
-One static Astro page at https://marjan-ahmed.github.io/eng-marjan/. A person-first introduction, documented Stockroom MCP results, selected work, more work, engineering principles and contact. Every project includes comparable status, description, stack, source links and expandable technical evidence. Newsreader, Inter and JetBrains Mono type on a warm paper/slate palette with a clay accent, light and dark themes; no decorative animation or framework runtime is required. See DESIGN.md.
+One static Astro page at https://marjan-ahmed.github.io/eng-marjan/. A person-first introduction, documented Stockroom MCP results, selected work, more work, engineering principles and contact. Every project includes comparable status, description, stack, source links, a visible scope-and-limits note and evidence links. Stockroom's deeper write-up is a blog case study. Newsreader, Inter and JetBrains Mono type on a warm paper/slate palette with a clay accent, light and dark themes; no decorative animation or framework runtime is required. See DESIGN.md.
 
 ## Local development
 Node 22+. `npm install`; `npm run dev`. `npm test` runs validation, Sharp media checks and content lifecycle tests. `npm run build` produces `dist`. `npm run preview` serves it. `npm run preview:static` produces a noninteractive static reference.
 
 ## Edit from mobile or desktop
-Open https://app.pagescms.org/, select `eng-marjan / main`. Edit Projects (description, proof, status, technology names, source and live URLs, architecture, decisions, scope, metrics, role and screenshots), Domains, or Identity & contact. Mark projects **Show in selected work** to place them in the first list; order determines placement within each list. Drafts stay hidden. Stockroom's metric strip uses its editable project metrics rather than a separate hard-coded count. Only publish verified public demo URLs and document the scope of numerical claims. Add an Email link in Identity & contact only after confirming the inbox receives mail.
+Open https://app.pagescms.org/, select `eng-marjan / main`. Edit Projects (description, proof, status, technology names, source and live URLs, scope and limits, evidence links, metrics, cover screenshot and an optional case-study article slug), Domains, or Identity & contact. Mark projects **Show in selected work** to place them in the first list; order determines placement within each list. Drafts stay hidden. Stockroom's metric strip uses its editable project metrics rather than a separate hard-coded count. Only publish verified public demo URLs and document the scope of numerical claims. Add an Email link in Identity & contact only after confirming the inbox receives mail.
 
 Original uploads live under `media/uploads`; Sharp generates responsive WebP and strips metadata. This repo is public: never upload confidential media or private drafts.
 

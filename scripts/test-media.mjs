@@ -29,9 +29,8 @@ try {
   save('src/content/posts/test-blog-draft.json',{...blog,slug:'test-blog-draft',draft:true,cover:'/uploads/test-draft.png'});
   const p='src/content/projects/stockroom-mcp.json';const project=json(p);
   project.cover='/uploads/test-cover.png';project.coverAlt='Synthetic test cover';
-  project.screenshots=[{image:'/uploads/test-small.webp',alt:'Small test image',caption:'Test fixture'},{image:'/uploads/test-rotated.jpg',alt:'Rotated test image',caption:'Test fixture'},{image:'/uploads/test-avif.avif',alt:'AVIF test image',caption:'Test fixture'}];
-  project.seo.image=project.cover;
-  project.blocks=[...project.blocks,{type:'figure',image:project.cover,alt:'Duplicate reference',caption:'Deduplication fixture'}];save(p,project);
+    project.seo.image=project.cover;
+  project.blocks=[...project.blocks,{type:'figure',image:project.cover,alt:'Duplicate reference',caption:'Deduplication fixture'},{type:'figure',image:'/uploads/test-small.webp',alt:'Small test image',caption:'Test fixture'},{type:'figure',image:'/uploads/test-rotated.jpg',alt:'Rotated test image',caption:'Test fixture'},{type:'figure',image:'/uploads/test-avif.avif',alt:'AVIF test image',caption:'Test fixture'}];save(p,project);
   save('src/content/projects/test-draft.json',{...project,slug:'test-draft',draft:true,cover:'/uploads/test-draft.png',coverAlt:'Private draft fixture'});
   ok('validate.mjs');ok('media.mjs');
   const manifest=json('src/data/media-manifest.json');
@@ -44,7 +43,6 @@ try {
   for(const domain of collection('domains'))add(domain.seo?.image);
   for(const item of collection('projects').filter(p=>!p.draft)){
     add(item.cover);add(item.seo?.image);
-    for(const shot of item.screenshots||[])add(shot.image);
     for(const block of item.blocks||[])if(block.type==='figure')add(block.image);
   }
   for(const post of collection('posts').filter(p=>!p.draft))add(post.cover);

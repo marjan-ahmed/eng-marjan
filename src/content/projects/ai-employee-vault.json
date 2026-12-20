@@ -21,16 +21,6 @@
   "source": "https://github.com/marjan-ahmed/AI_Employee_Vault",
   "live": "",
   "liveLabel": "",
-  "role": "Hackathon implementation.",
-  "problem": "Coordinate incoming tasks and agent-assisted workflows while retaining human control over sensitive actions.",
-  "architecture": "Watchers write tasks into a local vault. Claude Code processes the queue and produces plans or approval requests. Approved actions are routed through the appropriate skill and MCP tool; structured logs record activity.",
-  "nodes": [
-    "Watchers",
-    "Obsidian",
-    "Claude Code",
-    "Approval / MCP"
-  ],
-  "decisions": [],
   "limitations": [
     "Runs locally; no hosted deployment. Gold and Platinum tiers remain roadmap work."
   ],
@@ -51,7 +41,6 @@
   ],
   "cover": "",
   "coverAlt": "",
-  "screenshots": [],
   "blocks": [],
   "seo": {
     "title": "AI Employee Vault",

@@ -16,25 +16,6 @@
   "source": "https://github.com/marjan-ahmed/gitquest",
   "live": "",
   "liveLabel": "",
-  "role": "",
-  "problem": "Finding a useful starting point in an unfamiliar repository can require substantial context gathering.",
-  "architecture": "A React interface communicates with an Express server that uses GitHub data and Gemini-powered analysis.",
-  "nodes": [
-    "Developer",
-    "React UI",
-    "Express API",
-    "GitHub / Gemini"
-  ],
-  "decisions": [
-    {
-      "title": "Server boundary",
-      "text": "Repository requests and model calls are handled server-side."
-    },
-    {
-      "title": "Model fallback",
-      "text": "Server code includes fallback handling for model selection."
-    }
-  ],
   "limitations": [
     "Prototype: the complete recommendation workflow is not presented as a validated live demo.",
     "The README describes a 40/25/20/15 weighted affinity formula; the code uses a simpler additive score, so the README weights are design intent, not what runs."
@@ -57,7 +38,6 @@
   "featured": false,
   "draft": false,
   "cover": "",
-  "screenshots": [],
   "blocks": [],
   "seo": {
     "title": "GitQuest",

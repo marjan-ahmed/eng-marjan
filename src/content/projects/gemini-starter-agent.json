@@ -15,25 +15,6 @@
   "source": "https://github.com/marjan-ahmed/gemini-starter-agent",
   "live": "https://pypi.org/project/gemini-starter-agent/",
   "liveLabel": "View on PyPI",
-  "role": "",
-  "problem": "Repeated setup of agent projects creates avoidable boilerplate.",
-  "architecture": "A command-line scaffolding workflow generates an agent project with provider configuration. The public package listing is the distribution surface.",
-  "nodes": [
-    "Developer",
-    "Python CLI",
-    "Scaffold",
-    "Agent SDK"
-  ],
-  "decisions": [
-    {
-      "title": "Provider flexibility",
-      "text": "Documentation describes support for multiple model providers."
-    },
-    {
-      "title": "Distribution",
-      "text": "A public package listing makes the project discoverable outside GitHub."
-    }
-  ],
   "limitations": [
     "Published package; no adoption or download metrics are claimed."
   ],

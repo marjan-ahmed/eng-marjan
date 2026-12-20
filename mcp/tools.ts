@@ -111,7 +111,7 @@ export function createServer(){
  const long=z.string().max(16000);
  const url=z.url().refine(v=>v.startsWith('https://'),'HTTPS required');
  const link=z.object({label:short,url}).strict();
- const projectPatch=z.object({title:short,domain:short,order:z.number().int(),draft:z.boolean(),featured:z.boolean(),description:long,proofLine:long,status:short,stack:z.array(short).max(50),source:url,live:url,liveLabel:short,role:short,problem:long,architecture:long,nodes:z.array(short).max(50),decisions:z.array(z.object({title:short,text:long}).strict()).max(50),metrics:z.array(z.object({value:short,label:short,note:long}).strict()).max(50),evidence:z.array(link).max(50),limitations:z.array(long).max(50)}).partial().strict();
+ const projectPatch=z.object({title:short,domain:short,order:z.number().int(),draft:z.boolean(),featured:z.boolean(),description:long,proofLine:long,status:short,stack:z.array(short).max(50),source:url,live:url,liveLabel:short,caseStudy:short,metrics:z.array(z.object({value:short,label:short,note:long}).strict()).max(50),evidence:z.array(link).max(50),limitations:z.array(long).max(50)}).partial().strict();
  const domainPatch=z.object({title:short,order:z.number().int(),description:long}).partial().strict();
  const sitePatch=z.object({brand:short,name:short,role:short,city:short,headline:short,oneLine:long,current:long,about:long,contactHeading:short,contactText:long,principles:z.array(z.object({title:short,text:long}).strict()).max(50),links:z.array(link).max(50),mainSiteUrl:url,brandColor:z.string().regex(/^#[0-9a-fA-F]{6}$/)}).partial().strict();
  const proposeCms=async(path:string,next:unknown,label:string)=>{

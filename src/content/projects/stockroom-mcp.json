@@ -16,32 +16,9 @@
   "source": "https://github.com/marjan-ahmed/learn-mcp/tree/main/step-20-billing-and-distribution",
   "live": "",
   "liveLabel": "",
-  "role": "Bootcamp implementation, deployment and evaluation; curriculum credited in the source.",
-  "problem": "Business data needs a reliable interface for assistants without compromising tenant boundaries or granting unrestricted write access.",
-  "architecture": "Cloudflare Workers expose MCP tools and widgets. Better Auth establishes identity; verified tenant claims scope Neon Postgres transactions with row-level security. Durable Objects manage usage limits, and queues handle background work.",
-  "nodes": [
-    "Claude / ChatGPT",
-    "MCP Worker",
-    "Better Auth / tenant scope",
-    "Neon Postgres / RLS"
-  ],
-  "decisions": [
-    {
-      "title": "Tenant boundaries",
-      "text": "The tenant transaction helper sets a local tenant context and centralizes transaction management."
-    },
-    {
-      "title": "Release discipline",
-      "text": "CI checks architecture boundaries and runs tests; staging evaluation and approval precede production deployment."
-    },
-    {
-      "title": "Explicit mutations",
-      "text": "Scope checks and confirmation paths distinguish reads from writes."
-    }
-  ],
   "limitations": [
-    "Step 19 evals show uneven cross-client behavior. Claude: 17 clean passes, 1 partial, 1 failure and 1 pass with an unverified detail (one run). ChatGPT: 12 passes, 7 failures and 1 prompt not run before the fixes, then 11 passes, 7 failures and 1 not seen on a rerun that used a stale tool list. Findings drove lookup, report and dashboard changes.",
-    "Step 20 implements usage limits and billing in test mode; directory approval is pending. The MCP endpoint requires authentication."
+    "Cross-client behaviour is uneven: Claude 17/20 and ChatGPT 11–12/20 on the same 20-prompt suite. The case study lists every failure.",
+    "Usage limits and billing run in test mode, directory approval is pending, and the MCP endpoint requires authentication."
   ],
   "evidence": [
     {
@@ -89,7 +66,6 @@
   "featured": true,
   "draft": false,
   "cover": "",
-  "screenshots": [],
   "blocks": [],
   "seo": {
     "title": "Stockroom MCP",
@@ -100,5 +76,6 @@
   "icon": "gateway",
   "color": "#C5591A",
   "proofLine": "500+ passing tests in step 18 release CI. Step 19 dashboard evals on a 20-prompt suite: Claude 17 clean passes in one run; ChatGPT 12 and then 11 in two runs, with 7 failures each time.",
-  "description": "A multi-tenant sales and inventory assistant that lets AI clients query business data, display dashboards and make confirmed changes without crossing company boundaries. Built step by step through the Panaversity CCDV-F MCP bootcamp; the source link opens the latest step."
+  "description": "A multi-tenant sales and inventory assistant that lets AI clients query business data, display dashboards and make confirmed changes without crossing company boundaries. Built step by step through the Panaversity CCDV-F MCP bootcamp; the source link opens the latest step.",
+  "caseStudy": "stockroom-mcp-evals-and-architecture"
 }
