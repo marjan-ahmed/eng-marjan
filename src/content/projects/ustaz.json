@@ -2,7 +2,7 @@
   "slug": "ustaz",
   "title": "USTAZ",
   "domain": "full-stack",
-  "order": 20,
+  "order": 35,
   "status": "Pre-launch product",
   "summary": "A home-services marketplace for Pakistan, pre-launch. Next.js web, Expo mobile and a Supabase/PostGIS backend for provider discovery and proximity matching.",
   "stack": [
@@ -60,14 +60,14 @@
   "metrics": [],
   "featured": true,
   "draft": false,
-  "cover": "",
+  "cover": "/uploads/ustaz-landing.png",
   "screenshots": [],
   "blocks": [],
   "seo": {
     "title": "USTAZ",
     "description": "Pre-launch home-services marketplace for Pakistan, built with Next.js, Expo, Supabase and PostGIS."
   },
-  "coverAlt": "",
+  "coverAlt": "USTAZ landing page: \"Find trusted professionals near you\" with waitlist buttons and a Google Play coming-soon card.",
   "morph": "pin-arch",
   "icon": "pin",
   "color": "#B94E17",

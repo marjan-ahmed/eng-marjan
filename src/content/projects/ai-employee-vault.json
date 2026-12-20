@@ -4,9 +4,9 @@
   "domain": "agent-infrastructure",
   "order": 40,
   "draft": false,
-  "featured": true,
+  "featured": false,
   "status": "Working system · local-first",
-  "description": "A local-first AI assistant that turns incoming events into organized tasks in Obsidian. Claude Code plans work; approval gates keep sensitive outbound actions under human control.",
+  "description": "A local-first AI assistant that turns incoming events into organized tasks in Obsidian. Claude Code plans work; approval gates keep sensitive outbound actions under human control. Built for the Personal AI Employee Hackathon 0 (Silver tier).",
   "summary": "Local-first agent orchestration with an Obsidian task queue, Python watchers, email MCP and human approval.",
   "proofLine": "Four watchers, four Gmail MCP tools and a human approval pipeline documented in the Silver-tier implementation.",
   "stack": [

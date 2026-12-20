@@ -36,7 +36,8 @@
     }
   ],
   "limitations": [
-    "Prototype: the complete recommendation workflow is not presented as a validated live demo."
+    "Prototype: the complete recommendation workflow is not presented as a validated live demo.",
+    "The README describes a 40/25/20/15 weighted affinity formula; the code uses a simpler additive score, so the README weights are design intent, not what runs."
   ],
   "evidence": [
     {
@@ -46,6 +47,10 @@
     {
       "label": "Server source",
       "url": "https://github.com/marjan-ahmed/gitquest/blob/main/server.ts"
+    },
+    {
+      "label": "Match scoring",
+      "url": "https://github.com/marjan-ahmed/gitquest/blob/main/src/components/MissionExplorer.tsx"
     }
   ],
   "metrics": [],
@@ -62,6 +67,6 @@
   "morph": "branch-star",
   "icon": "branch",
   "color": "#CE6B32",
-  "proofLine": "Server-side GitHub API integration and Gemini-powered analysis in the repository.",
-  "description": "An AI-assisted open-source discovery prototype that helps developers navigate unfamiliar repositories and identify contribution opportunities through GitHub data and Gemini-powered guidance."
+  "proofLine": "A deterministic 0–99% match score ranks open-source missions by demonstrated versus claimed skills, difficulty fit and contribution interest (calculateMatchScore in MissionExplorer.tsx).",
+  "description": "An AI-assisted open-source discovery prototype that helps developers navigate unfamiliar repositories and find contribution opportunities, using GitHub data and Gemma/Gemini-powered guidance."
 }
