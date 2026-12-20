@@ -10,3 +10,7 @@ offline-preview/
 
 /public/sculptures/
 viewport-report/
+
+# Test run output
+*-TEST-REPORT.json
+TEST-REPORT.json

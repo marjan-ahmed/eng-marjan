@@ -1,6 +1,17 @@
 {
   "name": "eng-marjan",
   "version": "0.1.0",
+  "description": "Engineering portfolio for an agentic AI and full-stack engineer: a static Astro site with a CMS-editable content model and a review-only portfolio MCP server.",
+  "license": "MIT",
+  "author": "Muhammad Marjan Ahmed",
+  "homepage": "https://marjan-ahmed.github.io/eng-marjan/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marjan-ahmed/eng-marjan.git"
+  },
+  "bugs": {
+    "url": "https://github.com/marjan-ahmed/eng-marjan/issues"
+  },
   "private": true,
   "type": "module",
   "engines": {
