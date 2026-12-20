@@ -1,6 +1,6 @@
 # eng.marjan — engineering portfolio
 
-One static Astro page at https://marjan-ahmed.github.io/eng-marjan/. A person-first introduction, documented Stockroom MCP results, selected work, more work, engineering principles and contact. Every project includes comparable status, description, stack, source links and expandable technical evidence. The authored portrait, burnt-orange accent, Space Grotesk and light/dark themes remain; no decorative animation or framework runtime is required.
+One static Astro page at https://marjan-ahmed.github.io/eng-marjan/. A person-first introduction, documented Stockroom MCP results, selected work, more work, engineering principles and contact. Every project includes comparable status, description, stack, source links and expandable technical evidence. Newsreader, Inter and JetBrains Mono type on a warm paper/slate palette with a clay accent, light and dark themes; no decorative animation or framework runtime is required. See DESIGN.md.
 
 ## Local development
 Node 22+. `npm install`; `npm run dev`. `npm test` runs validation, Sharp media checks and content lifecycle tests. `npm run build` produces `dist`. `npm run preview` serves it. `npm run preview:static` produces a noninteractive static reference.
@@ -14,7 +14,7 @@ Original uploads live under `media/uploads`; Sharp generates responsive WebP and
 GitHub Actions builds and deploys on each main commit, including CMS saves. Validation, media tests, static build assertions and browser viewport tests must pass before deployment. The portfolio does not display age or a birth date. Browser checks cover 320, 390, 768 and 1440px in light and dark mode, navigation, expandable evidence, and overflow.
 
 ## Design and assets
-Original Bauhaus-inspired accent and portrait. Brand glyphs vendored from Simple Icons v15.0.0 (CC0; trademarks remain with their owners). See https://github.com/simple-icons/simple-icons/tree/15.0.0. Historical design iterations are retained in Git history rather than deployed as unused stylesheets.
+Original portrait and clay accent. Brand glyphs vendored from Simple Icons v15.0.0 (CC0; trademarks remain with their owners). See https://github.com/simple-icons/simple-icons/tree/15.0.0. Historical design iterations are retained in Git history rather than deployed as unused stylesheets.
 
 ## Writing and LinkedIn blog
 A new `/blog/` archive and individual article routes use `src/content/posts/*.json`. Edit articles from your phone via [Pages CMS](https://app.pagescms.org/) → `eng-marjan` → **Blog articles**. Each record needs a unique lowercase slug, a valid ISO 8601 `publishedAt`, a title, summary and plain-text body; draft articles stay hidden. Use blank lines for paragraphs. Publishing through CMS commits to main and triggers the normal Pages deployment. RSS: `/rss.xml`.

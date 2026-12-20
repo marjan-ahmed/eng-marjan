@@ -1,3 +1,8 @@
 # Engineering portfolio design
 
-Person-first, editorial technical portfolio. The existing burnt orange, ink and paper palette and portrait establish identity without overwhelming the work. Name, specialty, work/GitHub/contact and a scoped proof strip come first. Selected projects and experiments are comparable rows rather than equal-weight decorative cards. Native details reveal component maps, architecture, decisions, limitations, source evidence and screenshots. Status and descriptions state demonstrated scope, not aspirational claims. All evidence is readable without JavaScript, and no motion moves or hides content. The theme control is a progressive enhancement. Small text uses the contrast-safe accent, not the graphic brand orange.
+Research-lab editorial system, studied from public technical sites: Anthropic (ivory/slate/clay palette, serif display type), OpenAI (monochrome, mono labels, pastel category tints), NVIDIA (black results band, signal green for passing results) and Karpathy (plain, chronological index). DeepMind and xAI pages could not be read programmatically, so they informed nothing here.
+
+- Type: Newsreader (display, article text), Inter (UI, body), JetBrains Mono (labels, numbers, status).
+- Colour: paper `#faf9f5`, ink `#141413`, clay `#d97757` for graphics, `#a8431f` for small accent text (contrast-safe). Dark mode inverts to slate. Domain tints are translucent so they work in both themes.
+- Structure: big serif statement and portrait; dark results band for Stockroom's documented metrics; numbered, comparable project rows with a domain tag, status, stack, proof line and native `<details>` for architecture and limitations; dark closing contact band.
+- Everything is readable without JavaScript, no motion moves or hides content, and the theme control is the only runtime enhancement.

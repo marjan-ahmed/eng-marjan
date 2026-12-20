@@ -45,10 +45,10 @@ try{
   await until(async()=>await evaluate('(()=>{const i=document.querySelector(".profile-portrait img");return !!i&&i.complete&&i.naturalWidth===256&&i.naturalHeight===320})()'),5000,'portrait decoded');
   await evaluate('(()=>{const b=document.querySelector("#theme-toggle");if(b.getAttribute("aria-pressed")==="true")b.click();scrollTo(0,0);return true})()');
   assert.equal(await evaluate('document.querySelector("#theme-toggle").getAttribute("aria-pressed")'),'false');
-  assert.equal(await evaluate('getComputedStyle(document.documentElement).backgroundColor'),'rgb(255, 255, 255)');
+  assert.equal(await evaluate('getComputedStyle(document.documentElement).backgroundColor'),'rgb(250, 249, 245)');
   assert.equal(await evaluate('document.querySelector(".header-nav").scrollWidth<=document.querySelector(".header-nav").clientWidth+1'),true,'Header navigation overflow');
-  const stats=await evaluate('JSON.stringify({width:innerWidth,scroll:document.documentElement.scrollWidth,body:document.body.scrollWidth,projects:document.querySelectorAll(".project").length,details:document.querySelectorAll(".evidence").length,font:[...document.fonts].some(f=>f.family.includes("Space Grotesk")&&f.status==="loaded")})').then(JSON.parse);
-  assert.equal(stats.projects,content.projects.length);assert.equal(stats.details,stats.projects);assert(stats.scroll<=width+1&&stats.body<=width+1,JSON.stringify(stats));assert(stats.font,'Space Grotesk not loaded');
+  const stats=await evaluate('JSON.stringify({width:innerWidth,scroll:document.documentElement.scrollWidth,body:document.body.scrollWidth,projects:document.querySelectorAll(".project").length,details:document.querySelectorAll(".evidence").length,font:[...document.fonts].some(f=>f.family.includes("Newsreader")&&f.status==="loaded")})').then(JSON.parse);
+  assert.equal(stats.projects,content.projects.length);assert.equal(stats.details,stats.projects);assert(stats.scroll<=width+1&&stats.body<=width+1,JSON.stringify(stats));assert(stats.font,'Newsreader not loaded');
   const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(join(output,width+'-light.png'),Buffer.from(shot.data,'base64'));
   await evaluate('document.querySelector("#theme-toggle").click();true');assert.equal(await evaluate('document.documentElement.dataset.theme'),'dark');assert.equal(await evaluate('localStorage.getItem("eng-theme")'),'dark');const dark=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(join(output,width+'-dark.png'),Buffer.from(dark.data,'base64'));
   await evaluate('document.querySelector("#theme-toggle").click();true');assert.equal(await evaluate('document.documentElement.dataset.theme'),'light');
