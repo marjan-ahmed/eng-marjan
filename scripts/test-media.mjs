@@ -35,7 +35,24 @@ try {
   save('src/content/projects/test-draft.json',{...project,slug:'test-draft',draft:true,cover:'/uploads/test-draft.png',coverAlt:'Private draft fixture'});
   ok('validate.mjs');ok('media.mjs');
   const manifest=json('src/data/media-manifest.json');
-  check('Five referenced published images include article cover; duplicate references deduplicated; drafts excluded',()=>{assert(manifest[blog.cover]);assert(!manifest['/uploads/test-draft.png']);assert.equal(Object.keys(manifest).length,5);});
+  // Derive the expected unique references from the fixture workspace, including real content.
+  const expected=new Set();
+  const add=ref=>{if(ref)expected.add(ref);};
+  const collection=name=>readdirSync(join(temp,'src/content',name)).filter(f=>f.endsWith('.json')).map(f=>json('src/content/'+name+'/'+f));
+  const site=json('src/data/site.json');
+  add(site.seo.image);for(const page of Object.values(site.pageSeo||{}))add(page.image);
+  for(const domain of collection('domains'))add(domain.seo?.image);
+  for(const item of collection('projects').filter(p=>!p.draft)){
+    add(item.cover);add(item.seo?.image);
+    for(const shot of item.screenshots||[])add(shot.image);
+    for(const block of item.blocks||[])if(block.type==='figure')add(block.image);
+  }
+  for(const post of collection('posts').filter(p=>!p.draft))add(post.cover);
+  check('All published media references included exactly once; drafts excluded',()=>{
+    for(const ref of [blog.cover,project.cover,'/uploads/test-small.webp','/uploads/test-rotated.jpg','/uploads/test-avif.avif'])assert(manifest[ref],ref);
+    assert(!manifest['/uploads/test-draft.png']);
+    assert.deepEqual(Object.keys(manifest).sort(),[...expected].sort());
+  });
   check('Responsive widths 480, 768, 1200, 1920',()=>assert.match(manifest[project.cover].srcset,/480w.*768w.*1200w.*1920w/));
   check('Small images never enlarged',()=>{assert.equal(manifest['/uploads/test-small.webp'].width,320);assert.equal(manifest['/uploads/test-small.webp'].height,240);});
   check('EXIF rotation reflected in dimensions',()=>{assert.equal(manifest['/uploads/test-rotated.jpg'].width,1000);assert.equal(manifest['/uploads/test-rotated.jpg'].height,600);});
