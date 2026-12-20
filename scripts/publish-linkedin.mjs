@@ -1,6 +1,8 @@
 import {loadPosts} from '../src/data/blog.mjs';
 import {existsSync,mkdirSync,writeFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
+import {readFileSync} from 'node:fs';
+import {buildLinkedInPost,uploadLinkedInImage} from '../src/data/linkedin-publish.mjs';
 const token=process.env.LINKEDIN_ACCESS_TOKEN;
 if(!token){console.log('No LinkedIn token configured; skipping.');process.exit(0);}
 const headers={Authorization:'Bearer '+token};
@@ -20,11 +22,17 @@ for(const p of pending){
  const url='https://marjan-ahmed.github.io/eng-marjan/blog/'+p.slug+'/';
  const check=await fetch(url,{redirect:'error'});if(!check.ok)throw Error('Article is not live yet: '+p.slug);
  const file='src/content/linkedin-state/'+p.slug+'.json';
- const body=String(p.body||'').trim(),suffix='\n\nRead more: '+url;
- const commentary=Array.from(body).slice(0,Math.max(0,2800-suffix.length)).join('')+suffix;
- // Persist intent before sending. Ambiguous failures require manual review, never automatic retry.
+ const suffix='\n\nRead more: '+url;
+ const chosen=String(p.linkedinCaption||p.body||'').trim();
+ const commentary=Array.from(chosen).slice(0,Math.max(0,2800-suffix.length)).join('')+suffix;
+ // Reserve the slug before any external image/post request. Ambiguous outcomes never auto-retry.
  persist(file,{status:'pending-review',slug:p.slug});
- const response=await fetch('https://api.linkedin.com/rest/posts',{method:'POST',headers:{...headers,'Content-Type':'application/json','LinkedIn-Version':version,'X-Restli-Protocol-Version':'2.0.0'},body:JSON.stringify({author,commentary,visibility:'PUBLIC',distribution:{feedDistribution:'MAIN_FEED',targetEntities:[],thirdPartyDistributionChannels:[]},lifecycleState:'PUBLISHED',isReshareDisabledByAuthor:false})});
+ let media;
+ if(p.cover){
+  const imageData=readFileSync('media'+p.cover);
+  media=await uploadLinkedInImage({token,headers,version,author,cover:p.cover,altText:p.coverAlt,imageData});
+ }
+ const response=await fetch('https://api.linkedin.com/rest/posts',{method:'POST',headers:{...headers,'Content-Type':'application/json','LinkedIn-Version':version,'X-Restli-Protocol-Version':'2.0.0'},body:JSON.stringify(buildLinkedInPost({author,commentary,media}))});
  if(!response.ok)throw Error('LinkedIn publish failed: HTTP '+response.status+'; review state before retrying.');
  persist(file,{status:'published',slug:p.slug,urn:response.headers.get('x-restli-id')||null});
  console.log('Published '+p.slug);

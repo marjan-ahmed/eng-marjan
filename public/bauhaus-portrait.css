@@ -43,3 +43,9 @@
 .blog-layout-footer{margin-top:70px}
 @media(max-width:600px){.header-nav>a[href*="#about"]{display:none}.blog-intro{padding:42px 0 24px}.blog-intro p:last-child{font-size:17px}.blog-article{padding:39px 0 64px}.blog-prose p{font-size:17px;line-height:1.75}.blog-card{padding:23px 0}}
 @media(max-width:365px){.header-nav>a[href*="#work"]{display:none}}
+
+/* Blog visuals: shared with Pages CMS image field and LinkedIn media */
+.blog-card-image,.blog-cover{display:block;max-width:900px;margin:0 0 20px;overflow:hidden;border-radius:12px;border:1px solid var(--line)}
+.blog-card-image img,.blog-cover img{display:block;width:100%;height:auto;aspect-ratio:1200/627;object-fit:cover}
+.blog-card-image:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.blog-cover{margin:28px 0 8px}

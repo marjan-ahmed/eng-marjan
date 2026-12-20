@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {normalizeLinkedInPost} from '../src/data/linkedin.mjs';
 import {excerpt,xml} from '../src/data/blog.mjs';
+import {buildLinkedInPost,validateLinkedInUploadUrl,uploadLinkedInImage} from '../src/data/linkedin-publish.mjs';
 const author='urn:li:person:validMember';
 const post={id:'urn:li:share:1234567890',author,lifecycleState:'PUBLISHED',visibility:'PUBLIC',createdAt:1797789370000,commentary:'Building a useful tool.\n\nNotes from testing.'};
 const normalized=normalizeLinkedInPost(post,author);
@@ -15,3 +16,11 @@ assert.equal(normalizeLinkedInPost({...post,commentary:''},author),null);
 assert.equal(excerpt('hello   world'),'hello world');
 assert.equal(xml('<unsafe & text>'),'&lt;unsafe &amp; text&gt;');
 console.log('LinkedIn normalization, privacy checks, stable IDs and XML escaping passed.');
+
+const imagePayload=buildLinkedInPost({author,commentary:'Test image',media:{id:'urn:li:image:abc',altText:'Diagram'}});
+assert.equal(imagePayload.content.media.altText,'Diagram');
+assert.throws(()=>validateLinkedInUploadUrl('https://evil.example/dms-uploads/1'));
+assert.equal(validateLinkedInUploadUrl('https://www.linkedin.com/dms-uploads/fake').hostname,'www.linkedin.com');
+const calls=[];const request=async(url,opts)=>{calls.push({url:String(url),method:opts.method,body:opts.body});return {ok:true,json:async()=>({value:{image:'urn:li:image:abc',uploadUrl:'https://www.linkedin.com/dms-uploads/test?signature=1'}})};};
+const media=await uploadLinkedInImage({token:'not-real',headers:{Authorization:'Bearer not-real'},version:'202606',author,cover:'/uploads/example.png',altText:'Example',imageData:Buffer.alloc(128),request});
+assert.equal(media.id,'urn:li:image:abc');assert.deepEqual(calls.map(c=>c.method),['POST','PUT']);
