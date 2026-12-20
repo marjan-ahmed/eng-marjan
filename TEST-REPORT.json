@@ -1,77 +1,65 @@
 {
-  "method": "Local rendered HTML loaded directly into Chromium; stylesheet inlined for testing only. HTTP navigation was blocked by environment policy.",
-  "routes_checked": 16,
-  "desktop_and_mobile_layout": "passed (no horizontal overflow)",
-  "internal_link_and_fragment_targets": "passed (HTML parsing)",
-  "theme_toggle": "passed",
-  "theme_persistence": "implemented, not tested across navigation due to unavailable HTTP origin",
-  "no_js_reading": "passed",
-  "browser_errors": [],
-  "route_sizes": [
+  "method": "Astro production build served at the GitHub Pages base path; local Chromium viewport and interaction audit",
+  "routes_checked": [
+    "/",
+    "/404.html (static build)"
+  ],
+  "published_projects": 8,
+  "viewport_checks": [
     {
-      "route": "/about/",
-      "html_bytes": 5217
+      "width": 320,
+      "scroll": 305,
+      "body": 305,
+      "projects": 8,
+      "details": 8,
+      "font": true,
+      "themeSwitch": true,
+      "domainNavigation": true,
+      "architectureDetails": true,
+      "contactNavigation": true
     },
     {
-      "route": "/contact/",
-      "html_bytes": 5381
+      "width": 390,
+      "scroll": 375,
+      "body": 375,
+      "projects": 8,
+      "details": 8,
+      "font": true,
+      "themeSwitch": true,
+      "domainNavigation": true,
+      "architectureDetails": true,
+      "contactNavigation": true
     },
     {
-      "route": "/domains/agent-infrastructure/",
-      "html_bytes": 6328
+      "width": 768,
+      "scroll": 753,
+      "body": 753,
+      "projects": 8,
+      "details": 8,
+      "font": true,
+      "themeSwitch": true,
+      "domainNavigation": true,
+      "architectureDetails": true,
+      "contactNavigation": true
     },
     {
-      "route": "/domains/applied-ai/",
-      "html_bytes": 8127
-    },
-    {
-      "route": "/domains/developer-tools/",
-      "html_bytes": 7753
-    },
-    {
-      "route": "/domains/full-stack/",
-      "html_bytes": 7740
-    },
-    {
-      "route": "/domains/",
-      "html_bytes": 5282
-    },
-    {
-      "route": "/",
-      "html_bytes": 19395
-    },
-    {
-      "route": "/projects/flame-freefall/",
-      "html_bytes": 9820
-    },
-    {
-      "route": "/projects/gemini-starter-agent/",
-      "html_bytes": 9663
-    },
-    {
-      "route": "/projects/gitquest/",
-      "html_bytes": 9726
-    },
-    {
-      "route": "/projects/hekto/",
-      "html_bytes": 9833
-    },
-    {
-      "route": "/projects/humanoid-textbook/",
-      "html_bytes": 9953
-    },
-    {
-      "route": "/projects/",
-      "html_bytes": 16874
-    },
-    {
-      "route": "/projects/stockroom-mcp/",
-      "html_bytes": 9312
-    },
-    {
-      "route": "/projects/ustaz/",
-      "html_bytes": 10149
+      "width": 1440,
+      "scroll": 1425,
+      "body": 1425,
+      "projects": 8,
+      "details": 8,
+      "font": true,
+      "themeSwitch": true,
+      "domainNavigation": true,
+      "architectureDetails": true,
+      "contactNavigation": true
     }
   ],
-  "css_bytes": 13660
+  "media_tests": 13,
+  "static_build": "passed",
+  "content_lifecycle": "passed",
+  "html_bytes": 91080,
+  "html_gzip_bytes": 19242,
+  "css_bytes": 14340,
+  "scope": "Local browser and build checks, not a live deployment or hosted CMS authentication check."
 }

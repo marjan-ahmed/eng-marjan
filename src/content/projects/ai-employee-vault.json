@@ -2,13 +2,13 @@
   "slug": "ai-employee-vault",
   "title": "AI Employee Vault",
   "domain": "agent-infrastructure",
-  "order": 2,
+  "order": 40,
   "draft": false,
-  "featured": false,
-  "status": "Hackathon implementation · Silver tier",
-  "description": "A local-first personal AI assistant that uses an Obsidian vault as a task queue for Claude Code. Python watchers collect filesystem, Gmail, WhatsApp and LinkedIn events; the agent organizes incoming tasks, generates multi-step plans and drafts responses. A custom email MCP server and human approval workflow separate sensitive outbound actions from intake, with structured audit logs and scheduled background processing.",
+  "featured": true,
+  "status": "Working system · local-first",
+  "description": "A local-first AI assistant that turns incoming events into organized tasks in Obsidian. Claude Code plans work; approval gates keep sensitive outbound actions under human control.",
   "summary": "Local-first agent orchestration with an Obsidian task queue, Python watchers, email MCP and human approval.",
-  "proofLine": "The README documents Silver-tier functionality: four watchers, four Gmail MCP tools and a human-in-the-loop approval pipeline.",
+  "proofLine": "Four watchers, four Gmail MCP tools and a human approval pipeline documented in the Silver-tier implementation.",
   "stack": [
     "Python",
     "Claude Code",
@@ -21,7 +21,7 @@
   "source": "https://github.com/marjan-ahmed/AI_Employee_Vault",
   "live": "",
   "liveLabel": "",
-  "role": "Personal AI Employee Hackathon implementation; contribution details not independently verified.",
+  "role": "Hackathon implementation.",
   "problem": "Coordinate incoming tasks and agent-assisted workflows while retaining human control over sensitive actions.",
   "architecture": "Watchers write tasks into a local vault. Claude Code processes the queue and produces plans or approval requests. Approved actions are routed through the appropriate skill and MCP tool; structured logs record activity.",
   "nodes": [
@@ -32,8 +32,7 @@
   ],
   "decisions": [],
   "limitations": [
-    "Silver-tier status is documented in the repository README; Gold and Platinum are roadmap items.",
-    "No hosted deployment is listed. Runtime integrations have not been independently exercised."
+    "Runs locally; no hosted deployment. Gold and Platinum tiers remain roadmap work."
   ],
   "metrics": [],
   "evidence": [

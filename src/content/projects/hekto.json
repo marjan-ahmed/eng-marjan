@@ -2,8 +2,8 @@
   "slug": "hekto",
   "title": "Hekto Marketplace",
   "domain": "full-stack",
-  "order": 4,
-  "status": "Hackathon project",
+  "order": 50,
+  "status": "Hackathon build",
   "summary": "An e-commerce implementation combining CMS-managed product content, shopping state and shipping integrations.",
   "stack": [
     "Next.js",
@@ -16,8 +16,8 @@
   ],
   "source": "https://github.com/marjan-ahmed/Marketplace_Technical_Foundation-Hekto",
   "live": "https://hekto-store.vercel.app",
-  "liveLabel": "Live site",
-  "role": "Hackathon project; individual contribution details pending.",
+  "liveLabel": "Open storefront",
+  "role": "Hackathon implementation.",
   "problem": "A design template needs to become a navigable storefront with structured content and shopping workflows.",
   "architecture": "Next.js routes provide the storefront, Sanity models products and editorial content, Redux maintains cart and wishlist state, and shipping client code requests rates and tracks shipments.",
   "nodes": [
@@ -37,7 +37,7 @@
     }
   ],
   "limitations": [
-    "Checkout uses predefined package data for rates. Commercial payment and shipping flows are not verified."
+    "Checkout demonstrates sample package data for shipping rates. Live payments and commercial fulfilment are outside the demonstrated scope."
   ],
   "evidence": [
     {
@@ -63,6 +63,6 @@
   "morph": "folded-carton",
   "icon": "parcel",
   "color": "#E3A179",
-  "proofLine": "Sanity-managed product content, shopping cart state and shipping integration code.",
-  "description": "A hackathon e-commerce implementation based on a community Figma design. Next.js renders product discovery, shopping cart, checkout and shipment-tracking pages; Sanity manages product and editorial content, Redux Toolkit manages shopping state, and Clerk handles authentication. The repository also contains six days of planning, architecture, API, testing and deployment documentation."
+  "proofLine": "Six days of documented planning, architecture, testing and deployment; Sanity schemas and checkout code.",
+  "description": "An e-commerce storefront built to a design spec under hackathon time, from CMS-managed products to cart, checkout and shipment tracking."
 }

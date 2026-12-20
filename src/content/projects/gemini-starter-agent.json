@@ -2,10 +2,10 @@
   "title": "Gemini Starter Agent",
   "slug": "gemini-starter-agent",
   "domain": "developer-tools",
-  "order": 6,
+  "order": 80,
   "draft": false,
   "featured": false,
-  "status": "Published package",
+  "status": "Published on PyPI",
   "summary": "A Python CLI package for scaffolding agent projects with configurable model providers.",
   "stack": [
     "Python",
@@ -14,8 +14,8 @@
   ],
   "source": "https://github.com/marjan-ahmed/gemini-starter-agent",
   "live": "https://pypi.org/project/gemini-starter-agent/",
-  "liveLabel": "View PyPI package",
-  "role": "Package author contribution to confirm.",
+  "liveLabel": "View on PyPI",
+  "role": "",
   "problem": "Repeated setup of agent projects creates avoidable boilerplate.",
   "architecture": "A command-line scaffolding workflow generates an agent project with provider configuration. The public package listing is the distribution surface.",
   "nodes": [
@@ -35,7 +35,7 @@
     }
   ],
   "limitations": [
-    "Package listing verified during earlier audit; installation, usage and download counts were not independently measured."
+    "Published package; no adoption or download metrics are claimed."
   ],
   "evidence": [
     {
@@ -56,5 +56,5 @@
   "icon": "seed",
   "color": "#A84B1B",
   "proofLine": "Published Python CLI package for scaffolding agent projects with configurable model providers.",
-  "description": "A Python command-line package that creates agent projects using the OpenAI Agents SDK with OpenAI-compatible providers. Its interactive setup supports Gemini, Groq and xAI, generates a UV-managed project with configuration and an agent template, and installs required dependencies. The package is listed on PyPI."
+  "description": "A Python CLI that scaffolds agent projects with the OpenAI Agents SDK and configurable model providers, generating configuration and a starter template."
 }

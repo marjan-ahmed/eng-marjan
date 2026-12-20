@@ -1,7 +1,7 @@
 {
   "slug": "applied-ai",
   "title": "Applied AI & Scientific Data Systems",
-  "description": "Retrieval, evidence provenance and intelligent interfaces for complex information.",
+  "description": "Document retrieval, source-linked research records and transparent provenance.",
   "order": 2,
   "icon": "spark",
   "seo": {

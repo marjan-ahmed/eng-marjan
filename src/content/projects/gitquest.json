@@ -2,7 +2,7 @@
   "slug": "gitquest",
   "title": "GitQuest",
   "domain": "developer-tools",
-  "order": 5,
+  "order": 70,
   "status": "Prototype",
   "summary": "A developer-oriented exploration tool for navigating GitHub repositories and surfacing relevant contribution opportunities.",
   "stack": [
@@ -14,9 +14,9 @@
     "Tailwind CSS"
   ],
   "source": "https://github.com/marjan-ahmed/gitquest",
-  "live": "https://gitquest.ai.studio/",
-  "liveLabel": "Advertised demo (unverified)",
-  "role": "Individual contribution details pending confirmation.",
+  "live": "",
+  "liveLabel": "",
+  "role": "",
   "problem": "Finding a useful starting point in an unfamiliar repository can require substantial context gathering.",
   "architecture": "A React interface communicates with an Express server that uses GitHub data and Gemini-powered analysis.",
   "nodes": [
@@ -36,7 +36,7 @@
     }
   ],
   "limitations": [
-    "Public demo and complete recommendation workflow have not been independently verified."
+    "Prototype: the complete recommendation workflow is not presented as a validated live demo."
   ],
   "evidence": [
     {
@@ -62,6 +62,6 @@
   "morph": "branch-star",
   "icon": "branch",
   "color": "#CE6B32",
-  "proofLine": "Repository code connects GitHub discovery with Gemini-assisted developer workflows.",
-  "description": "An AI-assisted open-source discovery tool designed to help developers identify suitable repositories and issues. GitHub API integrations support profile and repository analysis, while the Gemini-backed mentor provides progressive guidance on contributions. The README describes affinity matching and a guided contribution workflow; those workflows have not been independently exercised."
+  "proofLine": "Server-side GitHub API integration and Gemini-powered analysis in the repository.",
+  "description": "An AI-assisted open-source discovery prototype that helps developers navigate unfamiliar repositories and identify contribution opportunities through GitHub data and Gemini-powered guidance."
 }

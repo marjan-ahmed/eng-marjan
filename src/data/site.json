@@ -2,12 +2,9 @@
   "brand": "eng.marjan",
   "name": "Muhammad Marjan Ahmed",
   "role": "Agentic AI & full-stack engineer",
-  "eyebrow": "Independent engineering journal / Vol. 01",
-  "headline": "Engineering archive",
-  "headlineAccent": "Building systems that matter.",
-  "intro": "A collection of technical projects across AI infrastructure, applied intelligence, full-stack platforms and developer tooling.",
-  "current": "Building USTAZ and exploring production MCP infrastructure.",
-  "about": "I work across agent infrastructure, applied AI, full-stack products and developer tooling. My approach is to build systems around real problems, document architectural decisions, and distinguish implemented features from plans. This journal is a record of what I build and what I learn along the way.",
+  "headline": "I build AI agents that do real work.",
+  "current": "Building USTAZ and MCP infrastructure.",
+  "about": "I work on agent infrastructure, applied AI and full-stack products in Karachi. I build around real problems, document architectural choices and test the boundaries where systems can fail.",
   "principles": [
     {
       "title": "Evidence over claims",
@@ -22,8 +19,8 @@
       "text": "Choose the smallest architecture that solves the problem and explain the trade-offs."
     }
   ],
-  "contactHeading": "Let's talk engineering.",
-  "contactText": "For discussions about AI infrastructure, products, developer tools or engineering collaborations.",
+  "contactHeading": "Let’s talk engineering.",
+  "contactText": "Open to conversations about AI infrastructure, developer tools and product engineering.",
   "links": [
     {
       "label": "GitHub",
@@ -46,55 +43,16 @@
       "url": "https://www.reddit.com/user/genairex/"
     },
     {
-      "label": "Email",
-      "url": "mailto:hafizmohd.marjan@gmail.com"
-    },
-    {
       "label": "Personal portfolio",
       "url": "https://marjanahmed.tech"
     }
   ],
-  "nav": [],
   "seo": {
-    "title": "Engineering portfolio — Muhammad Marjan Ahmed",
-    "description": "Explore technical projects by Muhammad Marjan Ahmed across MCP infrastructure, applied AI, full-stack platforms and developer tools."
-  },
-  "pageSeo": {
-    "projects": {
-      "title": "Selected work",
-      "description": "Engineering case studies, architecture and source evidence."
-    },
-    "domains": {
-      "title": "Engineering domains",
-      "description": "Explore four engineering disciplines and their projects."
-    },
-    "about": {
-      "title": "About",
-      "description": "Engineering principles and approach."
-    },
-    "contact": {
-      "title": "Contact",
-      "description": "Professional links and engineering enquiries."
-    }
-  },
-  "accent": "sage",
-  "copy": {
-    "workHeading": "Built to be examined.",
-    "workDescription": "Architecture, source code and the decisions behind the work.",
-    "domainsHeading": "Explore by domain.",
-    "domainsDescription": "Choose a discipline to explore its case studies.",
-    "approachHeading": "Build. Explain. Improve.",
-    "projectsHeading": "Selected work",
-    "projectsDescription": "Technical case studies with source evidence and clearly marked limitations.",
-    "domainIndexHeading": "Engineering domains",
-    "domainIndexDescription": "Explore the work by the problem it solves, not just the framework it uses.",
-    "principlesHeading": "How I approach engineering.",
-    "footerNote": "Built with care. Rendered statically."
+    "title": "Muhammad Marjan Ahmed · AI agents, MCP & full-stack engineering",
+    "description": "Muhammad Marjan Ahmed builds multi-tenant MCP servers, RAG systems and full-stack products in TypeScript and Python. Explore deployed projects, source code, architecture and evals."
   },
   "city": "Karachi",
-  "metaLine": "Agentic AI / Forward-Deployed Engineering",
-  "oneLine": "Intelligent systems, developer tools and full-stack products.",
+  "oneLine": "I build multi-tenant MCP servers, retrieval systems and full-stack products with TypeScript and Python.",
   "brandColor": "#C5591A",
-  "showAge": true,
   "mainSiteUrl": "https://marjanahmed.tech"
 }

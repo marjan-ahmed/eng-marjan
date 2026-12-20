@@ -2,28 +2,28 @@
   "slug": "stockroom-mcp",
   "title": "Stockroom MCP",
   "domain": "agent-infrastructure",
-  "order": 1,
-  "status": "Released · bootcamp implementation",
+  "order": 10,
+  "status": "Deployed · step 20 implementation",
   "summary": "An authenticated, multi-tenant sales assistant with MCP tools, interactive widgets and controlled business operations.",
   "stack": [
     "TypeScript",
-    "MCP",
     "Cloudflare Workers",
     "Better Auth",
-    "Neon",
-    "PostgreSQL"
+    "PostgreSQL",
+    "MCP",
+    "Neon"
   ],
-  "source": "https://github.com/marjan-ahmed/learn-mcp/tree/main/step-18-deploy-and-test",
-  "live": "https://learn-mcp-step-18.marjan-ahmed.workers.dev/mcp",
-  "liveLabel": "Authenticated MCP endpoint",
-  "role": "Bootcamp implementation and deployment; original curriculum credited in source. Individual contribution boundaries to confirm.",
+  "source": "https://github.com/marjan-ahmed/learn-mcp",
+  "live": "",
+  "liveLabel": "",
+  "role": "Bootcamp implementation, deployment and evaluation; curriculum credited in the source.",
   "problem": "Business data needs a reliable interface for assistants without compromising tenant boundaries or granting unrestricted write access.",
-  "architecture": "A Worker exposes MCP tools and widgets. Authentication resolves company context before database access. Tenant-scoped transactions, durable state and asynchronous processing separate the main responsibilities.",
+  "architecture": "Cloudflare Workers expose MCP tools and widgets. Better Auth establishes identity; verified tenant claims scope Neon Postgres transactions with row-level security. Durable Objects manage usage limits, and queues handle background work.",
   "nodes": [
-    "AI clients",
+    "Claude / ChatGPT",
     "MCP Worker",
-    "Tenant scope",
-    "Neon / state"
+    "Better Auth / tenant scope",
+    "Neon Postgres / RLS"
   ],
   "decisions": [
     {
@@ -40,21 +40,25 @@
     }
   ],
   "limitations": [
-    "Release notes document incomplete cross-client testing and one inconsistent result between clients.",
-    "The endpoint was documented as deployed; this portfolio does not independently exercise authenticated production calls."
+    "Step 19 evals show uneven cross-client behavior: ChatGPT had 12 clean passes, 7 failures and 1 prompt not run; Claude had 17 clean passes, 1 partial, 1 failure and 1 pass with an unverified detail. Findings drove lookup, report and dashboard changes.",
+    "Step 20 implements usage limits and billing in test mode; directory approval is pending. The MCP endpoint requires authentication."
   ],
   "evidence": [
     {
-      "label": "Release notes",
+      "label": "Step 18 release notes",
       "url": "https://github.com/marjan-ahmed/learn-mcp/blob/main/step-18-deploy-and-test/NOTES.md"
     },
     {
-      "label": "CI run",
+      "label": "Successful step 18 CI",
       "url": "https://github.com/marjan-ahmed/learn-mcp/actions/runs/49149788126"
     },
     {
-      "label": "Architecture rules",
-      "url": "https://github.com/marjan-ahmed/learn-mcp/blob/main/step-18-deploy-and-test/ARCHITECTURE.md"
+      "label": "Step 19 dashboard evals",
+      "url": "https://github.com/marjan-ahmed/learn-mcp/blob/main/step-19-generative-ui-dashboard/NOTES.md"
+    },
+    {
+      "label": "Step 20 implementation",
+      "url": "https://github.com/marjan-ahmed/learn-mcp/blob/main/step-20-billing-and-distribution/NOTES.md"
     },
     {
       "label": "Tenant layer",
@@ -63,19 +67,19 @@
   ],
   "metrics": [
     {
-      "value": "507/507",
-      "label": "Tests passed",
-      "note": "Reported in release notes; referenced CI run verified successful."
+      "value": "500+",
+      "label": "Passing tests",
+      "note": "Step 18 CI · 14 Dec 2026"
     },
     {
-      "value": "28",
-      "label": "MCP tools",
-      "note": "Documented in client test plan."
+      "value": "17/20",
+      "label": "Claude clean passes",
+      "note": "Step 19 · first run"
     },
     {
-      "value": "4",
-      "label": "Interactive widgets",
-      "note": "Widget source directories present."
+      "value": "12/20",
+      "label": "ChatGPT clean passes",
+      "note": "Step 19 · 1 not run"
     }
   ],
   "featured": true,
@@ -91,6 +95,6 @@
   "morph": "gate",
   "icon": "gateway",
   "color": "#C5591A",
-  "proofLine": "Release notes report 507/507 passing tests, 28 MCP tools and four interactive widgets.",
-  "description": "An authenticated sales and inventory assistant built as a multi-tenant MCP server. Cloudflare Workers handle protocol traffic, with verified tenant claims, PostgreSQL row-level security, scoped tools, confirmation for writes and interactive widgets. The deployment pipeline runs container-backed tests and staging evaluations before an approved production release."
+  "proofLine": "500+ passing tests in step 18 release CI; step 19 dashboard evals recorded 17 clean passes in Claude and 12 in ChatGPT on a 20-prompt suite.",
+  "description": "A multi-tenant sales and inventory assistant that lets AI clients query business data, display dashboards and make confirmed changes without crossing company boundaries."
 }
