@@ -1,6 +1,6 @@
 name: Content correction
 description: A wrong number, broken link or out-of-date claim on the site
-labels: [content]
+labels: [documentation]
 body:
   - type: input
     id: where
