@@ -17,25 +17,6 @@
   "source": "https://github.com/marjan-ahmed/Marketplace_Technical_Foundation-Hekto",
   "live": "https://hekto-store.vercel.app",
   "liveLabel": "Open storefront",
-  "role": "Hackathon implementation.",
-  "problem": "A design template needs to become a navigable storefront with structured content and shopping workflows.",
-  "architecture": "Next.js routes provide the storefront, Sanity models products and editorial content, Redux maintains cart and wishlist state, and shipping client code requests rates and tracks shipments.",
-  "nodes": [
-    "Storefront",
-    "Sanity",
-    "Cart state",
-    "Shipping API"
-  ],
-  "decisions": [
-    {
-      "title": "Structured content",
-      "text": "Sanity schemas cover products, blogs and FAQs."
-    },
-    {
-      "title": "Shopping workflow",
-      "text": "Checkout and tracking code reference shipping APIs and maintain user-facing state."
-    }
-  ],
   "limitations": [
     "Checkout demonstrates sample package data for shipping rates. Live payments and commercial fulfilment are outside the demonstrated scope."
   ],
@@ -53,7 +34,6 @@
   "featured": false,
   "draft": true,
   "cover": "",
-  "screenshots": [],
   "blocks": [],
   "seo": {
     "title": "Hekto Marketplace",

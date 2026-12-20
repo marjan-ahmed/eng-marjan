@@ -16,25 +16,6 @@
   "source": "https://github.com/marjan-ahmed/flame-freefall",
   "live": "https://marjan-ahmed.github.io/flame-freefall/",
   "liveLabel": "Open evidence explorer",
-  "role": "",
-  "problem": "Scientific records need transparent links between claims and sources so users can understand where information comes from.",
-  "architecture": "A deterministic browser explorer provides the primary evidence navigation. An optional assistant layer retrieves source-linked records.",
-  "nodes": [
-    "Research records",
-    "Evidence index",
-    "Explorer UI",
-    "Retrieval layer"
-  ],
-  "decisions": [
-    {
-      "title": "Provenance first",
-      "text": "Keep source references visible alongside records."
-    },
-    {
-      "title": "Deterministic interface",
-      "text": "Make filtering and navigation useful independently of generated answers."
-    }
-  ],
   "limitations": [
     "Research prototype; no scientific accuracy benchmark is claimed."
   ],
@@ -48,7 +29,6 @@
   "featured": true,
   "draft": false,
   "cover": "/uploads/flame-freefall-dashboard.png",
-  "screenshots": [],
   "blocks": [],
   "seo": {
     "title": "Flame Freefall",

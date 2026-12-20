@@ -61,17 +61,6 @@ content:
   - { name: source, label: GitHub source, type: string, required: true }
   - { name: live, label: Live URL (optional), type: string }
   - { name: liveLabel, label: Live link label (only verified public destinations), type: string }
-  - { name: role, label: Contribution / role, type: string }
-  - { name: problem, label: Problem, type: text }
-  - { name: architecture, label: Architecture notes, type: text }
-  - { name: nodes, label: Architecture components, type: string, list: true }
-  - name: decisions
-    label: Technical decisions
-    type: object
-    list: true
-    fields:
-    - { name: title, label: Decision, type: string, required: true }
-    - { name: text, label: Rationale, type: text, required: true }
   - name: metrics
     label: Documented metrics (include evidence context)
     type: object
@@ -81,23 +70,16 @@ content:
     - { name: label, label: Label, type: string, required: true }
     - { name: note, label: Scope / evidence context, type: string, required: true }
   - name: evidence
-    label: Supporting source links
+    label: Evidence links (shown on the card)
     type: object
     list: true
     fields:
     - { name: label, label: Link label, type: string, required: true }
     - { name: url, label: Source URL, type: string, required: true }
-  - { name: limitations, label: Limitations and unverified details, type: text, list: true }
+  - { name: limitations, label: Scope and limits (shown on the card; keep each to one sentence), type: text, list: true }
+  - { name: caseStudy, label: Case study article slug (optional; must be a published blog post), type: string }
   - { name: cover, label: Cover screenshot, type: image }
   - { name: coverAlt, label: Cover alt text, type: string }
-  - name: screenshots
-    label: Screenshots
-    type: object
-    list: true
-    fields:
-    - { name: image, label: Image, type: image, required: true }
-    - { name: alt, label: Alt text, type: string, required: true }
-    - { name: caption, label: Caption, type: text, required: true }
   - name: seo
     label: Project structured-data metadata
     type: object

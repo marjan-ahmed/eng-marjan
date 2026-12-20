@@ -16,29 +16,6 @@
   "source": "https://github.com/marjan-ahmed/ustaz",
   "live": "https://ustaz-bice.vercel.app",
   "liveLabel": "View landing page",
-  "role": "Founder and engineering lead.",
-  "problem": "Informal service transactions often lack reliable identity, arrival visibility and a structured record.",
-  "architecture": "A web application, mobile workspace and marketing application share a Supabase backend. PostGIS supports proximity matching; realtime channels carry location and request state.",
-  "nodes": [
-    "Web / mobile",
-    "Supabase auth",
-    "PostGIS",
-    "Realtime jobs"
-  ],
-  "decisions": [
-    {
-      "title": "Shared backend",
-      "text": "Web and mobile use common data and authentication infrastructure."
-    },
-    {
-      "title": "Geographic discovery",
-      "text": "Provider matching is implemented around proximity and availability."
-    },
-    {
-      "title": "Transaction integrity",
-      "text": "Wallet, ratings and admin migrations establish a foundation for future approval and proof-of-work features."
-    }
-  ],
   "limitations": [
     "Pre-launch: the public site is a landing page, not an active service marketplace.",
     "Planned: quote-before-work, Job Passport, provider onboarding and dispute-aware protection."
@@ -61,7 +38,6 @@
   "featured": true,
   "draft": false,
   "cover": "/uploads/ustaz-landing.png",
-  "screenshots": [],
   "blocks": [],
   "seo": {
     "title": "USTAZ",

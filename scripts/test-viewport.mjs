@@ -47,21 +47,18 @@ try{
   assert.equal(await evaluate('document.querySelector("#theme-toggle").getAttribute("aria-pressed")'),'false');
   assert.equal(await evaluate('getComputedStyle(document.documentElement).backgroundColor'),'rgb(250, 249, 245)');
   assert.equal(await evaluate('document.querySelector(".header-nav").scrollWidth<=document.querySelector(".header-nav").clientWidth+1'),true,'Header navigation overflow');
-  const stats=await evaluate('JSON.stringify({width:innerWidth,scroll:document.documentElement.scrollWidth,body:document.body.scrollWidth,projects:document.querySelectorAll(".project").length,details:document.querySelectorAll(".evidence").length,font:[...document.fonts].some(f=>f.family.includes("Newsreader")&&f.status==="loaded")})').then(JSON.parse);
-  assert.equal(stats.projects,content.projects.length);assert.equal(stats.details,stats.projects);assert(stats.scroll<=width+1&&stats.body<=width+1,JSON.stringify(stats));assert(stats.font,'Newsreader not loaded');
+  const stats=await evaluate('JSON.stringify({width:innerWidth,scroll:document.documentElement.scrollWidth,body:document.body.scrollWidth,projects:document.querySelectorAll(".project").length,details:document.querySelectorAll("details.evidence").length,evidenceRows:document.querySelectorAll(".project-evidence").length,scopeBlocks:document.querySelectorAll(".scope").length,font:[...document.fonts].some(f=>f.family.includes("Newsreader")&&f.status==="loaded")})').then(JSON.parse);
+  assert.equal(stats.projects,content.projects.length);assert.equal(stats.details,0,"No collapsed architecture blocks");assert.equal(stats.evidenceRows,stats.projects,"Every project shows evidence");assert(stats.scopeBlocks>=1,"Scope and limits are visible");assert(stats.scroll<=width+1&&stats.body<=width+1,JSON.stringify(stats));assert(stats.font,'Newsreader not loaded');
   const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(join(output,width+'-light.png'),Buffer.from(shot.data,'base64'));
   await evaluate('document.querySelector("#theme-toggle").click();true');assert.equal(await evaluate('document.documentElement.dataset.theme'),'dark');assert.equal(await evaluate('localStorage.getItem("eng-theme")'),'dark');const dark=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(join(output,width+'-dark.png'),Buffer.from(dark.data,'base64'));
   await evaluate('document.querySelector("#theme-toggle").click();true');assert.equal(await evaluate('document.documentElement.dataset.theme'),'light');
   await evaluate('document.querySelector(".hero-actions .primary-button").click();true');assert.equal(await evaluate('location.hash'),'#work');
-  await evaluate('document.querySelector("#project-stockroom-mcp .evidence summary").click();true');assert.equal(await evaluate('document.querySelector("#project-stockroom-mcp .evidence").open'),true,'Architecture must open');
-  assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),true,'Expanded case study overflow');
-  await evaluate('document.querySelector("#project-stockroom-mcp .evidence summary").scrollIntoView({block:"start"});true');const detail=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(join(output,width+'-detail.png'),Buffer.from(detail.data,'base64'));
-  await evaluate('document.querySelector("#project-stockroom-mcp .evidence summary").click();true');assert.equal(await evaluate('document.querySelector("#project-stockroom-mcp .evidence").open'),false);
+  await evaluate('document.querySelector("#project-stockroom-mcp .project-evidence").scrollIntoView({block:"center"});true');const detail=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});writeFileSync(join(output,width+'-detail.png'),Buffer.from(detail.data,'base64'));
   await evaluate('document.querySelector(".domain-index-link").click();true');assert(await evaluate('location.hash.startsWith("#domain-")&&!!document.querySelector(location.hash)'),'Domain navigation failed');
   await evaluate('document.querySelector(".contact-nav").click();true');assert.equal(await evaluate('location.hash'),'#contact');
   assert.equal(await evaluate('document.querySelectorAll("[data-motion-mark],[data-motion-plate],.reading-progress").length'),0,'No decorative controls');
   assert.equal(await evaluate('getComputedStyle(document.querySelector(".intro h1")).animationName'),'none');
-  report.push({...stats,themeSwitch:true,domainNavigation:true,architectureDetails:true,contactNavigation:true});
+  report.push({...stats,themeSwitch:true,domainNavigation:true,evidenceVisible:true,contactNavigation:true});
  }
  assert.equal(errors.length,0,errors.join('\n'));writeFileSync(join(output,'results.json'),JSON.stringify(report,null,2));console.log('Browser audit passed:',JSON.stringify(report));
 }finally{writeFileSync(join(output,'chrome-startup.log'),startupLog.join('\n\n'));if(ws)ws.close();if(chrome)chrome.kill();server.close();await delay(400);for(const profile of profiles){try{rmSync(profile,{recursive:true,force:true})}catch{}}}
