@@ -2,7 +2,7 @@
   "slug": "flame-freefall",
   "title": "Flame Freefall",
   "domain": "applied-ai",
-  "order": 60,
+  "order": 30,
   "status": "Research prototype",
   "summary": "A source-linked research record explorer emphasizing provenance, deterministic navigation and retrieval-assisted reading.",
   "stack": [
@@ -45,16 +45,16 @@
     }
   ],
   "metrics": [],
-  "featured": false,
+  "featured": true,
   "draft": false,
-  "cover": "",
+  "cover": "/uploads/flame-freefall-dashboard.png",
   "screenshots": [],
   "blocks": [],
   "seo": {
     "title": "Flame Freefall",
     "description": "A source-linked research record explorer emphasizing provenance, deterministic navigation and retrieval-assisted reading."
   },
-  "coverAlt": "",
+  "coverAlt": "Flame Freefall dashboard: a search box and filters over 19 NASA microgravity combustion investigations, with BASS, BASS-II and SAFFIRE records listed.",
   "morph": "flare-drop",
   "icon": "orbit",
   "color": "#873B16",

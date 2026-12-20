@@ -129,6 +129,16 @@ ul,ol{padding:0}
 .live-link,.text-link{color:var(--accent)}
 .source-link:hover,.live-link:hover,.text-link:hover{text-decoration:underline}
 
+/* Project thumbnail (screenshot beside the text on wide screens) */
+.project-thumb{margin-top:24px}
+.project-thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+@media(min-width:961px){
+  .project.has-thumb .project-content{display:grid;grid-template-columns:minmax(0,1fr) 320px;column-gap:40px}
+  .project.has-thumb .project-content>*{grid-column:1}
+  .project.has-thumb .project-content>.project-thumb{grid-column:2;grid-row:1 / span 5;align-self:start;margin-top:10px}
+  .project.has-thumb .project-content>.evidence{grid-column:1 / -1}
+}
+
 /* Evidence disclosure */
 .evidence{margin-top:22px;border-top:1px solid var(--line)}
 .evidence summary{display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none;padding:16px 0;cursor:pointer;font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;color:var(--muted);text-transform:uppercase}
