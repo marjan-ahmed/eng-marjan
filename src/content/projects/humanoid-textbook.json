@@ -2,8 +2,8 @@
   "slug": "humanoid-textbook",
   "title": "Humanoid Textbook",
   "domain": "applied-ai",
-  "order": 3,
-  "status": "Public frontend",
+  "order": 30,
+  "status": "Live textbook",
   "summary": "An AI-native textbook combining structured educational content with retrieval-assisted explanations.",
   "stack": [
     "Docusaurus",
@@ -17,7 +17,7 @@
   "source": "https://github.com/marjan-ahmed/humanoid-textbook",
   "live": "https://marjan-ahmed.github.io/humanoid-textbook/",
   "liveLabel": "Open textbook",
-  "role": "Project contribution details pending confirmation.",
+  "role": "",
   "problem": "Long educational documents need a navigable structure and a way to retrieve relevant passages for questions.",
   "architecture": "A static Docusaurus frontend is complemented by a FastAPI retrieval service, vector storage and a separate authentication service.",
   "nodes": [
@@ -37,7 +37,7 @@
     }
   ],
   "limitations": [
-    "Public frontend was accessible in the earlier audit; authenticated retrieval and backend uptime were not verified."
+    "The public textbook can be read without the assistant. Authenticated retrieval is outside the public textbook demo."
   ],
   "evidence": [
     {
@@ -63,6 +63,6 @@
   "morph": "open-fold",
   "icon": "page",
   "color": "#D97B45",
-  "proofLine": "Separate textbook frontend, retrieval backend and authentication service.",
-  "description": "An interactive learning platform for physical AI and humanoid robotics. Docusaurus delivers the MDX course, while a separate FastAPI service uses Qdrant retrieval and ChatKit to ground explanations in the textbook. Better Auth and Neon support personalization; the repository also includes Urdu and Roman Urdu translations."
+  "proofLine": "Public textbook with a separate FastAPI retrieval backend and authentication service.",
+  "description": "An interactive textbook about physical AI and humanoid robotics. A Docusaurus course is paired with a separate retrieval backend for grounded explanations, including Urdu and Roman Urdu content."
 }

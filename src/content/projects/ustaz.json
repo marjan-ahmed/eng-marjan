@@ -2,9 +2,9 @@
   "slug": "ustaz",
   "title": "USTAZ",
   "domain": "full-stack",
-  "order": 2,
-  "status": "MVP · pre-revenue pilot",
-  "summary": "A home-services marketplace designed around provider discovery, verified identity, arrival visibility and transaction trust.",
+  "order": 20,
+  "status": "Pre-launch product",
+  "summary": "A home-services marketplace for Pakistan, pre-launch. Next.js web, Expo mobile and a Supabase/PostGIS backend for provider discovery and proximity matching.",
   "stack": [
     "Next.js",
     "React Native",
@@ -15,8 +15,8 @@
   ],
   "source": "https://github.com/marjan-ahmed/ustaz",
   "live": "https://ustaz-bice.vercel.app",
-  "liveLabel": "Visit MVP landing",
-  "role": "Founder & engineering lead, as documented in repository.",
+  "liveLabel": "View landing page",
+  "role": "Founder and engineering lead.",
   "problem": "Informal service transactions often lack reliable identity, arrival visibility and a structured record.",
   "architecture": "A web application, mobile workspace and marketing application share a Supabase backend. PostGIS supports proximity matching; realtime channels carry location and request state.",
   "nodes": [
@@ -40,8 +40,8 @@
     }
   ],
   "limitations": [
-    "Quote-before-work, Job Passport and dispute-aware protection are roadmap items.",
-    "Production workflows and mobile release status are not independently verified."
+    "Pre-launch: the public site is a landing page, not an active service marketplace.",
+    "Planned: quote-before-work, Job Passport, provider onboarding and dispute-aware protection."
   ],
   "evidence": [
     {
@@ -65,12 +65,12 @@
   "blocks": [],
   "seo": {
     "title": "USTAZ",
-    "description": "A home-services marketplace designed around provider discovery, verified identity, arrival visibility and transaction trust."
+    "description": "Pre-launch home-services marketplace for Pakistan, built with Next.js, Expo, Supabase and PostGIS."
   },
   "coverAlt": "",
   "morph": "pin-arch",
   "icon": "pin",
   "color": "#B94E17",
-  "proofLine": "A web, mobile and marketing monorepo with PostGIS-backed provider matching.",
-  "description": "A Karachi-first home-services marketplace connecting households with local professionals. The monorepo brings together a Next.js web application, Expo mobile app and marketing site; Supabase and PostGIS support nearby-provider matching, phone authentication, live tracking and job communication. The README describes a pre-revenue pilot, with deeper quote approval and transaction protection still being developed."
+  "proofLine": "Web, mobile and marketing monorepo with PostGIS-backed provider matching and database migrations.",
+  "description": "A Karachi-first home-services marketplace connecting households with local professionals. The codebase includes web, mobile and marketing applications, with a shared Supabase backend and geographic matching. The landing page is live; provider onboarding is next."
 }

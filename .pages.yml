@@ -14,7 +14,7 @@ content:
   filename: '{fields.slug}.json'
   view:
     primary: title
-    fields: [title, domain, order, draft]
+    fields: [title, domain, order, featured, draft]
   fields:
   - { name: title, label: Project name, type: string, required: true }
   - { name: slug, label: Stable anchor slug, type: string, required: true }
@@ -28,14 +28,33 @@ content:
       label: '{fields.title}'
   - { name: order, label: Project order, type: number, required: true, default: 100 }
   - { name: draft, label: Draft (hidden), type: boolean, default: true }
+  - { name: featured, label: Show in selected work, type: boolean, default: false }
   - { name: description, label: Project description (README-backed), type: text, required: true }
   - { name: proofLine, label: One-line evidence (no invented metrics), type: text }
-  - { name: status, label: Project status / verification, type: string }
+  - { name: status, label: Project maturity / status, type: string }
   - { name: stack, label: Technology names (recognised logos), type: string, list: true }
   - { name: source, label: GitHub source, type: string, required: true }
   - { name: live, label: Live URL (optional), type: string }
-  - { name: liveLabel, label: Live link label / verification status, type: string }
+  - { name: liveLabel, label: Live link label (only verified public destinations), type: string }
+  - { name: role, label: Contribution / role, type: string }
+  - { name: problem, label: Problem, type: text }
   - { name: architecture, label: Architecture notes, type: text }
+  - { name: nodes, label: Architecture components, type: string, list: true }
+  - name: decisions
+    label: Technical decisions
+    type: object
+    list: true
+    fields:
+    - { name: title, label: Decision, type: string, required: true }
+    - { name: text, label: Rationale, type: text, required: true }
+  - name: metrics
+    label: Documented metrics (include evidence context)
+    type: object
+    list: true
+    fields:
+    - { name: value, label: Value, type: string, required: true }
+    - { name: label, label: Label, type: string, required: true }
+    - { name: note, label: Scope / evidence context, type: string, required: true }
   - name: evidence
     label: Supporting source links
     type: object
@@ -87,12 +106,21 @@ content:
   - { name: name, label: Display name, type: string, required: true }
   - { name: role, label: Role, type: string, required: true }
   - { name: city, label: City, type: string, required: true }
-  - { name: metaLine, label: Corner meta line, type: string }
   - { name: headline, label: Portfolio headline, type: string, required: true }
   - { name: oneLine, label: Identity description, type: text, required: true }
-  - { name: mainSiteUrl, label: URL on author name, type: string, required: true }
+  - { name: mainSiteUrl, label: Personal portfolio URL, type: string, required: true }
   - { name: brandColor, label: Brand colour, type: string, required: true, default: '#C5591A' }
-  - { name: showAge, label: Show age if private build secret is configured, type: boolean, default: true }
+  - { name: current, label: Current work, type: text }
+  - { name: about, label: About paragraph, type: text }
+  - name: principles
+    label: Engineering principles
+    type: object
+    list: true
+    fields:
+    - { name: title, label: Principle, type: string, required: true }
+    - { name: text, label: Explanation, type: text, required: true }
+  - { name: contactHeading, label: Contact section heading, type: string }
+  - { name: contactText, label: Contact section text, type: text }
   - name: links
     label: Contact and main site links
     type: object

@@ -1,11 +1,12 @@
 {
-  "tests": 5,
   "passed": [
-    "Draft project hidden and new domain generated",
-    "Publish, domain association, project ordering and SEO",
-    "Edit project, reorderable blocks, homepage, contacts and metadata",
-    "Invalid domain reference blocked",
-    "Unpublish removes public route"
+    "Draft exclusion and published project visibility",
+    "Selected work / more work placement and ordering",
+    "Project description, proof, identity and SEO updates",
+    "Architecture and technology stack present",
+    "Invalid domain reference rejected",
+    "Unpublish hides project",
+    "Karachi birthday boundary (legacy helper)"
   ],
-  "scope": "Simulated CMS file writes; not hosted Pages CMS UI or authentication"
+  "scope": "Simulated CMS JSON changes; hosted Pages CMS UI and authentication were not exercised."
 }
