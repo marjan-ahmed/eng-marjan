@@ -1,6 +1,7 @@
 import {McpServer} from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import sharp from 'sharp';
+import {randomUUID} from 'node:crypto';
 import {writingGuide,graphicsGuide} from './guides.js';
 import {assertSlug,safeText,makeDraft,brandedSvg,draftBranch,imagePath,imagePublicPath,graphicPath,graphicPublicPath} from './core.js';
 import {repository,api,getFile,listDirectory,readJson,ensureBranch,putBranchFile,openReview} from './github.js';
@@ -97,6 +98,49 @@ export function createServer(){
   const article=await readJson(postPath(slug),'main') as Article|null;
   const state=await readJson('src/content/linkedin-state/'+assertSlug(slug)+'.json','main');
   return {portfolio:article?article.draft?'draft_on_main':'committed_on_main':'not_on_main',linkedIn:state||'no_receipt_yet',blogUrl:article&&!article.draft?'https://marjan-ahmed.github.io/eng-marjan/blog/'+slug+'/':null,linkedInUrl:state?.urn?'https://www.linkedin.com/feed/update/'+state.urn+'/':null};
+ }));
+
+
+ const cmsKind=z.enum(['projects','domains','site']);
+ const cmsPath=(kind:z.infer<typeof cmsKind>,slug?:string)=>{
+  if(kind==='site'){if(slug)throw Error('Site has no slug');return 'src/data/site.json';}
+  if(!slug)throw Error('Slug required');
+  return 'src/content/'+kind+'/'+assertSlug(slug)+'.json';
+ };
+ const short=z.string().min(1).max(300);
+ const long=z.string().max(16000);
+ const url=z.url().refine(v=>v.startsWith('https://'),'HTTPS required');
+ const link=z.object({label:short,url}).strict();
+ const projectPatch=z.object({title:short,domain:short,order:z.number().int(),draft:z.boolean(),featured:z.boolean(),description:long,proofLine:long,status:short,stack:z.array(short).max(50),source:url,live:url,liveLabel:short,role:short,problem:long,architecture:long,nodes:z.array(short).max(50),decisions:z.array(z.object({title:short,text:long}).strict()).max(50),metrics:z.array(z.object({value:short,label:short,note:long}).strict()).max(50),evidence:z.array(link).max(50),limitations:z.array(long).max(50)}).partial().strict();
+ const domainPatch=z.object({title:short,order:z.number().int(),description:long}).partial().strict();
+ const sitePatch=z.object({brand:short,name:short,role:short,city:short,headline:short,oneLine:long,current:long,about:long,contactHeading:short,contactText:long,principles:z.array(z.object({title:short,text:long}).strict()).max(50),links:z.array(link).max(50),mainSiteUrl:url,brandColor:z.string().regex(/^#[0-9a-fA-F]{6}$/)}).partial().strict();
+ const proposeCms=async(path:string,next:unknown,label:string)=>{
+  const branch='ai-content/cms-'+randomUUID();
+  await ensureBranch(branch);
+  await putBranchFile(branch,path,JSON.stringify(next,null,2)+'\n',label);
+  const pr=await api<{html_url:string}>('/pulls','POST',{title:label,head:branch,base:'main',body:'Content-only CMS change. Review the diff and CI before merging. Public repository: staged content is publicly readable.'});
+  return {status:'AWAITING_HUMAN_APPROVAL',pullRequest:pr.html_url,path,branch};
+ };
+ server.registerTool('list_cms_content',{description:'List portfolio CMS projects or domains, including drafts.',inputSchema:z.object({kind:z.enum(['projects','domains'])})},guarded(async({kind})=>{
+  const files=await listDirectory('src/content/'+kind);
+  return files.filter(f=>f.type==='file'&&f.name.endsWith('.json')).map(f=>({slug:f.name.slice(0,-5)}));
+ }));
+ server.registerTool('get_cms_content',{description:'Read full CMS content and revision SHA before editing.',inputSchema:z.object({kind:cmsKind,slug:z.string().optional()})},guarded(async({kind,slug})=>{
+  const file=await getFile(cmsPath(kind,slug));if(!file)throw Error('Content not found');
+  return {revision:file.sha,content:JSON.parse(file.text)};
+ }));
+ server.registerTool('update_cms_content',{description:'Edit existing project, domain or profile content using an explicit field patch. Read current revision first. Arrays replace existing arrays. Opens a review PR; never merges.',inputSchema:z.object({kind:cmsKind,slug:z.string().optional(),revision:z.string().regex(/^[a-f0-9]{40}$/),patch:z.record(z.string(),z.unknown())})},guarded(async({kind,slug,revision,patch})=>{
+  const path=cmsPath(kind,slug);const file=await getFile(path);if(!file||file.sha!==revision)throw Error('Content changed or missing; read latest revision first');
+  const validated=(kind==='projects'?projectPatch:kind==='domains'?domainPatch:sitePatch).parse(patch);
+  if(!Object.keys(validated).length)throw Error('Empty patch');
+  if(kind==='projects'&&'domain' in validated&&validated.domain&&!await getFile(cmsPath('domains',validated.domain)))throw Error('Unknown domain');
+  return proposeCms(path,{...JSON.parse(file.text),...validated},'Review CMS update: '+kind+' '+(slug||'profile'));
+ }));
+ server.registerTool('create_cms_project',{description:'Create a new portfolio project as a hidden draft, with review PR. Use verified project facts only.',inputSchema:z.object({slug:z.string(),title:short,domain:short,description:long,source:url,stack:z.array(short).max(50).optional()})},guarded(async(input)=>{
+  const path=cmsPath('projects',input.slug);
+  if(await getFile(path))throw Error('Project already exists');
+  if(!await getFile(cmsPath('domains',input.domain)))throw Error('Unknown domain');
+  return proposeCms(path,{...input,order:100,draft:true,featured:false,stack:input.stack||[]},'Review new CMS project: '+input.slug);
  }));
 
  server.registerResource('engineering-writing-guide','portfolio://guides/engineering-writing',{

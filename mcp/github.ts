@@ -37,7 +37,7 @@ export async function ensureBranch(ref:string){
 }
 export async function putBranchFile(branch:string,path:string,content:Buffer|string,description:string){
  if(!branch.startsWith('ai-content/'))throw Error('Refusing writes outside AI staging branches');
- if(!(path.startsWith('src/content/posts/')||path.startsWith('media/uploads/ai-')))throw Error('Refusing writes outside article or graphics paths');
+ if(!(path.startsWith('src/content/posts/')||path.startsWith('media/uploads/ai-')||(/^ai-content\/cms-[a-f0-9-]+$/.test(branch)&&(/^(src\/content\/(projects|domains)\/[a-z0-9]+(?:-[a-z0-9]+)*\.json|src\/data\/site\.json)$/.test(path)))))throw Error('Refusing writes outside article or graphics paths');
  const existing=await getFile(path,branch);
  const encoded=(Buffer.isBuffer(content)?content:Buffer.from(content)).toString('base64');
  const reply=await api<{commit:{sha:string}}>('/contents/'+apiPath(path),'PUT',{message:description,content:encoded,branch,...(existing?{sha:existing.sha}:{})});
