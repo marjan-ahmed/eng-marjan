@@ -19,7 +19,7 @@
     "test": "npm run check && npm run test:media && npm run test:content && npm run test:linkedin && npm run test:mcp",
     "test:linkedin": "node scripts/test-linkedin.mjs",
     "mcp": "tsx mcp/server.ts",
-    "test:mcp": "node --import tsx --test mcp/*.test.ts"
+    "test:mcp": "node --import tsx --test mcp/*.test.ts && node scripts/test-mcp-smoke.mjs"
   },
   "dependencies": {
     "astro": "^5.16.0",
