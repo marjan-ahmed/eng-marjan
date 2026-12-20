@@ -2,7 +2,7 @@ import {McpServer} from '@modelcontextprotocol/server';
 import * as z from 'zod/v4';
 import sharp from 'sharp';
 import {writingGuide,graphicsGuide} from './guides.js';
-import {assertSlug,safeText,makeDraft,brandedSvg,draftBranch,imagePath,imagePublicPath} from './core.js';
+import {assertSlug,safeText,makeDraft,brandedSvg,draftBranch,imagePath,imagePublicPath,graphicPath,graphicPublicPath} from './core.js';
 import {repository,api,getFile,listDirectory,readJson,ensureBranch,putBranchFile,openReview} from './github.js';
 
 type Article={title:string;slug:string;publishedAt:string;draft:boolean;excerpt:string;body:string;tags:string[];source:string;publishToLinkedIn:boolean;linkedinCaption?:string;cover?:string;coverAlt?:string;[key:string]:unknown};
@@ -53,13 +53,13 @@ export function createServer(){
   await writeArticle(input.slug,article,'Revise staged article');
   return {status:'updated_draft',slug:input.slug};
  }));
- server.registerTool('create_branded_graphic',{description:'Render an original engineering-themed WebP graphic matching the portfolio palette; stage with the article, never publicly post.',inputSchema:z.object({slug:z.string(),title:z.string().min(1).max(90),subtitle:z.string().min(1).max(160),eyebrow:z.string().max(36).optional(),format:z.enum(['landscape','square']).optional(),altText:z.string().min(1).max(400)})},guarded(async(input)=>{
+ server.registerTool('create_branded_graphic',{description:'Stage an original engineering-themed SVG graphic (rasterized during portfolio build) matching the portfolio palette; stage with the article, never publicly post.',inputSchema:z.object({slug:z.string(),title:z.string().min(1).max(90),subtitle:z.string().min(1).max(160),eyebrow:z.string().max(36).optional(),format:z.enum(['landscape','square']).optional(),altText:z.string().min(1).max(400)})},guarded(async(input)=>{
   const article=await parseArticle(input.slug);
   const svg=brandedSvg(input);
-  const bytes=await sharp(Buffer.from(svg)).webp({quality:88}).toBuffer();
+  const bytes=Buffer.from(svg,'utf8');
   if(bytes.length>5*1024*1024)throw Error('Rendered graphic exceeds 5 MB');
-  await putBranchFile(draftBranch(input.slug),imagePath(input.slug),bytes,'Stage original branded graphic');
-  article.cover=imagePublicPath(input.slug);article.coverAlt=safeText(input.altText,'Graphic alt text',400);
+  await putBranchFile(draftBranch(input.slug),graphicPath(input.slug),bytes,'Stage original branded graphic');
+  article.cover=graphicPublicPath(input.slug);article.coverAlt=safeText(input.altText,'Graphic alt text',400);
   article.draft=true;article.publishToLinkedIn=false;
   await writeArticle(input.slug,article,'Attach branded graphic to article');
   return {status:'graphic_staged',bytes:bytes.length,cover:article.cover,format:input.format||'landscape'};
