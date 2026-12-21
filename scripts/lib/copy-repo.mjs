@@ -1,6 +1,6 @@
 // Helpers shared by the scripts that work on a temporary copy of this repo (init test, demo build).
 // Written to behave the same on Windows, macOS and Linux.
-import {cpSync,mkdtempSync,symlinkSync,rmSync} from 'node:fs';
+import {cpSync,mkdtempSync,symlinkSync,rmSync,readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -22,8 +22,13 @@ export function removeDir(dir){
 }
 
 // The same steps as "npm run build", without going through npm: npm is npm.cmd on Windows and can't be spawned directly.
+// Astro's entry file moved between versions (astro.js in 5, bin/astro.mjs in 7), so read it from the package.
+function astroEntry(dir){
+ const pkg=JSON.parse(readFileSync(join(dir,'node_modules/astro/package.json'),'utf8'));
+ return join('node_modules/astro',typeof pkg.bin==='string'?pkg.bin:pkg.bin.astro);
+}
 export function buildSite(dir,siteUrl){
  const env={...process.env,SITE_URL:siteUrl};
- for(const args of [['scripts/validate.mjs'],['scripts/media.mjs'],['node_modules/astro/astro.js','build']])
+ for(const args of [['scripts/validate.mjs'],['scripts/media.mjs'],[astroEntry(dir),'build']])
   execFileSync(process.execPath,args,{cwd:dir,stdio:'pipe',env});
 }
