@@ -1,6 +1,6 @@
 # Plan: turn eng.marjan into a scaffold anyone can use
 
-Status: Phase 0 done on 21 December 2026. Phase 1 code done the same day; the timed fresh-account run is still to do. Research behind every choice is in [RESEARCH.md](RESEARCH.md).
+Status: Phases 0 and 1 merged on 21 December 2026 (PR #34). Phase 2 code in progress; the timed fresh-account runs are still to do. Research behind every choice is in [RESEARCH.md](RESEARCH.md).
 
 ## The goal
 
@@ -110,3 +110,11 @@ In the order they should happen. Each step needs the one before it.
 - Decoupled from the owner's content: the results band uses the project marked `highlight`, the brand comes from the config, and the About skills and writing intro moved into `site.json`.
 - LinkedIn publishing now also exits early when `features.linkedin` is false.
 - Not done: the timed run on a fresh GitHub account, marking the repo as a template (a Settings change only the owner can make), and the `create-proofolio` npm package.
+
+## Phase 2 log (21 Dec 2026)
+
+- `npm run mcp:setup` prints a fresh access token and the GitHub token, Vercel and client steps with the repo and URL filled in. It writes nothing to disk.
+- `doctor` now checks the MCP server in each state a user can hit (not deployed, deployed but unconfigured, refusing anonymous calls, OAuth metadata, token accepted, tool count) and the `LINKEDIN_ACCESS_TOKEN` secret when LinkedIn is on. `npm run test:doctor` runs those checks against a local copy of the server.
+- `mcp/README.md` rewritten: quick start first, then an ordered AuthKit checklist that names the symptom of each missed step.
+- GitHub sign-in spike (`mcp/github-auth.ts`). Finding: it doesn't need Cloudflare. A stateless OAuth server with HMAC-signed registrations, codes and tokens runs on Vercel as is, so the planned move is dropped. It has a consent page bound to the owner's browser, because open dynamic registration plus GitHub's silent re-approval would otherwise hand a code to any registered app. Nine tests with a mocked GitHub cover the flow and the attacks.
+- Not done: a real sign-in from a real client (needs a GitHub OAuth app and a deploy), Client ID Metadata Document support, and the timed 30-minute run on a fresh account.

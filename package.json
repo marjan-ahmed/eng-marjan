@@ -27,14 +27,16 @@
     "predev": "node scripts/validate.mjs && node scripts/media.mjs",
     "test:media": "node scripts/test-media.mjs",
     "test:content": "node scripts/test-content.mjs",
-    "test": "npm run check && npm run test:media && npm run test:content && npm run test:linkedin && npm run test:mcp",
+    "test": "npm run check && npm run test:media && npm run test:content && npm run test:linkedin && npm run test:mcp && npm run test:doctor",
     "test:linkedin": "node scripts/test-linkedin.mjs",
     "mcp": "tsx mcp/server.ts",
     "test:mcp": "node --import tsx --test mcp/*.test.ts && node scripts/test-mcp-smoke.mjs",
     "config:sync": "node scripts/sync-config.mjs",
     "init": "node scripts/init.mjs",
     "doctor": "node scripts/doctor.mjs",
-    "test:init": "node scripts/test-init.mjs"
+    "test:init": "node scripts/test-init.mjs",
+    "mcp:setup": "node scripts/mcp-setup.mjs",
+    "test:doctor": "node --import tsx scripts/test-doctor.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.3.2",
