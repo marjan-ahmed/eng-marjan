@@ -7,6 +7,7 @@ const httpsUrl=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.searc
 export function validateConfig(c){
  const errors=[];
  if(!c||typeof c!=='object')return ['config must be a JSON object'];
+ if(typeof c.brand!=='string'||!c.brand.trim()||c.brand.length>40)errors.push('brand is required (up to 40 characters)');
  if(typeof c.owner?.name!=='string'||!c.owner.name.trim())errors.push('owner.name is required');
  if(typeof c.owner?.github!=='string'||!/^[A-Za-z0-9-]+$/.test(c.owner.github))errors.push('owner.github must be a GitHub username');
  if(typeof c.repository!=='string'||!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(c.repository))errors.push('repository must look like "user/repo"');

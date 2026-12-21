@@ -3,7 +3,8 @@ import {existsSync,mkdirSync,writeFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {buildLinkedInPost,uploadLinkedInImage} from '../src/data/linkedin-publish.mjs';
-import {publicSiteUrl} from '../src/data/config.mjs';
+import {publicSiteUrl,loadConfig} from '../src/data/config.mjs';
+if(!loadConfig().features.linkedin){console.log('LinkedIn add-on is off in proofolio.config.json; skipping.');process.exit(0);}
 const token=process.env.LINKEDIN_ACCESS_TOKEN;
 if(!token){console.log('No LinkedIn token configured; skipping.');process.exit(0);}
 const headers={Authorization:'Bearer '+token};

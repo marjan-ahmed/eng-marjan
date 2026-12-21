@@ -121,6 +121,14 @@ content:
   - { name: brandColor, label: Brand colour, type: string, required: true, default: '#C5591A' }
   - { name: current, label: Current work, type: text }
   - { name: about, label: About paragraph, type: text }
+  - name: skills
+    label: Skills (shown in About)
+    type: object
+    list: true
+    fields:
+    - { name: title, label: Group, type: string, required: true }
+    - { name: items, label: "Items (separate with ·)", type: string, required: true }
+  - { name: writingIntro, label: One line under Recent writing, type: string }
   - name: principles
     label: Engineering principles
     type: object

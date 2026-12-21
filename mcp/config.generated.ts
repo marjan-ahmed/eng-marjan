@@ -1,5 +1,6 @@
 // Generated from proofolio.config.json by scripts/sync-config.mjs. Do not edit by hand.
 export const portfolioConfig={
+  "brand": "eng.marjan",
   "repository": "marjan-ahmed/eng-marjan",
   "siteUrl": "https://marjan-ahmed.github.io/eng-marjan",
   "serverName": "eng-marjan-portfolio",

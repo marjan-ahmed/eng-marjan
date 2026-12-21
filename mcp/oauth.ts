@@ -24,7 +24,7 @@ export function oauthSettings(){
 export function oauthResourceMetadata(){
  const cfg=oauthSettings();
  if(!cfg)throw Error('OAuth is not configured');
- return {resource:cfg.resource,authorization_servers:[cfg.issuer],scopes_supported:[cfg.scope],bearer_methods_supported:['header'],resource_name:'eng.marjan Portfolio MCP'};
+ return {resource:cfg.resource,authorization_servers:[cfg.issuer],scopes_supported:[cfg.scope],bearer_methods_supported:['header'],resource_name:portfolioConfig.brand+' Portfolio MCP'};
 }
 function b64Json(section:string){
  if(!/^[A-Za-z0-9_-]+$/.test(section)||section.length>16000)throw Error('Invalid JWT encoding');

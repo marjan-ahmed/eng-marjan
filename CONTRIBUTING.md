@@ -24,6 +24,8 @@ Set `SITE_URL` to the `siteUrl` in `proofolio.config.json` when you run the buil
 
 ```bash
 npm test                              # validation, media, content, LinkedIn, MCP
+node scripts/doctor.mjs --offline     # setup checks a new user would see
+npm run test:init                     # initialise a temp copy as a stranger and build it
 cd mcp && npm ci && npm test && npx tsc --noEmit
 npm run build
 node scripts/test-pages-build.mjs

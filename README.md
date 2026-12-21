@@ -39,6 +39,23 @@ A person-first portfolio page, a blog with RSS, and the tooling behind both.
 
 ## Quick start
 
+### Make it your own portfolio
+
+1. On GitHub, click **Use this template** (or fork), then clone your copy.
+2. Run:
+   ```bash
+   npm install
+   npm run init       # asks your name, GitHub user and a few optional details
+   npm test && npm run dev
+   ```
+   `init` swaps in your identity, a small starter set of projects and one post, and an initials portrait. It refuses to run on this original repo.
+3. Commit and push. In your repo, open **Settings → Pages** and set **Source: GitHub Actions**.
+4. Run `npm run doctor`. It checks the config, the git remote, the Pages setting, the live site and, if it's on, the MCP server, and says how to fix each problem.
+
+LinkedIn publishing is off by default. The MCP server is an add-on you deploy only when you want agents to draft for you; see [docs/portfolio-mcp.md](docs/portfolio-mcp.md).
+
+### Work on this repo
+
 Node 22 or newer.
 
 ```bash
@@ -53,6 +70,9 @@ npm run dev          # http://localhost:4321
 | `npm test` | Content validation, media pipeline, content lifecycle, LinkedIn and MCP tests |
 | `npm run build` | Validates content, optimises images, builds to `dist/` |
 | `npm run preview` | Serves the built site |
+| `npm run init` | Turns a fresh copy into your own portfolio (once) |
+| `npm run doctor` | Checks the setup and explains each fix; `--offline` skips network checks |
+| `npm run test:init` | Initialises a temp copy as a stranger and builds it |
 
 Your name, repo and site URL live in one file, `proofolio.config.json`. CI reads the site URL from it; set `SITE_URL` to the same value for production-style builds and page tests. After editing the config, run `npm run config:sync` so the MCP server picks it up. The full check list is in [CONTRIBUTING.md](CONTRIBUTING.md).
 

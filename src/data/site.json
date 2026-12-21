@@ -5,6 +5,21 @@
   "headline": "I build AI agents that do real work.",
   "current": "Building USTAZ and MCP infrastructure.",
   "about": "I work on agent infrastructure, applied AI and full-stack products in Karachi. I build around real problems, document architectural choices and test the boundaries where systems can fail.",
+  "skills": [
+    {
+      "title": "Agents & evals",
+      "items": "MCP · Claude Code · RAG"
+    },
+    {
+      "title": "Backend",
+      "items": "Python · FastAPI · Postgres · Cloudflare Workers"
+    },
+    {
+      "title": "Product",
+      "items": "TypeScript · Next.js · Expo · Supabase"
+    }
+  ],
+  "writingIntro": "Notes on agents, infrastructure and building in public.",
   "principles": [
     {
       "title": "Evidence over claims",

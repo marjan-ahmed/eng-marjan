@@ -1,6 +1,6 @@
 # Plan: turn eng.marjan into a scaffold anyone can use
 
-Status: Phase 0 done on 21 December 2026; Phase 1 next. Research behind every choice is in [RESEARCH.md](RESEARCH.md).
+Status: Phase 0 done on 21 December 2026. Phase 1 code done the same day; the timed fresh-account run is still to do. Research behind every choice is in [RESEARCH.md](RESEARCH.md).
 
 ## The goal
 
@@ -100,3 +100,13 @@ In the order they should happen. Each step needs the one before it.
 ## Found along the way
 
 `deploy-pages.yml` passed a `PORTFOLIO_BIRTH_DATE` secret into the build after the age feature was gone. Phase 0 removed it. The secret itself is still stored in the repo's Actions settings; delete it there.
+
+## Phase 1 log (21 Dec 2026)
+
+- `scaffold/starter/`: the starter content `init` copies in. Two sample projects, two domains, one post, and a generic `site.json` with placeholders.
+- `npm run init` (`scripts/init.mjs`): asks or takes flags, writes `proofolio.config.json`, replaces content and media, makes an initials portrait, rewrites the old identity in every text file, removes `docs/how-it-was-built.md` and this folder, and syncs the MCP config. It refuses to run on the original repo.
+- `npm run doctor` (`scripts/doctor.mjs`): local checks (Node, deps, config, git remote, Pages URL, leftover starter content) and online checks (Pages build source, live site, MCP endpoint). The online checks are untested against a real fork, because this session can't reach those hosts.
+- `npm run test:init`: copies the repo to a temp folder, initialises it as "Ada Lovelace", then validates, builds and checks no original identity remains. CI runs it and `doctor --offline` on every PR.
+- Decoupled from the owner's content: the results band uses the project marked `highlight`, the brand comes from the config, and the About skills and writing intro moved into `site.json`.
+- LinkedIn publishing now also exits early when `features.linkedin` is false.
+- Not done: the timed run on a fresh GitHub account, marking the repo as a template (a Settings change only the owner can make), and the `create-proofolio` npm package.
