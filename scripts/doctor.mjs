@@ -46,6 +46,14 @@ if(cfg){
  examples.length?hm(examples.length+' starter project(s) still in src/content/projects','replace '+examples.join(', ')+' with your own work, or set "draft": true'):ok('no starter projects left');
  if(existsSync('src/content/posts/hello-proofolio.json'))hm('the starter post is still published','edit or delete src/content/posts/hello-proofolio.json');
 
+ const sitePath='src/data/site.json';
+ try{
+  const site=JSON.parse(readFileSync(sitePath,'utf8'));
+  for(const [field,value] of Object.entries(site)){
+   if(typeof value==='string'&&/^\s*Replace this\b/i.test(value))
+    hm('starter text in '+sitePath+': '+field,'write your own text for '+field);
+  }
+ }catch{no(sitePath+' is missing or not valid JSON','restore the file or fix its JSON');}
 }
 
 async function get(url,headers={},init={}){

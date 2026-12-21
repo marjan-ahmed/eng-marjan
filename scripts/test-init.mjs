@@ -1,7 +1,7 @@
 // End-to-end check for npm run init: copy the repo to a temp folder, initialise it as a
 // stranger, then make sure it validates, builds, and no longer carries the original identity.
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync,rmSync,readdirSync,statSync} from 'node:fs';
+import {readFileSync,writeFileSync,existsSync,rmSync,readdirSync,statSync} from 'node:fs';
 import {copyRepo} from './lib/copy-repo.mjs';
 import {join,extname} from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -22,6 +22,14 @@ try{
  const site=JSON.parse(readFileSync(join(dir,'src/data/site.json'),'utf8'));
  assert.equal(site.name,'Ada Lovelace');
  assert.equal(site.timeZone,'Europe/London');
+ const doctor=()=>run(['scripts/doctor.mjs','--offline']);
+ const warnings=doctor();
+ assert.match(warnings,/NOTE +starter text in src\/data\/site\.json: current\b/);
+ assert.match(warnings,/NOTE +starter text in src\/data\/site\.json: oneLine\b/);
+ site.current='Designing a mechanical calculator.';
+ site.oneLine='I write algorithms for the Analytical Engine.';
+ writeFileSync(join(dir,'src/data/site.json'),JSON.stringify(site,null,2)+'\n');
+ assert.doesNotMatch(doctor(),/starter text in src\/data\/site\.json/);
  assert.ok(!existsSync(join(dir,'scaffold')),'scaffold folder removed');
  assert.ok(!existsSync(join(dir,'docs/how-it-was-built.md')));
  assert.deepEqual(readdirSync(join(dir,'media/uploads')),['.gitkeep']);
