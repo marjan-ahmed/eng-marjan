@@ -18,24 +18,24 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const url='http://127.0.0.1:'+server.address().port+'/mcp';
 async function doctor(clientToken){
  const env={...process.env};delete env.MCP_ACCESS_TOKEN;if(clientToken)env.MCP_ACCESS_TOKEN=clientToken;
- try{const {stdout}=await run(process.execPath,['scripts/doctor.mjs','--offline','--mcp-url',url],{env});return {code:0,out:stdout};}
+ try{const {stdout}=await run(process.execPath,['scripts/doctor.mjs','--mcp-only','--mcp-url',url],{env});return {code:0,out:stdout};}
  catch(e){return {code:e.code,out:e.stdout};}
 }
 const saved={a:process.env.MCP_ACCESS_TOKEN,g:process.env.GITHUB_TOKEN,i:process.env.MCP_OAUTH_ISSUER};
 try{
  delete process.env.MCP_ACCESS_TOKEN;delete process.env.MCP_OAUTH_ISSUER;delete process.env.GITHUB_TOKEN;
  let r=await doctor();
- assert.equal(r.code,1);assert.match(r.out,/deployed but not configured/);
+ assert.equal(r.code,1,"doctor output:\n"+r.out);assert.match(r.out,/deployed but not configured/);
 
  process.env.MCP_ACCESS_TOKEN=token;process.env.GITHUB_TOKEN='fixture-not-a-real-token';
  r=await doctor();
- assert.equal(r.code,0);assert.match(r.out,/refuses requests without a token/);assert.match(r.out,/OAuth sign-in is not set up/);assert.match(r.out,/set MCP_ACCESS_TOKEN when you run doctor/);
+ assert.equal(r.code,0,"doctor output:\n"+r.out);assert.match(r.out,/refuses requests without a token/);assert.match(r.out,/OAuth sign-in is not set up/);assert.match(r.out,/set MCP_ACCESS_TOKEN when you run doctor/);
 
  r=await doctor('c'.repeat(43));
- assert.equal(r.code,1);assert.match(r.out,/rejects your MCP_ACCESS_TOKEN/);
+ assert.equal(r.code,1,"doctor output:\n"+r.out);assert.match(r.out,/rejects your MCP_ACCESS_TOKEN/);
 
  r=await doctor(token);
- assert.equal(r.code,0);assert.match(r.out,/your token works and the server lists \d+ tools/);
+ assert.equal(r.code,0,"doctor output:\n"+r.out);assert.match(r.out,/your token works and the server lists \d+ tools/);
  console.log('doctor: MCP checks behave for unconfigured, no-token, wrong-token and working setups.');
 }finally{
  for(const [k,v] of [['MCP_ACCESS_TOKEN',saved.a],['GITHUB_TOKEN',saved.g],['MCP_OAUTH_ISSUER',saved.i]])v===undefined?delete process.env[k]:process.env[k]=v;

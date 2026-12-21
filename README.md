@@ -54,6 +54,7 @@ A person-first portfolio page, a blog with RSS, and the tooling behind both.
 ### Make it your own portfolio
 
 1. On GitHub, click **Use this template** (or fork), then clone your copy.
+   You'll need Node 22 and a few hundred MB of free disk: `node_modules` is about 220 MB here, and npm keeps its own cache on top. If `npm install` fails with `ENOSPC`, free some space, delete `node_modules`, and run it again before `npm run init`.
 2. Run:
    ```bash
    npm install
