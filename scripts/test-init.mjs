@@ -31,6 +31,12 @@ try{
  site.skills[1].items='Algorithms, notation, number theory';
  writeFileSync(join(dir,'src/data/site.json'),JSON.stringify(site,null,2)+'\n');
  assert.doesNotMatch(doctor(),/starter text still in/);
+ // mcp:setup --url saves the address Vercel shows, rejects a bad one, and keeps the MCP copy of the config in step.
+ const saved=run(['scripts/mcp-setup.mjs','--url','https://ada-mcp-x1.vercel.app/mcp']);
+ assert.match(saved,/Your MCP server URL is saved:\s+https:\/\/ada-mcp-x1\.vercel\.app\/mcp/);
+ assert.equal(JSON.parse(readFileSync(join(dir,'proofolio.config.json'),'utf8')).mcp.publicUrl,'https://ada-mcp-x1.vercel.app/mcp');
+ assert.match(readFileSync(join(dir,'mcp/config.generated.ts'),'utf8'),/ada-mcp-x1\.vercel\.app/);
+ assert.throws(()=>run(['scripts/mcp-setup.mjs','--url','http://insecure.example/mcp']),/status 2|Command failed/);
  assert.ok(!existsSync(join(dir,'scaffold')),'scaffold folder removed');
  assert.ok(!existsSync(join(dir,'docs/how-it-was-built.md')));
  assert.deepEqual(readdirSync(join(dir,'media/uploads')),['.gitkeep']);

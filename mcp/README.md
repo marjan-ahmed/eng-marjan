@@ -17,7 +17,7 @@ It makes a fresh access token and prints the steps with your repo and URL filled
 3. Add the server to your AI client with the token as a `Bearer` header.
 4. Run `MCP_ACCESS_TOKEN=... npm run doctor`. It checks that the server is up, refuses anonymous calls, accepts your token and lists its tools.
 
-If Vercel gives you a different URL than `mcp.publicUrl` in `proofolio.config.json`, update the config, run `npm run config:sync` and commit.
+Name the Vercel project after the start of `mcp.publicUrl` (for `https://ada-mcp.vercel.app/mcp`, the project is `ada-mcp`) and Vercel will usually give you that address. Whatever address it shows, save it with `npm run mcp:setup -- --url https://<address>/mcp`. That updates `proofolio.config.json`, runs `npm run config:sync`, and prints your connect commands. Commit the two files it changed.
 
 Some clients can't send a custom header. Those need OAuth sign-in: either **Sign in with GitHub** (no extra account, experimental) or the AuthKit checklist.
 

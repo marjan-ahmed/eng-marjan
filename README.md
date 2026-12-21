@@ -28,7 +28,7 @@ This repo is also **Proofolio**, a template you can turn into your own evidence-
 - **See the starter site:** [live demo](https://marjan-ahmed.github.io/eng-marjan/demo/), rebuilt from this repo on every deploy.
 - **Make your own:** click **Use this template**, then `npm install && npm run init`. [Full steps](#make-it-your-own-portfolio).
 - **Like it?** [Star the repo](https://github.com/marjan-ahmed/eng-marjan) so others can find it, or [fork it](https://github.com/marjan-ahmed/eng-marjan/fork).
-- **Add the AI drafting server later:** `npm run mcp:setup`, then check it with `npm run doctor`.
+- **Add the AI drafting server later:** `npm run mcp:setup` walks you through deploying it on Vercel. Vercel then shows the address, and `npm run mcp:setup -- --url https://<address>/mcp` saves it as your MCP server URL and prints your client commands. Check it with `npm run doctor`.
 
 ## The problem and the solution
 
