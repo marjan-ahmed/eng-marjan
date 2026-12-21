@@ -1,6 +1,6 @@
 # Plan: turn eng.marjan into a scaffold anyone can use
 
-Status: Phases 0 and 1 merged on 21 December 2026 (PR #34). Phase 2 code in progress; the timed fresh-account runs are still to do. Research behind every choice is in [RESEARCH.md](RESEARCH.md).
+Status: Phases 0 to 2 merged on 21 December 2026 (PRs #34 and #35). Phase 3 started: the launch kit is in [LAUNCH.md](LAUNCH.md). The timed fresh-account runs are still to do.
 
 ## The goal
 
@@ -118,3 +118,11 @@ In the order they should happen. Each step needs the one before it.
 - `mcp/README.md` rewritten: quick start first, then an ordered AuthKit checklist that names the symptom of each missed step.
 - GitHub sign-in spike (`mcp/github-auth.ts`). Finding: it doesn't need Cloudflare. A stateless OAuth server with HMAC-signed registrations, codes and tokens runs on Vercel as is, so the planned move is dropped. It has a consent page bound to the owner's browser, because open dynamic registration plus GitHub's silent re-approval would otherwise hand a code to any registered app. Nine tests with a mocked GitHub cover the flow and the attacks.
 - Not done: a real sign-in from a real client (needs a GitHub OAuth app and a deploy), Client ID Metadata Document support, and the timed 30-minute run on a fresh account.
+
+## Phase 3 log (21 Dec 2026)
+
+- Live demo: `scripts/build-demo.mjs` initialises a copy as "Sam Example" and the deploy workflow publishes it at `/demo/`, with `noindex`, a banner back to the template, and the made-up GitHub links pointed at this repo. CI builds it on every PR too.
+- `docs/proofolio-demo.gif`: four steps, made from real `init` and `doctor` output and a real screenshot of the demo. The `doctor` frame ran against a local copy of the server, not a deployed one.
+- README: a "Use it for your own portfolio" section near the top with the GIF and demo link. CONTRIBUTING: good first issues, issue-first for features, Discussions for questions, a 48-hour reply target.
+- [LAUNCH.md](LAUNCH.md): the owner's Settings checklist, 8 good first issues, the roadmap issue, directory entries, the write-up outline, a Show HN draft and what to track. Nothing has been posted.
+- Found: Astro's latest is 7.5.2 and this repo is on 5.18.2, so the themes catalogue waits for an upgrade.

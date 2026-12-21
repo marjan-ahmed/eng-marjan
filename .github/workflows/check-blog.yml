@@ -27,3 +27,5 @@ jobs:
       - run: npm run build
       - run: node scripts/test-pages-build.mjs
       - run: node scripts/test-viewport.mjs
+      - name: Build the live demo
+        run: node scripts/build-demo.mjs

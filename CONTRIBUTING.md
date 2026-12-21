@@ -1,11 +1,13 @@
 # Contributing
 
-Thanks for looking. This is a personal portfolio, so the bar for new features is high. Bug fixes, accessibility and performance improvements, typo and fact corrections, and fixes to the build or MCP server are all welcome.
+Thanks for looking. This repo is two things: my own portfolio, and **Proofolio**, the template other people turn into theirs. Work on the template side is the most useful: `init`, `doctor`, the starter content, the MCP server and the docs. Bug fixes, accessibility and performance improvements, and typo and fact corrections are welcome everywhere.
 
 ## Before you start
 
+- **New here?** Pick an issue labelled [good first issue](https://github.com/marjan-ahmed/eng-marjan/labels/good%20first%20issue). Each one names the file to change and how to test it. Comment that you're taking it so nobody doubles up.
 - **Small fix:** open a pull request directly.
-- **Anything bigger:** open an issue first so we can agree on scope. Design changes to the live site are the owner's call.
+- **Features and design:** open an issue first so we can agree on scope before you write code. Design changes to my own live site are my call; changes to the template's defaults are open for discussion.
+- **Questions and ideas:** use [Discussions](https://github.com/marjan-ahmed/eng-marjan/discussions), not issues.
 - **Content corrections** (a wrong number, a broken link, an out-of-date claim) use the "Content correction" issue template. Please include a source.
 - **Security problems:** see [SECURITY.md](SECURITY.md). Don't file those as public issues.
 
@@ -49,5 +51,9 @@ CI runs the same steps on every pull request. The viewport test checks 320, 390,
 2. Keep the change focused. One concern per pull request.
 3. Fill in the template. Say what you ran and what you didn't.
 4. Commits can be plain imperative sentences ("Fix focus ring on the theme toggle"). No special format needed.
+
+## What to expect
+
+I aim to reply to every new issue and pull request within 48 hours, and to review a passing pull request within a week. If I miss that, a polite nudge is fine. Contributors are thanked by name in the release notes.
 
 By contributing code you agree it is released under the MIT license in [LICENSE](LICENSE). Contributions don't change the ownership of the personal content described in [CONTENT-NOTICE.md](CONTENT-NOTICE.md).

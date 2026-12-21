@@ -7,7 +7,7 @@
 **The engineering portfolio of Muhammad Marjan Ahmed: an agentic AI and full-stack engineer.**<br>
 A static Astro site with CMS-editable content, every claim linked to evidence, and a review-only MCP server for AI-assisted publishing.
 
-[Live site](https://marjan-ahmed.github.io/eng-marjan/) · [Blog](https://marjan-ahmed.github.io/eng-marjan/blog/) · [Design notes](DESIGN.md) · [Contributing](CONTRIBUTING.md)
+[Live site](https://marjan-ahmed.github.io/eng-marjan/) · [Demo](https://marjan-ahmed.github.io/eng-marjan/demo/) · [Blog](https://marjan-ahmed.github.io/eng-marjan/blog/) · [Design notes](DESIGN.md) · [Contributing](CONTRIBUTING.md)
 
 [![Verify](https://github.com/marjan-ahmed/eng-marjan/actions/workflows/check-blog.yml/badge.svg)](https://github.com/marjan-ahmed/eng-marjan/actions/workflows/check-blog.yml)
 [![Deploy](https://github.com/marjan-ahmed/eng-marjan/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/marjan-ahmed/eng-marjan/actions/workflows/deploy-pages.yml)
@@ -15,6 +15,16 @@ A static Astro site with CMS-editable content, every claim linked to evidence, a
 [![Astro](https://img.shields.io/badge/built%20with-Astro-BC52EE.svg)](https://astro.build)
 
 </div>
+
+## Use it for your own portfolio
+
+This repo is also **Proofolio**, a template you can turn into your own evidence-first portfolio in about 10 minutes. AI agents can draft for you through MCP, but only you can publish.
+
+<p align="center"><img src="docs/proofolio-demo.gif" alt="Proofolio in four steps: npm run init, the starter site, npm run doctor checking the MCP server, and the draft to pull request to merge flow" width="720"></p>
+
+- **See the starter site:** [live demo](https://marjan-ahmed.github.io/eng-marjan/demo/), rebuilt from this repo on every deploy.
+- **Make your own:** click **Use this template**, then `npm install && npm run init`. [Full steps](#make-it-your-own-portfolio).
+- **Add the AI drafting server later:** `npm run mcp:setup`, then check it with `npm run doctor`.
 
 ## The problem and the solution
 

@@ -1,18 +1,14 @@
 // End-to-end check for npm run init: copy the repo to a temp folder, initialise it as a
 // stranger, then make sure it validates, builds, and no longer carries the original identity.
 import assert from 'node:assert/strict';
-import {cpSync,mkdtempSync,readFileSync,existsSync,rmSync,symlinkSync,readdirSync,statSync} from 'node:fs';
-import {tmpdir} from 'node:os';
+import {readFileSync,existsSync,rmSync,readdirSync,statSync} from 'node:fs';
+import {copyRepo} from './lib/copy-repo.mjs';
 import {join,extname} from 'node:path';
 import {execFileSync} from 'node:child_process';
 
-const src=process.cwd();
 const old=JSON.parse(readFileSync('proofolio.config.json','utf8'));
-const dir=mkdtempSync(join(tmpdir(),'proofolio-init-'));
-const skip=new Set(['node_modules','dist','.git','.astro','viewport-report']);
+const dir=copyRepo(process.cwd(),'proofolio-init-');
 try{
- cpSync(src,dir,{recursive:true,filter:p=>!skip.has(p.slice(src.length+1).split('/')[0])&&!/\/mcp\/node_modules(\/|$)/.test(p)});
- symlinkSync(join(src,'node_modules'),join(dir,'node_modules'),'dir');
  const run=(args,env={})=>execFileSync(process.execPath,args,{cwd:dir,env:{...process.env,...env},stdio:'pipe'}).toString();
 
  const out=run(['scripts/init.mjs','--yes','--name','Ada Lovelace','--github','ada-l','--repo','ada-l/portfolio','--time-zone','Europe/London']);
