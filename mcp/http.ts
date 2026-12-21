@@ -3,6 +3,7 @@ import {createHash,timingSafeEqual} from 'node:crypto';
 import {createMcpHandler} from '@modelcontextprotocol/server';
 import {createServer} from './tools.js';
 import {oauthSettings,verifyOAuthToken} from './oauth.js';
+import {githubAuthSettings,verifyGithubAccess} from './github-auth.js';
 
 // Per-request MCP instances: no session state shared between serverless invocations.
 // Supports modern MCP and 2025-era stateless Streamable HTTP clients.
@@ -53,9 +54,9 @@ export async function handleMcp(request: Request): Promise<Response> {
   if (request.method === 'OPTIONS') return finish(new Response(null, {status: 204}), origin);
 
   const secret = process.env.MCP_ACCESS_TOKEN || '';
-  let oauth=null;
-  try{oauth=oauthSettings();}catch{return finish(reject(503,'Invalid OAuth server configuration'),origin);}
-  if(!process.env.GITHUB_TOKEN||(!secretPattern.test(secret)&&!oauth)){
+  let oauth=null,gh=null;
+  try{oauth=oauthSettings();gh=githubAuthSettings();}catch{return finish(reject(503,'Invalid OAuth server configuration'),origin);}
+  if(!process.env.GITHUB_TOKEN||(!secretPattern.test(secret)&&!oauth&&!gh)){
     return finish(reject(503,'MCP is not configured'),origin);
   }
   const supplied=/^Bearer ([A-Za-z0-9_.-]{1,12000})$/i.exec(request.headers.get('authorization') || '')?.[1]||'';
@@ -63,11 +64,13 @@ export async function handleMcp(request: Request): Promise<Response> {
   const staticMatch=secretPattern.test(secret)&&secretPattern.test(supplied)&&timingSafeEqual(secretDigest(secret),secretDigest(supplied));
   let granted=staticMatch;
   if(!granted&&oauth&&supplied.includes('.'))granted=!!(await verifyOAuthToken(supplied));
+  if(!granted&&gh&&supplied.includes('.'))granted=verifyGithubAccess(gh,supplied);
   if(!granted){
     if(!supplied)console.warn('[mcp-auth] missing_or_malformed_bearer');
-    else if(!oauth||!supplied.includes('.'))console.warn('[mcp-auth] unsupported_or_invalid_bearer');
-    const challenge=oauth
-      ? 'Bearer resource_metadata="'+new URL('/.well-known/oauth-protected-resource/mcp',oauth.resource).toString()+'", scope="'+oauth.scope+'"'
+    else if((!oauth&&!gh)||!supplied.includes('.'))console.warn('[mcp-auth] unsupported_or_invalid_bearer');
+    const protectedBy=oauth||gh;
+    const challenge=protectedBy
+      ? 'Bearer resource_metadata="'+new URL('/.well-known/oauth-protected-resource/mcp',protectedBy.resource).toString()+'", scope="'+protectedBy.scope+'"'
       : 'Bearer realm="'+portfolioConfig.serverName+'"';
     return finish(reject(401,'Invalid or missing MCP access token',{'WWW-Authenticate':challenge}),origin);
   }

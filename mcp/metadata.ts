@@ -1,12 +1,25 @@
 import {oauthResourceMetadata,oauthSettings} from './oauth.js';
+import {githubAuthSettings,githubAuthorizationMetadata} from './github-auth.js';
+import {portfolioConfig} from './config.generated.js';
+
+const publicJson={'Cache-Control':'public,max-age=120','Access-Control-Allow-Origin':'*','X-Content-Type-Options':'nosniff'};
+const unavailable=()=>Response.json({error:'OAuth is not configured'},{status:503,headers:{'Cache-Control':'no-store'}});
+function github(){try{return githubAuthSettings();}catch{return undefined;}}
 
 export async function resourceMetadata(){
- try{return Response.json(oauthResourceMetadata(),{headers:{'Cache-Control':'public,max-age=120','Access-Control-Allow-Origin':'*','X-Content-Type-Options':'nosniff'}});}
- catch{return Response.json({error:'OAuth is not configured'},{status:503,headers:{'Cache-Control':'no-store'}});}
+ const gh=github();
+ if(gh===undefined)return unavailable();
+ // With GitHub sign-in this server is its own authorization server.
+ if(gh)return Response.json({resource:gh.resource,authorization_servers:[gh.origin],scopes_supported:[gh.scope],bearer_methods_supported:['header'],resource_name:portfolioConfig.brand+' Portfolio MCP'},{headers:publicJson});
+ try{return Response.json(oauthResourceMetadata(),{headers:publicJson});}
+ catch{return unavailable();}
 }
 export async function authorizationMetadata(){
- const cfg=oauthSettings();
- if(!cfg)return Response.json({error:'OAuth is not configured'},{status:503});
+ const gh=github();
+ if(gh===undefined)return unavailable();
+ if(gh)return Response.json(githubAuthorizationMetadata(gh),{headers:publicJson});
+ let cfg;try{cfg=oauthSettings();}catch{return unavailable();}
+ if(!cfg)return unavailable();
  try{
   // Compatibility endpoint for clients looking at the MCP host instead of following RFC 9728.
   // The upstream trusted provider owns client registration, PKCE, consent and token issuance.

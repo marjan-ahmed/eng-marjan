@@ -19,7 +19,34 @@ It makes a fresh access token and prints the steps with your repo and URL filled
 
 If Vercel gives you a different URL than `mcp.publicUrl` in `proofolio.config.json`, update the config, run `npm run config:sync` and commit.
 
-Some clients can't send a custom header. Those need OAuth sign-in, described next.
+Some clients can't send a custom header. Those need OAuth sign-in: either **Sign in with GitHub** (no extra account, experimental) or the AuthKit checklist.
+
+## Sign in with GitHub (experimental)
+
+With three more variables, the server runs its own small OAuth 2.1 login and uses GitHub only to check who you are. Only the GitHub user in `owner.github` of `proofolio.config.json` gets in. There's no identity provider account and no database: client registrations, logins and tokens are HMAC-signed with one secret.
+
+1. Create a GitHub OAuth app at https://github.com/settings/applications/new
+   - Homepage URL: your site
+   - Authorization callback URL: your MCP origin plus `/oauth/callback`, for example `https://eng-marjan-mcp.vercel.app/oauth/callback`
+   - Generate a client secret.
+2. In Vercel, set these and redeploy:
+
+   | Variable | Value |
+   |---|---|
+   | `GITHUB_OAUTH_CLIENT_ID` | The OAuth app's client ID |
+   | `GITHUB_OAUTH_CLIENT_SECRET` | The OAuth app's client secret |
+   | `MCP_SIGNING_SECRET` | 43+ random URL-safe characters (`npm run mcp:setup` prints one you can use) |
+
+   Leave `MCP_OAUTH_ISSUER` unset. The server refuses to start with both.
+3. Add the server in your client with just its URL. You'll see a consent page naming the app and where it sends you back, then GitHub.
+
+How it behaves:
+- Each sign-in shows a consent page first, because any app can register itself. A cookie ties the consent and the GitHub step to your browser, so another site can't approve on your behalf.
+- PKCE (S256) is required. Access tokens last an hour; refresh tokens last 30 days.
+- The GitHub OAuth app asks for no scopes, so it only reads your public profile. The GitHub token from that step is used once and dropped. The repo token is still `GITHUB_TOKEN`.
+- Changing `MCP_SIGNING_SECRET` signs every client out and forgets every registration.
+
+Known gaps: being stateless, it can't revoke a single token before it expires, and a login code could be replayed within its 2-minute life by someone who also has the client's PKCE verifier. Client ID Metadata Documents aren't supported yet, so clients must use dynamic registration. It's tested with a mocked GitHub; no real client has signed in through it yet.
 
 ## Upgrade to OAuth sign-in (AuthKit checklist)
 
@@ -54,6 +81,8 @@ Use an AuthKit environment only for this server. Default scopes apply to every c
 | `MCP_OAUTH_ISSUER` | For OAuth | Exact issuer URL of your provider |
 | `MCP_OAUTH_OWNER_SUB` | For OAuth | The one user ID allowed in |
 | `MCP_OAUTH_SCOPE` | Optional | Defaults to `portfolio:manage` |
+| `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET`, `MCP_SIGNING_SECRET` | For GitHub sign-in | See "Sign in with GitHub". All three or none |
+| `MCP_OWNER_GITHUB` | Optional | Overrides `owner.github` from the config for GitHub sign-in |
 | `MCP_PUBLIC_URL` | Optional | Overrides `mcp.publicUrl` from the config |
 | `PORTFOLIO_REPO` | Optional | Overrides `repository` from the config |
 | `MCP_ALLOWED_ORIGINS` | Optional | Comma-separated exact HTTPS origins for browser clients. Native clients don't send `Origin` |
@@ -65,7 +94,7 @@ Without `GITHUB_TOKEN`, or without both an access token and OAuth, the server an
 - Header auth: the token is compared in constant time against `MCP_ACCESS_TOKEN`.
 - OAuth: a 401 carries `WWW-Authenticate: Bearer resource_metadata="..."`. That points clients to `/.well-known/oauth-protected-resource/mcp`, which names your issuer. The server checks the JWT's signature (RS256 from the issuer's JWKS), `iss`, `aud` (your exact MCP URL), expiry, issue time, the owner `sub` and the scope.
 - The origin also serves `/.well-known/oauth-authorization-server` for older clients that look there.
-- The server never registers clients or issues tokens. That's the provider's job.
+- With AuthKit, the server never registers clients or issues tokens; the provider does. With GitHub sign-in it does both itself, as described above.
 
 ## Tools, prompts and resources
 
