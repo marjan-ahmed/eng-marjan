@@ -2,7 +2,7 @@
 // stranger, then make sure it validates, builds, and no longer carries the original identity.
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync,rmSync,readdirSync,statSync,unlinkSync} from 'node:fs';
-import {copyRepo} from './lib/copy-repo.mjs';
+import {copyRepo,removeDir,buildSite} from './lib/copy-repo.mjs';
 import {join,extname} from 'node:path';
 import {execFileSync} from 'node:child_process';
 
@@ -40,7 +40,7 @@ try{
  run(['scripts/sync-config.mjs','--check']);
  run(['scripts/validate.mjs']);
  // Build the way the deploy workflow does: SITE_URL comes from the copy's own config.
- execFileSync('npm',['run','build'],{cwd:dir,stdio:'pipe',env:{...process.env,SITE_URL:cfg.siteUrl}});
+ buildSite(dir,cfg.siteUrl);
  const html=readFileSync(join(dir,'dist/index.html'),'utf8');
  assert.match(html,/Ada Lovelace/);
  assert.ok(!html.includes(old.owner.name));
@@ -59,6 +59,6 @@ try{
   assert.ok(existsSync(join(broken,'src/content/projects')),'content untouched');
   const doc=(()=>{try{return execFileSync(process.execPath,['scripts/doctor.mjs','--offline'],{cwd:broken,stdio:'pipe'}).toString();}catch(e){return String(e.stdout);}})();
   assert.match(doc,/dependencies are missing or half installed/);
- }finally{rmSync(broken,{recursive:true,force:true});}
+ }finally{removeDir(broken);}
  console.log('init: fresh copy initialised, validated and built with no original identity left.');
-}finally{rmSync(dir,{recursive:true,force:true});}
+}finally{removeDir(dir);}

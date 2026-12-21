@@ -4,6 +4,8 @@ import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import sharp from 'sharp';
+import {removeDir} from './lib/copy-repo.mjs';
+sharp.cache(false); // On Windows sharp keeps files open otherwise, and the temp folder can't be deleted
 const root=process.cwd();
 const temp=mkdtempSync(join(tmpdir(),'proofolio-media-test-'));
 const results=[];
@@ -72,4 +74,4 @@ try {
   project.cover='/uploads/test-oversize.png';writeFileSync(join(uploads,'test-oversize.png'),Buffer.alloc(5*1024*1024+1));save(p,project);check('Upload over 5 MiB rejected',()=>assert.notEqual(run('media.mjs').status,0));
   const report={sharp:sharp.versions.sharp,tests:results.length,passed:results,fixture:'Synthetic images in temporary workspace; no test assets shipped.'};
   console.log(JSON.stringify(report,null,2));
-} finally {rmSync(temp,{recursive:true,force:true});}
+} finally {removeDir(temp);}
