@@ -1,3 +1,4 @@
+import {portfolioConfig} from './config.generated.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {POST, GET, DELETE, OPTIONS} from './api/mcp.js';
@@ -67,13 +68,16 @@ test('authenticated remote MCP transport', async t=>{
     const init=await POST(request('POST',rpc('initialize',{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'remote-test',version:'1'}})));
     assert.equal(init.status,200);
     assert.equal(init.headers.get('mcp-session-id'),null);
-    assert.equal((await readRpc(init)).result.serverInfo.name,'eng-marjan-portfolio');
+    assert.equal((await readRpc(init)).result.serverInfo.name,portfolioConfig.serverName);
     const notification=await POST(request('POST',{jsonrpc:'2.0',method:'notifications/initialized'}));
     assert.equal(notification.status,202);
     const list=await POST(request('POST',rpc('tools/list')));
     assert.equal(list.status,200);
     assert.match(list.headers.get('content-type')||'',/text\/event-stream/);
-    assert.deepEqual((await readRpc(list)).result.tools.map((x:{name:string})=>x.name).sort(),names);
+    const tools=(await readRpc(list)).result.tools as {name:string;inputSchema:{properties:Record<string,{default?:unknown}>}}[];
+    assert.deepEqual(tools.map(x=>x.name).sort(),names);
+    // Human in the loop: LinkedIn is opt-in when an agent submits a draft for review.
+    assert.equal(tools.find(x=>x.name==='submit_for_review')?.inputSchema.properties.publishToLinkedIn.default,false);
     // Stateless servers do not maintain global SSE session streams or delete sessions.
     assert.equal((await GET(request('GET'))).status,405);
     assert.equal((await DELETE(request('DELETE'))).status,405);

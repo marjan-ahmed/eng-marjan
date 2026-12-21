@@ -1,6 +1,6 @@
 # Plan: turn eng.marjan into a scaffold anyone can use
 
-Status: proposal, 21 December 2026. Nothing in this folder is built yet. Research behind every choice is in [RESEARCH.md](RESEARCH.md).
+Status: Phase 0 done on 21 December 2026; Phase 1 next. Research behind every choice is in [RESEARCH.md](RESEARCH.md).
 
 ## The goal
 
@@ -26,14 +26,14 @@ Nothing tells you what's missing when it's misconfigured. That's the real wall: 
 
 **1. Two ways in, one result.** Ship a GitHub template repository (click "Use this template", get a clean single-commit repo) and an `npm create <name>` command for terminal users. Both produce the same project. npm maps `npm create x` to a package named `create-x`.
 
-**2. A name.** All of these were free on npm on 21 Dec 2026: `create-agentfolio`, `create-proofolio`, `create-engineering-archive`, `create-hitl-portfolio`. My pick is **agentfolio**. It's short and says "portfolio" and "agents" in one word. The pitch line is "Agents draft. You approve."
+**2. The name is Proofolio** (decided 21 Dec 2026). `proofolio` and `create-proofolio` were both free on npm that day, so the command will be `npm create proofolio`. It says what makes it different: proof beside every claim. The pitch line is "Agents draft. You approve."
 
 **3. A core and two add-ons.** create-t3-app grew partly because every piece was optional. Do the same here:
 - **Core:** Astro site, Pages CMS, validation, media pipeline, deploy to GitHub Pages. Needs only a GitHub account.
 - **Add-on: LinkedIn.** Off by default. Turning it on adds the workflow and the secret checklist. Without it, the workflow writes a ready-to-paste post to the run summary instead.
 - **Add-on: MCP server.** Off by default. Turning it on adds `mcp/` and its setup guide.
 
-**4. One config file.** `portfolio.config.json` holds the owner's name, GitHub user and repo, site URL, MCP URL and which add-ons are on. Workflows, scripts, the MCP server and tests read it. That removes the 19 hard-coded files.
+**4. One config file.** `proofolio.config.json` holds the owner's name, GitHub user and repo, site URL, MCP URL and which add-ons are on. Workflows, scripts, the MCP server and tests read it. That removes the 19 hard-coded files.
 
 **5. Two commands.**
 - `npm run init` asks a few questions, writes the config, replaces my content with a small sample set (two projects, one post, two domains, a placeholder portrait) and removes the add-ons you didn't pick.
@@ -70,11 +70,11 @@ In the order they should happen. Each step needs the one before it.
 
 ## Phases
 
-**Phase 0: prepare this repo (about 2 days)**
-- Add `portfolio.config.json` and make every hard-coded name, repo and URL read from it.
-- Remove the stale `PORTFOLIO_BIRTH_DATE` secret from the deploy workflow.
-- Flip the LinkedIn default in `submit_for_review` to off, with a test.
-- Done when: `grep` finds my identity only in content files and the config, and all tests pass.
+**Phase 0: prepare this repo. Done 21 Dec 2026.**
+- [x] `proofolio.config.json` plus `src/data/config.mjs` (load and validate). Workflows, the LinkedIn publisher, tests and the MCP server read from it. The MCP server gets a generated copy, `mcp/config.generated.ts`, because it deploys from `mcp/` alone. `npm run config:sync` writes it and `npm run check` fails if it drifts.
+- [x] Removed the stale `PORTFOLIO_BIRTH_DATE` secret from the deploy workflow.
+- [x] LinkedIn is opt-in: `submit_for_review` defaults to false (pinned by a test), the CMS checkbox defaults to off, and the agent writing guide says so.
+- [x] Identity now appears only in content, the config, and owner metadata that `init` will rewrite: `package.json`, `mcp/package.json`, `LICENSE`, `CODEOWNERS` and the issue-template contact link.
 
 **Phase 1: the core scaffold (about 1 week)**
 - A sample content set, `npm run init`, `npm run doctor`, and the template repo with a 10-minute quick start.
@@ -90,13 +90,13 @@ In the order they should happen. Each step needs the one before it.
 - Then the channels in order: the directories, the write-up, Show HN, Reddit.
 - Track time-to-first-deploy reports, stars, "Use this template" counts, npm downloads, first-time contributors and median first-response time.
 
-## Decisions I need from you
+## Decisions (21 Dec 2026)
 
-1. **Name:** agentfolio, or one of the others?
-2. **Where it lives:** this folder for now, then its own repo at launch? A separate repo gets its own stars, issues and history. I can't create repos from here, but I can offer you the form.
-3. **LinkedIn default:** OK to make it opt-in, here and in the scaffold?
-4. **Auth v2:** OK to spend the spike on GitHub login, which moves the MCP host to Cloudflare?
+1. **Name:** Proofolio.
+2. **Where it lives:** in this repo, before and after launch. The owner manages what personal content stays public.
+3. **LinkedIn:** opt-in, here and in the scaffold. Done in Phase 0.
+4. **Auth v2:** the spike goes to GitHub login, which moves the MCP host to Cloudflare Workers.
 
 ## Found along the way
 
-`deploy-pages.yml` still passes a `PORTFOLIO_BIRTH_DATE` secret into the build, though the age feature was removed. It does nothing now, but a template shouldn't ask anyone for their birth date. Phase 0 removes it.
+`deploy-pages.yml` passed a `PORTFOLIO_BIRTH_DATE` secret into the build after the age feature was gone. Phase 0 removed it. The secret itself is still stored in the repo's Actions settings; delete it there.

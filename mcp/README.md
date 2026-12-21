@@ -62,7 +62,7 @@ Add these Vercel **Production** environment variables to the existing `mcp` proj
 | `MCP_ACCESS_TOKEN` | Existing private 43+ character random static bearer secret for header-capable clients; can be removed if you intend to use OAuth exclusively. |
 | `MCP_OAUTH_ISSUER` | Exact HTTPS authorization server issuer, e.g. `https://YOUR-AUTHKIT-DOMAIN`. |
 | `MCP_OAUTH_OWNER_SUB` | The single authorized user ID (`sub`) from the identity provider. |
-| `MCP_PUBLIC_URL` | `https://eng-marjan-mcp.vercel.app/mcp` (set explicitly if your host differs). |
+| `MCP_PUBLIC_URL` | Optional. Defaults to `mcp.publicUrl` in `proofolio.config.json` (synced into `config.generated.ts`). Set it only to override. |
 | `MCP_OAUTH_SCOPE` | Optional; defaults to `portfolio:manage`. Must match the configured provider permission. |
 | `MCP_ALLOWED_ORIGINS` | Optional comma-separated **exact HTTPS origins** for browser-based clients that send an `Origin` header; native clients typically omit it. |
 
@@ -110,7 +110,7 @@ Example MCP client config (actual syntax depends on client; launch from checkout
   }
 }
 ```
-Inject `GITHUB_TOKEN` through the MCP client's secure environment configuration, not through a committed JSON file. Optionally `PORTFOLIO_REPO` defaults to `marjan-ahmed/eng-marjan`.
+Inject `GITHUB_TOKEN` through the MCP client's secure environment configuration, not through a committed JSON file. `PORTFOLIO_REPO` is optional and defaults to `repository` in `proofolio.config.json`.
 
 ## Workflow
 

@@ -1,3 +1,4 @@
+import {portfolioConfig} from './config.generated.js';
 import {createHash,timingSafeEqual} from 'node:crypto';
 import {createMcpHandler} from '@modelcontextprotocol/server';
 import {createServer} from './tools.js';
@@ -67,7 +68,7 @@ export async function handleMcp(request: Request): Promise<Response> {
     else if(!oauth||!supplied.includes('.'))console.warn('[mcp-auth] unsupported_or_invalid_bearer');
     const challenge=oauth
       ? 'Bearer resource_metadata="'+new URL('/.well-known/oauth-protected-resource/mcp',oauth.resource).toString()+'", scope="'+oauth.scope+'"'
-      : 'Bearer realm="eng-marjan-mcp"';
+      : 'Bearer realm="'+portfolioConfig.serverName+'"';
     return finish(reject(401,'Invalid or missing MCP access token',{'WWW-Authenticate':challenge}),origin);
   }
   // SDK also limits actual bytes read (including chunked requests).

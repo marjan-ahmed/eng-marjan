@@ -4,11 +4,12 @@ import {createSign,generateKeyPairSync} from 'node:crypto';
 import {POST} from './api/mcp.js';
 import {resourceMetadata,authorizationMetadata} from './metadata.js';
 import {verifyOAuthToken} from './oauth.js';
+import {portfolioConfig} from './config.generated.js';
 
 const {privateKey,publicKey}=generateKeyPairSync('rsa',{modulusLength:2048});
 const jwk={...publicKey.export({format:'jwk'}),kid:'fixture-key',alg:'RS256',use:'sig'};
 const issuer='https://issuer.example.invalid';
-const url='https://eng-marjan-mcp.vercel.app/mcp';
+const url=portfolioConfig.publicUrl;
 const tokenSecret='s'.repeat(43);
 const body=(method:string,params:Record<string,unknown>={})=>JSON.stringify({jsonrpc:'2.0',id:17,method,params});
 function sign(claims:Record<string,unknown>={},header:Record<string,unknown>={}){
@@ -91,7 +92,7 @@ test('universal MCP OAuth JWT, issuer discovery, resources and prompts',async t=
  await t.test('401 advertises standards-based OAuth discovery and static bearer remains compatible',async()=>{
   const missing=await POST(new Request(url,{method:'POST',headers:{'Content-Type':'application/json'},body:body('tools/list')}));
   assert.equal(missing.status,401);
-  assert.match(missing.headers.get('www-authenticate')||'',/resource_metadata="https:\/\/eng-marjan-mcp\.vercel\.app\/\.well-known\/oauth-protected-resource\/mcp"/);
+  assert.ok((missing.headers.get('www-authenticate')||'').includes('resource_metadata="'+new URL(url).origin+'/.well-known/oauth-protected-resource/mcp"'));
   assert.equal((await rpc('tools/list',tokenSecret)).response.status,200);
  });
  await t.test('misconfiguration fails closed; no OAuth metadata exposed',async()=>{

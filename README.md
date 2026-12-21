@@ -54,7 +54,7 @@ npm run dev          # http://localhost:4321
 | `npm run build` | Validates content, optimises images, builds to `dist/` |
 | `npm run preview` | Serves the built site |
 
-Set `SITE_URL=https://marjan-ahmed.github.io/eng-marjan` for production-style builds and page tests. The full check list is in [CONTRIBUTING.md](CONTRIBUTING.md).
+Your name, repo and site URL live in one file, `proofolio.config.json`. CI reads the site URL from it; set `SITE_URL` to the same value for production-style builds and page tests. After editing the config, run `npm run config:sync` so the MCP server picks it up. The full check list is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Documentation
 
@@ -96,7 +96,7 @@ The agent can propose. Only the owner can publish. That is the whole design, and
 | 6 | Completeness checks | `submit_for_review` refuses an article with no title, summary or body, or a cover image with no alt text. |
 | 7 | **The approval gate** | `submit_for_review` opens a pull request and returns `AWAITING_HUMAN_APPROVAL`. There is no merge call anywhere in the server (checked in the code), so the agent can't publish. |
 | 8 | Confirmed deletes | `delete_project` only proposes removal in a pull request, and the slug must be typed back as `confirmSlug`. |
-| 9 | Publish after a human merge | The merge triggers the deploy. The LinkedIn workflow then runs, only for posts with `publishToLinkedIn: true`. |
+| 9 | Publish after a human merge | The merge triggers the deploy. The LinkedIn workflow then runs, only for posts with `publishToLinkedIn: true`, which is opt-in everywhere. |
 | 10 | Verify, don't assume | `get_publish_status` reads the real article and the saved LinkedIn receipt from `main`. |
 
 A run looks like this: you ask an agent for an article, it drafts and previews on an `ai-content/<slug>` branch, and it calls `submit_for_review`. A pull request appears and nothing is public. You read the diff, check the LinkedIn flag and merge. The site deploys, LinkedIn gets the post once, and a receipt is saved. The "evidence over claims" article went through exactly this path; the merged pull requests and the "Record LinkedIn publishing state" commits are in the history.
@@ -105,7 +105,7 @@ The patterns used are an approval gate before an irreversible action, draft then
 
 Where it isn't airtight:
 
-- **LinkedIn is opt-out at review time.** Drafts start with it off, but `submit_for_review` defaults `publishToLinkedIn` to true. Check the flag in the pull request before you merge.
+- **One flag decides LinkedIn.** It's opt-in, off by default in the CMS and in `submit_for_review`, but if it is on in the pull request, merging posts publicly. Check it before you merge.
 - **One merge approves both** the site and the LinkedIn post. There's no separate confirmation for LinkedIn.
 - **The gate is only as strong as the merge button.** Whether branch protection or required reviews are on for `main` isn't checked here (unverified).
 - **Drafts are visible early.** The repo is public, so an unmerged `ai-content/*` branch and its pull request can be read by anyone.
@@ -114,7 +114,6 @@ Where it isn't airtight:
 ## Known limitations
 
 - Draft branches created by the MCP server (`ai-content/*`) are publicly readable, because the repo is public.
-- Pull requests opened by the MCP server turn LinkedIn publishing on by default. Check the flag before merging.
 - LinkedIn tokens expire, and LinkedIn-to-site sync is manual-only.
 
 Details are in [docs/architecture.md](docs/architecture.md#known-limitations).

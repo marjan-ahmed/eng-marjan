@@ -3,7 +3,7 @@ export const writingGuide = [
   'Read get_portfolio_context and list_articles first. Ground every factual statement in published project data or in user-supplied information.',
   'No invented benchmarks, jobs, clients, launches, or project results. Be clear about limitations and decisions.',
   'Write a useful technical article with a concise title, unique slug, excerpt, practical explanation, and topic tags.',
-  'Include a LinkedIn-specific short caption. Submit for LinkedIn publication by default unless the owner explicitly opts out. Never publish directly.',
+  'Include a LinkedIn-specific short caption. LinkedIn is opt-in: set publishToLinkedIn to true only when the owner explicitly asks for it. Never publish directly.',
   'Create as draft, stage an optional graphic, preview, and call submit_for_review only after user authorization.',
   'GitHub branches and pull requests are PUBLIC: do not stage secrets or confidential information.',
   'Only the owner can approve publication by merging the pull request.'

@@ -1,0 +1,16 @@
+{
+  "owner": {
+    "name": "Muhammad Marjan Ahmed",
+    "github": "marjan-ahmed"
+  },
+  "repository": "marjan-ahmed/eng-marjan",
+  "siteUrl": "https://marjan-ahmed.github.io/eng-marjan",
+  "features": {
+    "linkedin": true,
+    "mcp": true
+  },
+  "mcp": {
+    "serverName": "eng-marjan-portfolio",
+    "publicUrl": "https://eng-marjan-mcp.vercel.app/mcp"
+  }
+}

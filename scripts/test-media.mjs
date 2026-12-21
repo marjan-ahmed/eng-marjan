@@ -5,7 +5,7 @@ import {join,resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import sharp from 'sharp';
 const root=process.cwd();
-const temp=mkdtempSync(join(tmpdir(),'eng-marjan-media-test-'));
+const temp=mkdtempSync(join(tmpdir(),'proofolio-media-test-'));
 const results=[];
 const check=(name,fn)=>{fn();results.push(name);};
 const run=(script)=>spawnSync(process.execPath,[join(root,'scripts',script)],{cwd:temp,encoding:'utf8'});

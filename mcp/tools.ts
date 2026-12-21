@@ -4,6 +4,7 @@ import sharp from 'sharp';
 import {randomUUID} from 'node:crypto';
 import {writingGuide,graphicsGuide} from './guides.js';
 import {assertSlug,safeText,makeDraft,brandedSvg,draftBranch,imagePath,imagePublicPath,graphicPath,graphicPublicPath} from './core.js';
+import {portfolioConfig} from './config.generated.js';
 import {repository,api,getFile,listDirectory,readJson,ensureBranch,putBranchFile,openReview} from './github.js';
 
 type Article={title:string;slug:string;publishedAt:string;draft:boolean;excerpt:string;body:string;tags:string[];source:string;publishToLinkedIn:boolean;linkedinCaption?:string;cover?:string;coverAlt?:string;[key:string]:unknown};
@@ -22,7 +23,7 @@ const writeArticle=async(slug:string,article:Article,label:string)=>{
  await putBranchFile(draftBranch(slug),postPath(slug),JSON.stringify(article,null,2)+'\n',label);
 };
 export function createServer(){
- const server=new McpServer({name:'eng-marjan-portfolio',version:'1.0.0'});
+ const server=new McpServer({name:portfolioConfig.serverName,version:'1.0.0'});
  server.registerTool('get_portfolio_context',{description:'Read current identity and published engineering project context. Use as factual source for article drafts.',inputSchema:z.object({})},guarded(async()=>{
   const site=await readJson('src/data/site.json');
   const projects=await listDirectory('src/content/projects');
@@ -84,7 +85,7 @@ export function createServer(){
   const article=await parseArticle(slug);
   return {article,branch:draftBranch(slug),imageSource:article.cover?'https://github.com/'+repository()+'/blob/'+draftBranch(slug)+'/media'+article.cover:null,publicationStatus:'NOT LIVE — human PR merge required'};
  }));
- server.registerTool('submit_for_review',{description:'Create a GitHub pull request for human approval. NO automatic merge; merging PR publishes article, and LinkedIn by default unless the owner explicitly opts out.',inputSchema:z.object({slug:z.string(),publishToLinkedIn:z.boolean().default(true),linkedinCaption:z.string().max(2800).optional()})},guarded(async({slug,publishToLinkedIn,linkedinCaption})=>{
+ server.registerTool('submit_for_review',{description:'Create a GitHub pull request for human approval. NO automatic merge; merging PR publishes article. LinkedIn is opt-in: it is posted only if publishToLinkedIn is true, which needs the owner\'s explicit request.',inputSchema:z.object({slug:z.string(),publishToLinkedIn:z.boolean().default(false),linkedinCaption:z.string().max(2800).optional()})},guarded(async({slug,publishToLinkedIn,linkedinCaption})=>{
   const article=await parseArticle(slug);
   if(!article.title||!article.body||!article.excerpt)throw Error('Article is incomplete');
   if(article.cover&&!article.coverAlt)throw Error('Graphic requires alt text');
@@ -97,7 +98,7 @@ export function createServer(){
  server.registerTool('get_publish_status',{description:'Read portfolio article and saved LinkedIn posting receipt from main; does not assume success based on workflow triggers.',inputSchema:z.object({slug:z.string()})},guarded(async({slug})=>{
   const article=await readJson(postPath(slug),'main') as Article|null;
   const state=await readJson('src/content/linkedin-state/'+assertSlug(slug)+'.json','main');
-  return {portfolio:article?article.draft?'draft_on_main':'committed_on_main':'not_on_main',linkedIn:state||'no_receipt_yet',blogUrl:article&&!article.draft?'https://marjan-ahmed.github.io/eng-marjan/blog/'+slug+'/':null,linkedInUrl:state?.urn?'https://www.linkedin.com/feed/update/'+state.urn+'/':null};
+  return {portfolio:article?article.draft?'draft_on_main':'committed_on_main':'not_on_main',linkedIn:state||'no_receipt_yet',blogUrl:article&&!article.draft?portfolioConfig.siteUrl+'/blog/'+slug+'/':null,linkedInUrl:state?.urn?'https://www.linkedin.com/feed/update/'+state.urn+'/':null};
  }));
 
 

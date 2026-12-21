@@ -1,6 +1,8 @@
 import {existsSync,statSync} from 'node:fs';
 import {loadContent,siteUrl} from '../src/data/content.mjs';
 import {loadPosts} from '../src/data/blog.mjs';
+import {loadConfig} from '../src/data/config.mjs';
+loadConfig();
 const {site,domains,allProjects,projects}=loadContent(),errors=[];
 const check=(x,m)=>{if(!x)errors.push(m)},str=x=>typeof x==='string'&&x.trim().length>0,slug=x=>typeof x==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x),https=x=>typeof x==='string'&&/^https:\/\//.test(x),color=x=>/^#[0-9a-f]{6}$/i.test(x||'');
 function unique(items,label){check(items.every(p=>slug(p.slug))&&new Set(items.map(p=>p.slug)).size===items.length,label+' invalid or duplicate slug');}

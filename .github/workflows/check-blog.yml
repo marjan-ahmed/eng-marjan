@@ -9,10 +9,10 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    env:
-      SITE_URL: https://marjan-ahmed.github.io/eng-marjan
     steps:
       - uses: actions/checkout@v4
+      - name: Read site URL from proofolio.config.json
+        run: echo "SITE_URL=$(node -p "require('./proofolio.config.json').siteUrl")" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

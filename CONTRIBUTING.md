@@ -18,7 +18,7 @@ npm install
 npm run dev        # http://localhost:4321
 ```
 
-Set `SITE_URL=https://marjan-ahmed.github.io/eng-marjan` when you run the build or the page tests, or asset paths won't match.
+Set `SITE_URL` to the `siteUrl` in `proofolio.config.json` when you run the build or the page tests, or asset paths won't match. If you change the config, run `npm run config:sync`; `npm test` fails until you do.
 
 ## Check your change
 

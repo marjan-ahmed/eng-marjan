@@ -1,4 +1,5 @@
 import {createHash,createPublicKey,createVerify} from 'node:crypto';
+import {portfolioConfig} from './config.generated.js';
 
 // OAuth tokens are verified as asymmetric JWTs. No self-issued client tokens or unsigned claims.
 export type OAuthIdentity={sub:string;issuer:string;audience:string;scope:string[]};
@@ -8,7 +9,7 @@ let cached:{key:string;until:number;keys:KeySet}|undefined;
 
 export function oauthSettings(){
  const issuer=(process.env.MCP_OAUTH_ISSUER||'').replace(/\/+$/,'');
- const resource=process.env.MCP_PUBLIC_URL||'https://eng-marjan-mcp.vercel.app/mcp';
+ const resource=process.env.MCP_PUBLIC_URL||portfolioConfig.publicUrl;
  const owner=process.env.MCP_OAUTH_OWNER_SUB||'';
  const scope=process.env.MCP_OAUTH_SCOPE||'portfolio:manage';
  const configured=!!(issuer&&owner);
