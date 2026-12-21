@@ -55,6 +55,18 @@ if(cfg){
  examples.length?hm(examples.length+' starter project(s) still in src/content/projects','replace '+examples.join(', ')+' with your own work, or set "draft": true'):ok('no starter projects left');
  if(existsSync('src/content/posts/hello-proofolio.json'))hm('the starter post is still published','edit or delete src/content/posts/hello-proofolio.json');
 
+ // Starter text that init leaves in src/data/site.json for you to replace. Walks nested values and reports the path.
+ try{
+  const placeholder=/^\s*(replace (this|these)|write (two or three|a few))\b/i,left=[];
+  const walk=(v,path)=>{
+   if(typeof v==='string'){if(placeholder.test(v))left.push(path);}
+   else if(Array.isArray(v))v.forEach((x,i)=>walk(x,path+'['+i+']'));
+   else if(v&&typeof v==='object')for(const [k,x] of Object.entries(v))walk(x,path?path+'.'+k:k);
+  };
+  walk(JSON.parse(readFileSync('src/data/site.json','utf8')),'');
+  left.forEach(f=>hm('starter text still in src/data/site.json: '+f,'write your own text for '+f));
+ }catch{no('src/data/site.json is missing or not valid JSON','restore the file or fix its JSON');}
+
 }
 
 async function get(url,headers={},init={}){

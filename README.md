@@ -67,6 +67,16 @@ A person-first portfolio page, a blog with RSS, and the tooling behind both.
 3. Commit and push. In your repo, open **Settings → Pages** and set **Source: GitHub Actions**.
 4. Run `npm run doctor`. It checks the config, the git remote, the Pages setting, the live site and, if it's on, the MCP server, and says how to fix each problem.
 
+   The messages you're most likely to see, and what to do:
+
+   | `doctor` says | What to do |
+   |---|---|
+   | `dependencies are missing or half installed` | A full disk or an interrupted install does this. Free some space, delete the `node_modules` folder, then run `npm install` again until it finishes with no errors. |
+   | `this copy still has the original owner's identity` | You haven't run `npm run init` yet. Run it. |
+   | `config.repository is … but the git remote is …` | Set `"repository"` in `proofolio.config.json` to the repo your `origin` remote points at, then run `npm run config:sync`. |
+   | `siteUrl is … but GitHub Pages will serve …` | Set `"siteUrl"` in `proofolio.config.json` to the address `doctor` prints, then run `npm run config:sync`. |
+   | `GitHub Pages builds from a branch, not from Actions` (or `is not turned on`) | In your repo, go to **Settings → Pages** and set **Source: GitHub Actions**. |
+
 LinkedIn publishing is off by default. The MCP server is an add-on you deploy only when you want agents to draft for you; see [docs/portfolio-mcp.md](docs/portfolio-mcp.md).
 
 ### Work on this repo

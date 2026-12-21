@@ -1,7 +1,7 @@
 // End-to-end check for npm run init: copy the repo to a temp folder, initialise it as a
 // stranger, then make sure it validates, builds, and no longer carries the original identity.
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync,rmSync,readdirSync,statSync,unlinkSync} from 'node:fs';
+import {readFileSync,writeFileSync,existsSync,rmSync,readdirSync,statSync,unlinkSync} from 'node:fs';
 import {copyRepo,removeDir,buildSite} from './lib/copy-repo.mjs';
 import {join,extname} from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -22,6 +22,15 @@ try{
  const site=JSON.parse(readFileSync(join(dir,'src/data/site.json'),'utf8'));
  assert.equal(site.name,'Ada Lovelace');
  assert.equal(site.timeZone,'Europe/London');
+ // doctor lists every starter field still to be written, nested ones included, and goes quiet once they are.
+ const doctor=()=>run(['scripts/doctor.mjs','--offline']);
+ const notes=doctor();
+ for(const f of ['current','oneLine','about','skills[1].items'])
+  assert.ok(notes.includes('NOTE  starter text still in src/data/site.json: '+f),'doctor should flag '+f);
+ Object.assign(site,{current:'Designing a mechanical calculator.',oneLine:'I write algorithms for the Analytical Engine.',about:'I work on programs for machines that do not exist yet.'});
+ site.skills[1].items='Algorithms, notation, number theory';
+ writeFileSync(join(dir,'src/data/site.json'),JSON.stringify(site,null,2)+'\n');
+ assert.doesNotMatch(doctor(),/starter text still in/);
  assert.ok(!existsSync(join(dir,'scaffold')),'scaffold folder removed');
  assert.ok(!existsSync(join(dir,'docs/how-it-was-built.md')));
  assert.deepEqual(readdirSync(join(dir,'media/uploads')),['.gitkeep']);
