@@ -7,6 +7,7 @@ Thanks for looking. This repo is two things: my own portfolio, and **Proofolio**
 - **New here?** Pick an issue labelled [good first issue](https://github.com/marjan-ahmed/eng-marjan/labels/good%20first%20issue). Each one names the file to change and how to test it. Comment that you're taking it so nobody doubles up.
 - **Small fix:** open a pull request directly.
 - **Features and design:** open an issue first so we can agree on scope before you write code. Design changes to my own live site are my call; changes to the template's defaults are open for discussion.
+- **Credit:** contributors are listed in the README with what they did. Code, docs, tests, ideas and reviews all count. If you helped and aren't there, comment `@all-contributors please add @your-name for code` (or `doc`, `test`, `ideas`, `review`) on your issue or pull request.
 - **Questions and ideas:** use [Discussions](https://github.com/marjan-ahmed/eng-marjan/discussions), not issues.
 - **Content corrections** (a wrong number, a broken link, an out-of-date claim) use the "Content correction" issue template. Please include a source.
 - **Security problems:** see [SECURITY.md](SECURITY.md). Don't file those as public issues.

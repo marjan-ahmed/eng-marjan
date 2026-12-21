@@ -86,7 +86,7 @@ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640"><rec
 await sharp(Buffer.from(svg)).webp({quality:90}).toFile('public/portfolio-portrait.webp');
 
 // 3. Files that only make sense for the original project.
-for(const p of ['docs/how-it-was-built.md','docs/social-preview.png'])rmSync(p,{force:true});
+for(const p of ['docs/how-it-was-built.md','docs/social-preview.png','.all-contributorsrc'])rmSync(p,{force:true});
 
 // 4. Swap identity strings everywhere else.
 const pairs=[

@@ -28,7 +28,7 @@ This repo is also **Proofolio**, a template you can turn into your own evidence-
 - **See the starter site:** [live demo](https://marjan-ahmed.github.io/eng-marjan/demo/), rebuilt from this repo on every deploy.
 - **Make your own:** click **Use this template**, then `npm install && npm run init`. [Full steps](#make-it-your-own-portfolio).
 - **Like it?** [Star the repo](https://github.com/marjan-ahmed/eng-marjan) so others can find it, or [fork it](https://github.com/marjan-ahmed/eng-marjan/fork).
-- **Add the AI drafting server later:** `npm run mcp:setup`, then check it with `npm run doctor`.
+- **Add the AI drafting server later:** `npm run mcp:setup` walks you through deploying it on Vercel. Vercel then shows the address, and `npm run mcp:setup -- --url https://<address>/mcp` saves it as your MCP server URL and prints your client commands. Check it with `npm run doctor`.
 
 ## The problem and the solution
 
@@ -171,6 +171,29 @@ Bug fixes, accessibility and performance work, and content corrections are welco
 - Follow the [code of conduct](CODE_OF_CONDUCT.md).
 - Look for issues labelled [good first issue](https://github.com/marjan-ahmed/eng-marjan/labels/good%20first%20issue).
 - Report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
+
+## Contributors
+
+Everyone who has helped, with what they did ([emoji key](https://allcontributors.org/docs/en/emoji-key)). Code isn't the only thing that counts here: docs, tests, ideas and reviews get listed too.
+
+<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable -->
+<table>
+  <tbody>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/marjan-ahmed"><img src="https://avatars.githubusercontent.com/u/159646510?v=4&size=80" width="80px" height="80px" alt="Muhammad Marjan Ahmed"/><br /><sub><b>Muhammad Marjan Ahmed</b></sub></a><br /><a href="https://github.com/marjan-ahmed/eng-marjan/commits?author=marjan-ahmed" title="Code">💻</a> <a href="https://github.com/marjan-ahmed/eng-marjan/commits?author=marjan-ahmed" title="Documentation">📖</a> <a href="#design-marjan-ahmed" title="Design">🎨</a> <a href="#infra-marjan-ahmed" title="Infrastructure (Hosting, Build-Tools, etc)">🚇</a> <a href="#ideas-marjan-ahmed" title="Ideas, Planning, & Feedback">🤔</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/rajvveer"><img src="https://avatars.githubusercontent.com/u/121601167?v=4&size=80" width="80px" height="80px" alt="rajvveer"/><br /><sub><b>rajvveer</b></sub></a><br /><a href="https://github.com/marjan-ahmed/eng-marjan/commits?author=rajvveer" title="Code">💻</a> <a href="https://github.com/marjan-ahmed/eng-marjan/commits?author=rajvveer" title="Tests">⚠️</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- markdownlint-restore -->
+<!-- prettier-ignore-end -->
+
+<!-- ALL-CONTRIBUTORS-LIST:END -->
+
+Helped and not listed? Comment `@all-contributors please add @your-name for code` (or `doc`, `test`, `ideas`, `review`) on your issue or pull request, or ask in the thread.
 
 ## Credits
 
