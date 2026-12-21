@@ -6,15 +6,31 @@ Written 21 Dec 2026.
 
 ## Before anything goes public
 
-Settings only the owner can change (the API refuses them from a bot):
+Checked against the repo on 21 Dec 2026. Settings only the owner can change (the API refuses them from a bot):
 
-- [ ] **Settings → General:** tick **Template repository**, so "Use this template" appears.
-- [ ] **Settings → General:** turn on **Discussions**. CONTRIBUTING.md already links there.
-- [ ] **About:** paste the description and topics from the earlier list, and set the website to the live site.
-- [ ] **Settings → Code security:** turn on private vulnerability reporting. SECURITY.md points to it.
-- [ ] **Settings → Secrets → Actions:** delete the stale `PORTFOLIO_BIRTH_DATE` secret.
-- [ ] **Labels:** check that `good first issue` and `help wanted` exist (GitHub creates both by default).
-- [ ] **Do the timed run:** use a second GitHub account, from "Use this template" to a live site. Write the minutes in PLAN.md. If it's over 10, fix what slowed it down before launching.
+- [x] **Template repository** is on, and **Discussions** is on. **Wikis** are off.
+- [x] **About:** description, 16 topics and the website are set.
+- [ ] **Social preview:** upload `docs/social-preview.png` (Settings → General). Link cards on X, LinkedIn and Slack use it. I can't see whether it's set.
+- [ ] **Private vulnerability reporting** (Settings → Code security). SECURITY.md points to it. Unchecked.
+- [ ] **Delete the `PORTFOLIO_BIRTH_DATE` secret** (Settings → Secrets → Actions). Unchecked.
+- [ ] **Pin the roadmap issue (#45)** and, if you like, two good first issues.
+- [ ] **Timed run on a fresh account**, from "Use this template" to a live site. Write the minutes in PLAN.md. Over 10 minutes means fix what slowed it down before launching. A Windows test run was still failing on 21 Dec, so confirm it on Windows too.
+- [ ] **Answer the people already here.** #38 and #43 were claimed by two developers and PR #46 is open. Reply to every claim, and review #46, before any launch post. A newcomer who waits weeks tells the next one not to bother.
+- [ ] **Tidy the PR list.** 12 Dependabot PRs are open. Merge the safe ones (the Actions bumps, once CI is green) or close the major jumps with a note. A first-time visitor reads a long list of bot PRs as neglect.
+- [ ] **Cut a release.** There are no tags yet. Tag `v0.1.0` with short notes, so there's something to point at and to pin.
+
+## The launch sequence
+
+What the sources I read agree on, and where I couldn't verify (research notes in [RESEARCH.md](RESEARCH.md), plus a search on 21 Dec 2026 that returned mostly blog posts, not controlled data):
+
+1. **README first.** A visitor decides in about ten seconds. The top has to say what it is, show it working and give one command. Done: tool-first heading, demo GIF, live demo, template button.
+2. **Week 0 (now):** finish the checklist above. Ask 10 to 20 people who know your work to try it and tell you where they got stuck. Fix what they hit. Don't ask them for stars; ask for a run-through. Stars from people who tried it are worth more, and Hacker News bans vote-asking anyway.
+3. **Week 1:** publish the write-up on the portfolio (through the MCP, as the demo), then cross-post to dev.to with the canonical link. Share on LinkedIn. This is your own audience, and it's the least risky place to find out what confuses people.
+4. **Week 2:** submit to the MCP lists (awesome-mcp-servers, Glama) and the Astro Discord showcase. Read each list's contributing rules the same day.
+5. **Week 3, a weekday morning US time:** Show HN, if weeks 0 to 2 turned up no big blockers. Stay on the thread all day. The post has a plain title, the first comment says what's unfinished, and nobody is asked to vote. Hacker News is high variance: one team in the sources I read got 20 points, another got 500 stars in a day.
+6. **After:** reply to every issue, discussion and PR within 48 hours for the first month. Research on good first issues found that direct mentoring from a maintainer matters most to newcomer success, and replies often took days to months. A fast, kind reply is the cheapest advantage you have.
+
+Don't buy stars. The sources I read say GitHub detects it, and it would undercut the project's whole point, which is evidence over claims.
 
 ## Good first issues (8)
 

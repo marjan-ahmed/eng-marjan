@@ -2,12 +2,14 @@
 
 <img src="docs/social-preview.png" alt="eng.marjan home page: 'I build AI agents that do real work.'" width="720">
 
-# eng.marjan
+# Proofolio
 
-**The engineering portfolio of Muhammad Marjan Ahmed: an agentic AI and full-stack engineer.**<br>
-A static Astro site with CMS-editable content, every claim linked to evidence, and a review-only MCP server for AI-assisted publishing.
+**An engineering-portfolio template where AI agents can draft and only you can publish.**<br>
+Static Astro site, JSON content you can edit from a phone, LinkedIn posting after deploy, and a review-only MCP server. Every claim sits next to its evidence.
 
-[Live site](https://marjan-ahmed.github.io/eng-marjan/) · [Demo](https://marjan-ahmed.github.io/eng-marjan/demo/) · [Blog](https://marjan-ahmed.github.io/eng-marjan/blog/) · [Design notes](DESIGN.md) · [Contributing](CONTRIBUTING.md)
+[Live demo](https://marjan-ahmed.github.io/eng-marjan/demo/) · [Use this template](https://github.com/marjan-ahmed/eng-marjan/generate) · [Quick start](#make-it-your-own-portfolio) · [How the human gate works](#human-in-the-loop) · [Contributing](CONTRIBUTING.md) · [Discussions](https://github.com/marjan-ahmed/eng-marjan/discussions)
+
+The screenshot above is this repo's own site, the [eng.marjan portfolio](https://marjan-ahmed.github.io/eng-marjan/) of Muhammad Marjan Ahmed, an agentic AI and full-stack engineer. The template grew out of it. [Design notes](DESIGN.md) · [Blog](https://marjan-ahmed.github.io/eng-marjan/blog/)
 
 [![Verify](https://github.com/marjan-ahmed/eng-marjan/actions/workflows/check-blog.yml/badge.svg)](https://github.com/marjan-ahmed/eng-marjan/actions/workflows/check-blog.yml)
 [![Deploy](https://github.com/marjan-ahmed/eng-marjan/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/marjan-ahmed/eng-marjan/actions/workflows/deploy-pages.yml)
