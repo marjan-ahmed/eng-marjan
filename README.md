@@ -172,6 +172,29 @@ Bug fixes, accessibility and performance work, and content corrections are welco
 - Look for issues labelled [good first issue](https://github.com/marjan-ahmed/eng-marjan/labels/good%20first%20issue).
 - Report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
 
+## Contributors
+
+Everyone who has helped, with what they did ([emoji key](https://allcontributors.org/docs/en/emoji-key)). Code isn't the only thing that counts here: docs, tests, ideas and reviews get listed too.
+
+<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable -->
+<table>
+  <tbody>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/marjan-ahmed"><img src="https://avatars.githubusercontent.com/u/159646510?v=4&size=80" width="80px" height="80px" alt="Muhammad Marjan Ahmed"/><br /><sub><b>Muhammad Marjan Ahmed</b></sub></a><br /><a href="https://github.com/marjan-ahmed/eng-marjan/commits?author=marjan-ahmed" title="Code">💻</a> <a href="https://github.com/marjan-ahmed/eng-marjan/commits?author=marjan-ahmed" title="Documentation">📖</a> <a href="#design-marjan-ahmed" title="Design">🎨</a> <a href="#infra-marjan-ahmed" title="Infrastructure (Hosting, Build-Tools, etc)">🚇</a> <a href="#ideas-marjan-ahmed" title="Ideas, Planning, & Feedback">🤔</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/rajvveer"><img src="https://avatars.githubusercontent.com/u/121601167?v=4&size=80" width="80px" height="80px" alt="rajvveer"/><br /><sub><b>rajvveer</b></sub></a><br /><a href="https://github.com/marjan-ahmed/eng-marjan/commits?author=rajvveer" title="Code">💻</a> <a href="https://github.com/marjan-ahmed/eng-marjan/commits?author=rajvveer" title="Tests">⚠️</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- markdownlint-restore -->
+<!-- prettier-ignore-end -->
+
+<!-- ALL-CONTRIBUTORS-LIST:END -->
+
+Helped and not listed? Comment `@all-contributors please add @your-name for code` (or `doc`, `test`, `ideas`, `review`) on your issue or pull request, or ask in the thread.
+
 ## Credits
 
 Brand glyphs are vendored from [Simple Icons](https://github.com/simple-icons/simple-icons/tree/15.0.0) v15.0.0 (CC0); trademarks remain with their owners. Fonts are from [Fontsource](https://fontsource.org/) under the SIL Open Font License.

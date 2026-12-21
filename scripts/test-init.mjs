@@ -39,6 +39,7 @@ try{
  assert.throws(()=>run(['scripts/mcp-setup.mjs','--url','http://insecure.example/mcp']),/status 2|Command failed/);
  assert.ok(!existsSync(join(dir,'scaffold')),'scaffold folder removed');
  assert.ok(!existsSync(join(dir,'docs/how-it-was-built.md')));
+ assert.ok(!existsSync(join(dir,'.all-contributorsrc')),'the original contributor list is not copied into a fork');
  assert.deepEqual(readdirSync(join(dir,'media/uploads')),['.gitkeep']);
  assert.match(readFileSync(join(dir,'mcp/config.generated.ts'),'utf8'),/ada-l\/portfolio/);
  assert.match(readFileSync(join(dir,'LICENSE'),'utf8'),/Ada Lovelace/);

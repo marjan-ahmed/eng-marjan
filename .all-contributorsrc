@@ -1,0 +1,29 @@
+{
+  "projectName": "eng-marjan",
+  "projectOwner": "marjan-ahmed",
+  "repoType": "github",
+  "repoHost": "https://github.com",
+  "files": ["README.md"],
+  "imageSize": 80,
+  "commit": false,
+  "commitConvention": "none",
+  "contributorsPerLine": 7,
+  "linkToUsage": false,
+  "skipCi": true,
+  "contributors": [
+    {
+      "login": "marjan-ahmed",
+      "name": "Muhammad Marjan Ahmed",
+      "avatar_url": "https://avatars.githubusercontent.com/u/159646510?v=4",
+      "profile": "https://github.com/marjan-ahmed",
+      "contributions": ["code", "doc", "design", "infra", "ideas"]
+    },
+    {
+      "login": "rajvveer",
+      "name": "rajvveer",
+      "avatar_url": "https://avatars.githubusercontent.com/u/121601167?v=4",
+      "profile": "https://github.com/rajvveer",
+      "contributions": ["code", "test"]
+    }
+  ]
+}
