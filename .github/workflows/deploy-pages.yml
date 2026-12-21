@@ -33,6 +33,8 @@ jobs:
           name: viewport-audit
           path: viewport-report
           if-no-files-found: ignore
+      - name: Build the live demo at /demo/
+        run: node scripts/build-demo.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

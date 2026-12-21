@@ -124,4 +124,4 @@ Next:
  2. Edit src/data/site.json and the starter project and post in src/content/
  3. Commit and push. In GitHub: Settings > Pages > Source: GitHub Actions
  4. npm run doctor                 to check what is still missing
-${linkedin?' 5. Add a LINKEDIN_ACCESS_TOKEN Actions secret (docs/blog-and-linkedin.md)\n':''}${mcp?' '+(linkedin?6:5)+'. Deploy mcp/ when you want the AI drafting server (docs/portfolio-mcp.md)\n':''}`);
+${linkedin?' 5. Add a LINKEDIN_ACCESS_TOKEN Actions secret (docs/blog-and-linkedin.md)\n':''}${mcp?' '+(linkedin?6:5)+'. npm run mcp:setup              when you want the AI drafting server\n':''}`);
