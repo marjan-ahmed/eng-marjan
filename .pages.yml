@@ -121,6 +121,7 @@ content:
   - { name: brandColor, label: Brand colour, type: string, required: true, default: '#C5591A' }
   - { name: current, label: Current work, type: text }
   - { name: about, label: About paragraph, type: text }
+  - { name: repoCta, label: 'Show a "Star on GitHub" prompt in the footer', type: boolean, default: false }
   - name: skills
     label: Skills (shown in About)
     type: object

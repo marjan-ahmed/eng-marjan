@@ -4,7 +4,7 @@ The engineering portfolio of {{name}}: projects with evidence, a blog, and an op
 
 Live site: {{siteUrl}}
 
-Built from [Proofolio](https://github.com/marjan-ahmed/eng-marjan), an open-source portfolio scaffold.
+Built from [Proofolio](https://github.com/marjan-ahmed/eng-marjan), an open-source portfolio scaffold. If it helped, [star it](https://github.com/marjan-ahmed/eng-marjan) so others can find it.
 
 ## Editing
 

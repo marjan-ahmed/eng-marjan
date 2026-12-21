@@ -13,6 +13,7 @@ A static Astro site with CMS-editable content, every claim linked to evidence, a
 [![Deploy](https://github.com/marjan-ahmed/eng-marjan/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/marjan-ahmed/eng-marjan/actions/workflows/deploy-pages.yml)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Astro](https://img.shields.io/badge/built%20with-Astro-BC52EE.svg)](https://astro.build)
+[![GitHub stars](https://img.shields.io/github/stars/marjan-ahmed/eng-marjan?style=social)](https://github.com/marjan-ahmed/eng-marjan)
 
 </div>
 
@@ -24,6 +25,7 @@ This repo is also **Proofolio**, a template you can turn into your own evidence-
 
 - **See the starter site:** [live demo](https://marjan-ahmed.github.io/eng-marjan/demo/), rebuilt from this repo on every deploy.
 - **Make your own:** click **Use this template**, then `npm install && npm run init`. [Full steps](#make-it-your-own-portfolio).
+- **Like it?** [Star the repo](https://github.com/marjan-ahmed/eng-marjan) so others can find it, or [fork it](https://github.com/marjan-ahmed/eng-marjan/fork).
 - **Add the AI drafting server later:** `npm run mcp:setup`, then check it with `npm run doctor`.
 
 ## The problem and the solution

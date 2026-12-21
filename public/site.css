@@ -202,6 +202,9 @@ figcaption{font-size:13px;color:var(--muted);margin-top:8px}
 /* Footer */
 .footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:24px;margin-top:96px;padding:32px 0 48px;border-top:1px solid var(--line)}
 .footer-brand{font-weight:600;font-size:15px}
+.repo-cta{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:8px 0 0;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.repo-cta a{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:550}
+.repo-cta .ui-icon{width:16px;height:16px}
 .footer p{color:var(--muted);margin-top:4px}
 .socials{display:flex;flex-wrap:wrap;gap:8px 22px}
 .socials .text-link,.footer .text-link{color:var(--muted)}
