@@ -126,3 +126,4 @@ In the order they should happen. Each step needs the one before it.
 - README: a "Use it for your own portfolio" section near the top with the GIF and demo link. CONTRIBUTING: good first issues, issue-first for features, Discussions for questions, a 48-hour reply target.
 - [LAUNCH.md](LAUNCH.md): the owner's Settings checklist, 8 good first issues, the roadmap issue, directory entries, the write-up outline, a Show HN draft and what to track. Nothing has been posted.
 - Found: Astro's latest is 7.5.2 and this repo is on 5.18.2, so the themes catalogue waits for an upgrade.
+- Star prompt: the footer of the portfolio (home, blog index and articles) now says "Star on GitHub · Fork · Use as a template". It's controlled by `repoCta` in `site.json`, on for this site and off in the starter so forks don't advertise this repo. The README has a stars badge and a "Like it?" line, the demo banner links to the repo, and the starter README asks new owners to star upstream.

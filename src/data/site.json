@@ -70,5 +70,6 @@
   "timeZone": "Asia/Karachi",
   "oneLine": "I build multi-tenant MCP servers, retrieval systems and full-stack products with TypeScript and Python.",
   "brandColor": "#C5591A",
-  "mainSiteUrl": "https://marjanahmed.tech"
+  "mainSiteUrl": "https://marjanahmed.tech",
+  "repoCta": true
 }

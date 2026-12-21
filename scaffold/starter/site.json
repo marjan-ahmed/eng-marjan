@@ -45,5 +45,6 @@
   "city": "{{city}}",
   "timeZone": "{{timeZone}}",
   "oneLine": "Replace this with one sentence on what you build and with which tools.",
-  "brandColor": "#C5591A"
+  "brandColor": "#C5591A",
+  "repoCta": false
 }
