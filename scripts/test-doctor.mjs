@@ -18,7 +18,7 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const url='http://127.0.0.1:'+server.address().port+'/mcp';
 async function doctor(clientToken){
  const env={...process.env};delete env.MCP_ACCESS_TOKEN;if(clientToken)env.MCP_ACCESS_TOKEN=clientToken;
- try{const {stdout}=await run(process.execPath,['scripts/doctor.mjs','--offline','--mcp-url',url],{env});return {code:0,out:stdout};}
+ try{const {stdout}=await run(process.execPath,['scripts/doctor.mjs','--mcp-only','--mcp-url',url],{env});return {code:0,out:stdout};}
  catch(e){return {code:e.code,out:e.stdout};}
 }
 const saved={a:process.env.MCP_ACCESS_TOKEN,g:process.env.GITHUB_TOKEN,i:process.env.MCP_OAUTH_ISSUER};

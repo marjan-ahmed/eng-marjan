@@ -3,6 +3,7 @@
 // Set GITHUB_TOKEN (or GH_TOKEN), or sign in with gh, for the GitHub checks.
 // Set MCP_ACCESS_TOKEN to also check that the MCP server accepts your token and lists its tools.
 // --mcp-url <url> checks a different MCP endpoint than the one in the config (for local testing).
+// --mcp-only (with --mcp-url) skips every other check and runs only the MCP server checks.
 import {readFileSync,existsSync,readdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {validateConfig} from '../src/data/config.mjs';
@@ -14,6 +15,14 @@ const ok=m=>console.log('  ok    '+m);
 const no=(m,fix)=>{bad++;console.log('  FIX   '+m+(fix?'\n        → '+fix:''));};
 const hm=(m,fix)=>{warn++;console.log('  NOTE  '+m+(fix?'\n        → '+fix:''));};
 const section=t=>console.log('\n'+t);
+const mcpOnly=process.argv.includes('--mcp-only');
+
+if(mcpOnly){
+ if(!mcpUrlFlag){console.error('--mcp-only needs --mcp-url <url>');process.exit(2);}
+ section('MCP');await checkMcp(mcpUrlFlag);
+ console.log('\n'+(bad?bad+' thing(s) to fix':'Nothing to fix')+(warn?', '+warn+' note(s)':'')+'.');
+ process.exit(bad?1:0);
+}
 
 section('Local setup');
 const major=+process.versions.node.split('.')[0];
