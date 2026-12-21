@@ -64,6 +64,7 @@
     }
   ],
   "featured": true,
+  "highlight": true,
   "draft": false,
   "cover": "",
   "blocks": [],

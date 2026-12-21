@@ -3,6 +3,8 @@ import {existsSync,mkdirSync,writeFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {buildLinkedInPost,uploadLinkedInImage} from '../src/data/linkedin-publish.mjs';
+import {publicSiteUrl,loadConfig} from '../src/data/config.mjs';
+if(!loadConfig().features.linkedin){console.log('LinkedIn add-on is off in proofolio.config.json; skipping.');process.exit(0);}
 const token=process.env.LINKEDIN_ACCESS_TOKEN;
 if(!token){console.log('No LinkedIn token configured; skipping.');process.exit(0);}
 const headers={Authorization:'Bearer '+token};
@@ -19,7 +21,7 @@ if(!/^20\d{4}$/.test(version))throw Error('Invalid API version');
 mkdirSync('src/content/linkedin-state',{recursive:true});
 function persist(file,data){writeFileSync(file,JSON.stringify(data,null,2)+'\n');execFileSync('git',['add',file]);execFileSync('git',['commit','-m','Record LinkedIn publishing state']);execFileSync('git',['push','origin','HEAD:main']);}
 for(const p of pending){
- const url='https://marjan-ahmed.github.io/eng-marjan/blog/'+p.slug+'/';
+ const url=publicSiteUrl()+'/blog/'+p.slug+'/';
  const check=await fetch(url,{redirect:'error'});if(!check.ok)throw Error('Article is not live yet: '+p.slug);
  const file='src/content/linkedin-state/'+p.slug+'.json';
  const suffix='\n\nRead more: '+url;

@@ -56,14 +56,13 @@ This layer is the project's human-in-the-loop design. The [README](../README.md#
 
 `submit_for_review` opens a pull request and nothing more. It never merges. The article goes live when you merge, because the merge commit triggers the deploy. The LinkedIn post follows from the workflow in layer 3.
 
-One detail worth knowing: `submit_for_review` takes a `publishToLinkedIn` argument that **defaults to true**. Drafts start with it off, but the call that opens the PR turns it on unless the agent passes false. So LinkedIn is opt-out at review time, and the PR diff is where you see it. Check the flag before you merge.
+LinkedIn is **opt-in**. Drafts start with `publishToLinkedIn: false`, and `submit_for_review` keeps it false unless the agent is told to pass true. The Pages CMS checkbox also defaults to off. A test pins the `submit_for_review` default, and the flag is visible in the PR diff.
 
 An end-to-end run (draft, graphic, caption, PR, merge, live article, LinkedIn post, saved receipt) happened for the "evidence over claims" article. The merged PRs and the "Record LinkedIn publishing state" commits are in the history.
 
 ## Known limitations
 
 - **Draft branches are public.** The repo is public, so an `ai-content/*` branch and its pull request can be read by anyone who opens them, before you publish. Don't put anything in a draft you wouldn't show.
-- **LinkedIn is opt-out at review** (see layer 5).
 - **LinkedIn tokens expire** and need replacing.
 - **No LinkedIn-to-site sync** in practice (restricted permission).
 - **Single owner.** The MCP server allows one user ID and is wired to this repo's content schema. Reusing it for another site means changing the schema and path rules.

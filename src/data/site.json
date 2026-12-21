@@ -5,6 +5,21 @@
   "headline": "I build AI agents that do real work.",
   "current": "Building USTAZ and MCP infrastructure.",
   "about": "I work on agent infrastructure, applied AI and full-stack products in Karachi. I build around real problems, document architectural choices and test the boundaries where systems can fail.",
+  "skills": [
+    {
+      "title": "Agents & evals",
+      "items": "MCP · Claude Code · RAG"
+    },
+    {
+      "title": "Backend",
+      "items": "Python · FastAPI · Postgres · Cloudflare Workers"
+    },
+    {
+      "title": "Product",
+      "items": "TypeScript · Next.js · Expo · Supabase"
+    }
+  ],
+  "writingIntro": "Notes on agents, infrastructure and building in public.",
   "principles": [
     {
       "title": "Evidence over claims",
@@ -52,6 +67,7 @@
     "description": "Muhammad Marjan Ahmed builds multi-tenant MCP servers, RAG systems and full-stack products in TypeScript and Python. Explore deployed projects, source code, architecture and evals."
   },
   "city": "Karachi",
+  "timeZone": "Asia/Karachi",
   "oneLine": "I build multi-tenant MCP servers, retrieval systems and full-stack products with TypeScript and Python.",
   "brandColor": "#C5591A",
   "mainSiteUrl": "https://marjanahmed.tech"

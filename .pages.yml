@@ -28,7 +28,7 @@ content:
   - { name: coverAlt, label: Graphic description (required with cover), type: string }
   - { name: linkedinCaption, label: LinkedIn-specific caption (optional), type: text }
   - { name: source, label: Source (manual or linkedin), type: string, default: manual }
-  - { name: publishToLinkedIn, label: Publish to LinkedIn (one time), type: boolean, default: true }
+  - { name: publishToLinkedIn, label: Publish to LinkedIn (one time; opt-in), type: boolean, default: false }
   - { name: linkedinUrn, label: LinkedIn post ID (synced posts), type: string }
   - { name: linkedinUrl, label: Original LinkedIn post URL, type: string }
 - name: projects
@@ -54,6 +54,7 @@ content:
   - { name: order, label: Project order, type: number, required: true, default: 100 }
   - { name: draft, label: Draft (hidden), type: boolean, default: true }
   - { name: featured, label: Show in selected work, type: boolean, default: false }
+  - { name: highlight, label: Show this project's metrics in the results band (one project only), type: boolean, default: false }
   - { name: description, label: Project description (README-backed), type: text, required: true }
   - { name: proofLine, label: One-line evidence (no invented metrics), type: text }
   - { name: status, label: Project maturity / status, type: string }
@@ -113,12 +114,21 @@ content:
   - { name: name, label: Display name, type: string, required: true }
   - { name: role, label: Role, type: string, required: true }
   - { name: city, label: City, type: string, required: true }
+  - { name: timeZone, label: Time zone for dates (IANA name, e.g. Asia/Karachi or Europe/London), type: string }
   - { name: headline, label: Portfolio headline, type: string, required: true }
   - { name: oneLine, label: Identity description, type: text, required: true }
   - { name: mainSiteUrl, label: Personal portfolio URL, type: string, required: true }
   - { name: brandColor, label: Brand colour, type: string, required: true, default: '#C5591A' }
   - { name: current, label: Current work, type: text }
   - { name: about, label: About paragraph, type: text }
+  - name: skills
+    label: Skills (shown in About)
+    type: object
+    list: true
+    fields:
+    - { name: title, label: Group, type: string, required: true }
+    - { name: items, label: "Items (separate with ·)", type: string, required: true }
+  - { name: writingIntro, label: One line under Recent writing, type: string }
   - name: principles
     label: Engineering principles
     type: object

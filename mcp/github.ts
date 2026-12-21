@@ -1,4 +1,5 @@
-const repo=process.env.PORTFOLIO_REPO||'marjan-ahmed/eng-marjan';
+import {portfolioConfig} from './config.generated.js';
+const repo=process.env.PORTFOLIO_REPO||portfolioConfig.repository;
 if(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo))throw Error('Invalid PORTFOLIO_REPO');
 const prefix='https://api.github.com/repos/'+repo;
 type GitFile={sha:string;content:string;encoding:string;type:string;name:string;path:string};

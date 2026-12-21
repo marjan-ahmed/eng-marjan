@@ -1,3 +1,4 @@
+import {portfolioConfig} from './config.generated.js';
 export const slugPattern=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export function assertSlug(slug:string){
  if(typeof slug!=='string'||!slugPattern.test(slug)||slug.length>72)throw Error('Use a lowercase hyphenated slug, maximum 72 characters');
@@ -40,7 +41,7 @@ export function brandedSvg(input:{title:string;subtitle:string;eyebrow?:string;f
  '<text x="76" font-family="Arial,sans-serif" font-weight="800" font-size="'+(square?83:76)+'" letter-spacing="-3" fill="#171717">'+tspans+'</text>',
  '<text x="76" y="'+subtitleY+'" font-family="Arial,sans-serif" font-size="'+(square?29:27)+'" fill="#444">'+escapeXml(subtitle)+'</text>',
  '<path d="M76 '+(height-88)+'H'+(width-76)+'" stroke="#171717" stroke-width="3"/>',
- '<text x="76" y="'+(height-43)+'" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#171717">eng.marjan</text>',
+ '<text x="76" y="'+(height-43)+'" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#171717">'+escapeXml(portfolioConfig.brand)+'</text>',
  '<text x="'+(width-74)+'" y="'+(height-43)+'" text-anchor="end" font-family="Arial,sans-serif" font-size="19" fill="#555">BUILD · LEARN · SHARE</text>',
  '</svg>'].join('');
 }
