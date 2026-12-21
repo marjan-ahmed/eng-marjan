@@ -52,6 +52,7 @@
     "description": "Muhammad Marjan Ahmed builds multi-tenant MCP servers, RAG systems and full-stack products in TypeScript and Python. Explore deployed projects, source code, architecture and evals."
   },
   "city": "Karachi",
+  "timeZone": "Asia/Karachi",
   "oneLine": "I build multi-tenant MCP servers, retrieval systems and full-stack products with TypeScript and Python.",
   "brandColor": "#C5591A",
   "mainSiteUrl": "https://marjanahmed.tech"

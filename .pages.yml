@@ -54,6 +54,7 @@ content:
   - { name: order, label: Project order, type: number, required: true, default: 100 }
   - { name: draft, label: Draft (hidden), type: boolean, default: true }
   - { name: featured, label: Show in selected work, type: boolean, default: false }
+  - { name: highlight, label: Show this project's metrics in the results band (one project only), type: boolean, default: false }
   - { name: description, label: Project description (README-backed), type: text, required: true }
   - { name: proofLine, label: One-line evidence (no invented metrics), type: text }
   - { name: status, label: Project maturity / status, type: string }
@@ -113,6 +114,7 @@ content:
   - { name: name, label: Display name, type: string, required: true }
   - { name: role, label: Role, type: string, required: true }
   - { name: city, label: City, type: string, required: true }
+  - { name: timeZone, label: Time zone for dates (IANA name, e.g. Asia/Karachi or Europe/London), type: string }
   - { name: headline, label: Portfolio headline, type: string, required: true }
   - { name: oneLine, label: Identity description, type: text, required: true }
   - { name: mainSiteUrl, label: Personal portfolio URL, type: string, required: true }

@@ -27,7 +27,7 @@ try {
   const blog={title:'Synthetic test article',slug:'test-blog',publishedAt:'2026-01-01T00:00:00Z',draft:false,excerpt:'Test image',body:'Synthetic article content.',tags:[],source:'manual',publishToLinkedIn:false,cover:'/uploads/test-blog.webp',coverAlt:'Synthetic article cover'};
   save('src/content/posts/test-blog.json',blog);
   save('src/content/posts/test-blog-draft.json',{...blog,slug:'test-blog-draft',draft:true,cover:'/uploads/test-draft.png'});
-  const p='src/content/projects/stockroom-mcp.json';const project=json(p);
+  const p='src/content/projects/'+readdirSync(join(temp,'src/content/projects')).filter(f=>f.endsWith('.json')).sort().find(f=>!json('src/content/projects/'+f).draft);const project=json(p);
   project.cover='/uploads/test-cover.png';project.coverAlt='Synthetic test cover';
     project.seo.image=project.cover;
   project.blocks=[...project.blocks,{type:'figure',image:project.cover,alt:'Duplicate reference',caption:'Deduplication fixture'},{type:'figure',image:'/uploads/test-small.webp',alt:'Small test image',caption:'Test fixture'},{type:'figure',image:'/uploads/test-rotated.jpg',alt:'Rotated test image',caption:'Test fixture'},{type:'figure',image:'/uploads/test-avif.avif',alt:'AVIF test image',caption:'Test fixture'}];save(p,project);
