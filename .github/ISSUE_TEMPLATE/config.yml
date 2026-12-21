@@ -3,3 +3,6 @@ contact_links:
   - name: Security vulnerability
     url: https://github.com/marjan-ahmed/eng-marjan/security/advisories/new
     about: Report privately. Please don't open a public issue.
+  - name: Question or idea
+    url: https://github.com/marjan-ahmed/eng-marjan/discussions
+    about: Ask how something works, or float an idea before it's an issue.
