@@ -1,6 +1,7 @@
 // End-to-end check for npm run init: copy the repo to a temp folder, initialise it as a
 // stranger, then make sure it validates, builds, and no longer carries the original identity.
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,existsSync,rmSync,readdirSync,statSync,unlinkSync} from 'node:fs';
 import {copyRepo,removeDir,buildSite} from './lib/copy-repo.mjs';
 import {join,extname} from 'node:path';
@@ -40,6 +41,15 @@ try{
  assert.ok(!existsSync(join(dir,'scaffold')),'scaffold folder removed');
  assert.ok(!existsSync(join(dir,'docs/how-it-was-built.md')));
  assert.ok(!existsSync(join(dir,'.all-contributorsrc')),'the original contributor list is not copied into a fork');
+ // The link-preview image used to carry the original owner's name. It must be a new 1200x630 image for this owner.
+ const sharp=(await import('sharp')).default;
+ const social=await sharp(join(dir,'public/social.png')).metadata();
+ assert.deepEqual([social.width,social.height],[1200,630],'init writes a 1200x630 social image');
+ assert.notEqual(createHash('sha256').update(readFileSync(join(dir,'public/social.png'))).digest('hex'),createHash('sha256').update(readFileSync('public/social.png')).digest('hex'),'public/social.png is still the original owner\'s image');
+ const {socialSvg}=await import('./lib/social-image.mjs');
+ const svg=socialSvg({name:'Tom & <Jerry> "T"',brand:'tj.dev',role:'Cat & mouse',siteUrl:'https://tj.github.io/x'});
+ assert.match(svg,/Tom &amp; &lt;Jerry&gt; &quot;T&quot;/);
+ assert.ok(!/<Jerry>/.test(svg)&&!/marjan/i.test(svg),'names are escaped and nothing of the original owner is in the image');
  assert.deepEqual(readdirSync(join(dir,'media/uploads')),['.gitkeep']);
  assert.match(readFileSync(join(dir,'mcp/config.generated.ts'),'utf8'),/ada-l\/portfolio/);
  assert.match(readFileSync(join(dir,'LICENSE'),'utf8'),/Ada Lovelace/);
