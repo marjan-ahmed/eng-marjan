@@ -60,6 +60,9 @@ ul,ol{padding:0}
 .header-nav>a{padding:8px 11px;color:var(--muted);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:6px;text-decoration-thickness:1.5px}
 .header-nav>a:hover,.header-nav>a[aria-current=page]{color:var(--ink);text-decoration-color:var(--accent)}
 .header-nav>.contact-nav{color:var(--ink);font-weight:600}
+.header-nav>.star-btn{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:6px 13px 6px 11px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-weight:550;white-space:nowrap;text-decoration:none}
+.header-nav>.star-btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.star-btn .ui-icon{width:15px;height:15px}
 #theme-toggle{display:grid;place-items:center;width:36px;height:36px;margin-left:4px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink)}
 #theme-toggle:hover{background:var(--surface)}
 #theme-toggle .ui-icon:first-child{display:none}
@@ -266,6 +269,9 @@ figcaption{font-size:13px;color:var(--muted);margin-top:8px}
   .header-nav>a{padding:7px 9px}
   .header-nav>.contact-nav{margin-left:2px}
   #theme-toggle{width:32px;height:32px;margin-left:2px}
+  .header-nav>.star-btn{width:32px;height:32px;margin-left:2px;padding:0;justify-content:center}
+  .header-nav>.star-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .star-btn .ui-icon{width:16px;height:16px}
   .brand-lock span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .work,.writing,.about,.contact{margin-top:72px}
   .proof-strip{padding:24px 22px 28px;border-radius:16px}
@@ -275,5 +281,5 @@ figcaption{font-size:13px;color:var(--muted);margin-top:8px}
   .contact{padding:40px 24px}
   .contact p:not(.eyebrow){font-size:17px}
 }
-@media(max-width:360px){.header-nav>a{padding:7px 7px}.header-nav{font-size:12.5px}}
+@media(max-width:360px){.header-nav>a{padding:7px 5px}.header-nav>.star-btn,#theme-toggle{width:30px;height:30px}.header-nav{font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
