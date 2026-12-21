@@ -1,7 +1,7 @@
 // End-to-end check for npm run init: copy the repo to a temp folder, initialise it as a
 // stranger, then make sure it validates, builds, and no longer carries the original identity.
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync,rmSync,readdirSync,statSync} from 'node:fs';
+import {readFileSync,existsSync,rmSync,readdirSync,statSync,unlinkSync} from 'node:fs';
 import {copyRepo} from './lib/copy-repo.mjs';
 import {join,extname} from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -45,5 +45,20 @@ try{
  assert.match(html,/Ada Lovelace/);
  assert.ok(!html.includes(old.owner.name));
  assert.ok(html.includes('https://ada-l.github.io/portfolio'),'canonical URLs use the new siteUrl');
+ // A broken install must stop init before it touches anything.
+ const broken=copyRepo(process.cwd(),'proofolio-init-broken-');
+ try{
+  unlinkSync(join(broken,'node_modules'));
+  const before=readFileSync(join(broken,'src/data/site.json'),'utf8');
+  let failure='';
+  try{execFileSync(process.execPath,['scripts/init.mjs','--yes','--name','X','--github','x'],{cwd:broken,stdio:'pipe'});}catch(e){failure=String(e.stderr);}
+  assert.match(failure,/dependencies are not installed properly/);
+  assert.match(failure,/Nothing was changed/);
+  assert.ok(existsSync(join(broken,'scaffold/starter/site.json')),'starter left in place');
+  assert.equal(readFileSync(join(broken,'src/data/site.json'),'utf8'),before,'site.json untouched');
+  assert.ok(existsSync(join(broken,'src/content/projects')),'content untouched');
+  const doc=(()=>{try{return execFileSync(process.execPath,['scripts/doctor.mjs','--offline'],{cwd:broken,stdio:'pipe'}).toString();}catch(e){return String(e.stdout);}})();
+  assert.match(doc,/dependencies are missing or half installed/);
+ }finally{rmSync(broken,{recursive:true,force:true});}
  console.log('init: fresh copy initialised, validated and built with no original identity left.');
 }finally{rmSync(dir,{recursive:true,force:true});}

@@ -18,7 +18,7 @@ const section=t=>console.log('\n'+t);
 section('Local setup');
 const major=+process.versions.node.split('.')[0];
 major>=22?ok('Node '+process.versions.node):no('Node '+process.versions.node+' is too old','install Node 22 (see .nvmrc)');
-existsSync('node_modules')?ok('dependencies installed'):no('dependencies are not installed','run: npm install');
+['astro','sharp'].every(p=>existsSync('node_modules/'+p+'/package.json'))?ok('dependencies installed'):no('dependencies are missing or half installed','free some disk space if the drive is full, delete the node_modules folder, then run: npm install');
 
 let cfg;
 try{cfg=JSON.parse(readFileSync('proofolio.config.json','utf8'));}catch(e){no('proofolio.config.json is missing or not valid JSON','restore it from the template, then run: npm run init');}

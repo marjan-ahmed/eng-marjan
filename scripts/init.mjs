@@ -22,6 +22,12 @@ if(origin&&origin.toLowerCase()===old.repository.toLowerCase()&&flag('force')!==
  fail('this checkout is still '+old.repository+', the original project. Run init in your own copy (use "Use this template" on GitHub), or pass --force if you really mean it.');
 if(!existsSync('scaffold/starter/site.json'))fail('scaffold/starter is missing, so this copy was already initialised.');
 
+// Check the install before changing anything. A failed or half-finished npm install (a full disk,
+// a dropped connection) would otherwise crash this script after it had already replaced your content.
+let sharp;
+try{sharp=(await import('sharp')).default;await sharp(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>')).png().toBuffer();}
+catch(e){fail('the dependencies are not installed properly ('+String(e.message||e).split('\n')[0]+').\nNothing was changed. Free some disk space if the drive is full, delete the node_modules folder, run "npm install" again until it finishes without errors, then run init again.');}
+
 const rl=!yes&&process.stdin.isTTY?createInterface({input:process.stdin,output:process.stdout}):null;
 async function ask(name,question,fallback){
  const given=flag(name);
@@ -76,7 +82,6 @@ for(const f of readdirSync('media/uploads'))if(f!=='.gitkeep')rmSync(join('media
 writeFileSync('media/uploads/.gitkeep','');
 writeFileSync('src/data/media-manifest.json','{}\n');
 const initials=name.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
-const sharp=(await import('sharp')).default;
 const svg='<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640"><rect width="640" height="640" fill="#1f1d1a"/><text x="320" y="320" dy=".35em" text-anchor="middle" font-family="Georgia,serif" font-size="240" fill="#f4efe6">'+initials.replace(/[<&>"]/g,'')+'</text></svg>';
 await sharp(Buffer.from(svg)).webp({quality:90}).toFile('public/portfolio-portrait.webp');
 
