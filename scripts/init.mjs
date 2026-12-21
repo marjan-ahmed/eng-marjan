@@ -7,6 +7,7 @@ import {readFileSync,writeFileSync,existsSync,rmSync,readdirSync,mkdirSync,statS
 import {join,relative,extname,basename} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createInterface} from 'node:readline/promises';
+import {socialSvg} from './lib/social-image.mjs';
 import {validateConfig} from '../src/data/config.mjs';
 
 const root=process.cwd();
@@ -84,6 +85,8 @@ writeFileSync('src/data/media-manifest.json','{}\n');
 const initials=name.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
 const svg='<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640"><rect width="640" height="640" fill="#1f1d1a"/><text x="320" y="320" dy=".35em" text-anchor="middle" font-family="Georgia,serif" font-size="240" fill="#f4efe6">'+initials.replace(/[<&>"]/g,'')+'</text></svg>';
 await sharp(Buffer.from(svg)).webp({quality:90}).toFile('public/portfolio-portrait.webp');
+// The link-preview image carries the original owner's name too, so make a new one for this owner.
+await sharp(Buffer.from(socialSvg({name,brand,role,siteUrl}))).png().toFile('public/social.png');
 
 // 3. Files that only make sense for the original project.
 for(const p of ['docs/how-it-was-built.md','docs/social-preview.png','.all-contributorsrc'])rmSync(p,{force:true});
