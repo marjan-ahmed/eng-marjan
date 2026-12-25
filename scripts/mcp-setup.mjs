@@ -30,6 +30,8 @@ Your MCP server URL is saved:  ${u.href}
 Connect a client (use the same value you set as MCP_ACCESS_TOKEN in Vercel):
   Claude Code:
     claude mcp add --transport http ${c.mcp.serverName} ${u.href} --header "Authorization: Bearer $MCP_ACCESS_TOKEN"
+  VS Code (user mcp.json):
+    {"servers":{"${c.mcp.serverName}":{"type":"http","url":"${u.href}","headers":{"Authorization":"Bearer <your token>"}}}}
   Clients that take JSON config:
     {"mcpServers":{"${c.mcp.serverName}":{"type":"http","url":"${u.href}","headers":{"Authorization":"Bearer <your token>"}}}}
 
@@ -72,6 +74,8 @@ Agents draft on ai-content/* branches and open a pull request. Nothing goes live
 3. Connect an AI client (about 2 minutes)
    Claude Code:
      claude mcp add --transport http ${name} ${url} --header "Authorization: Bearer ${token}"
+   VS Code (user mcp.json):
+     {"servers":{"${name}":{"type":"http","url":"${url}","headers":{"Authorization":"Bearer ${token}"}}}}
    Any client that takes JSON config:
      {"mcpServers":{"${name}":{"type":"http","url":"${url}","headers":{"Authorization":"Bearer ${token}"}}}}
    Keep the token in the client's private settings, never in a committed file.
