@@ -1,7 +1,9 @@
 // The one place a fork puts its own identity. Everything else reads from here.
 import {readFileSync} from 'node:fs';
+import path from 'node:path';
 
-const file=new URL('../../proofolio.config.json',import.meta.url);
+const file=path.join(process.cwd(),'proofolio.config.json');
+const sourceFile=new URL('../../proofolio.config.json',import.meta.url);
 const httpsUrl=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.search&&!u.hash;}catch{return false;}};
 
 export function validateConfig(c){
@@ -25,7 +27,11 @@ export function loadConfig(){
  if(cached)return cached;
  let raw;
  try{raw=JSON.parse(readFileSync(file,'utf8'));}
- catch(e){throw Error('Could not read proofolio.config.json: '+e.message);}
+ catch(e){
+  if(e.code!=='ENOENT')throw Error('Could not read proofolio.config.json: '+e.message);
+  try{raw=JSON.parse(readFileSync(sourceFile,'utf8'));}
+  catch(sourceError){throw Error('Could not read proofolio.config.json: '+sourceError.message);}
+ }
  const errors=validateConfig(raw);
  if(errors.length)throw Error('proofolio.config.json is invalid:\n - '+errors.join('\n - '));
  return cached=Object.freeze(raw);
