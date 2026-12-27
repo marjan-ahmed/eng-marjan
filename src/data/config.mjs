@@ -1,7 +1,8 @@
 // The one place a fork puts its own identity. Everything else reads from here.
 import {readFileSync} from 'node:fs';
+import path from 'node:path';
 
-const file=new URL('../../proofolio.config.json',import.meta.url);
+const file=path.join(process.cwd(),'proofolio.config.json');
 const httpsUrl=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.search&&!u.hash;}catch{return false;}};
 
 export function validateConfig(c){
